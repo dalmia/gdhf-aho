@@ -449,8 +449,7 @@ def s_min_metrics():
     cards = ''.join(card(f'<div style="font:800 64px/1 {BRI};letter-spacing:-2px;color:{c};">{t}</div>'
                          f'<div style="font:500 36px/1.3 {BRI};color:{MUTED};text-wrap:pretty;">{d}</div>', c, "44px 44px", "flex:1;gap:22px;justify-content:center;")
                     for t, d, c in m)
-    body = f'''  {ttl(f"Our recommendation: the {hl('bare minimum')}")}
-  <div style="font:500 40px/1.3 {BRI};color:{MUTED};">Evaluate any health AI solution on at least these four</div>
+    body = f'''  {ttl(f"Our recommended {hl('metrics')}")}
   <div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:40px;margin-top:20px;">{cards}</div>'''
     n = ("If you take one thing away: evaluate any health AI solution on at least four things. Accuracy: is the answer correct. Safety: does it avoid harm and refuse unsafe requests. "
          "Cost: what each answer costs to run. And reliability: latency and uptime, is it fast and always available.")
@@ -489,7 +488,7 @@ def s_balance():
 
 
 def main():
-    slides = [s_title(), s_why_short(), s_programme(), s_cohort_table(), s_overview()] + lessons() + [s_two_checks(), s_min_metrics(), s_close()]
+    slides = [s_title(), s_why_short(), s_programme(), s_cohort_table(), s_overview()] + lessons() + [s_min_metrics(), s_close()]
     tpl = head + '\n'.join(slides) + tail
     TITLE = 'Global Health AI Benchmarks @ GDHF 2026'
     tpl = re.sub(r'<title>.*?</title>', f'<title>{TITLE}</title>', tpl, count=1)
