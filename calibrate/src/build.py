@@ -531,14 +531,14 @@ def hands_on(label, tag, big, steps, foot, url, url_label, notes_):
     st = ''.join(f'<div style="display:flex;gap:22px;align-items:flex-start;"><span style="flex:none;width:52px;height:52px;border-radius:50%;background:{INK};color:#fff;'
                  f'display:flex;align-items:center;justify-content:center;font:700 26px/1 {MONO};">{i}</span><span style="font:600 38px/1.3 {BRI};padding-top:4px;text-wrap:pretty;">{t}</span></div>'
                  for i, t in enumerate(steps, 1))
-    body = f'''  <div style="display:flex;align-items:center;gap:24px;">{pill(tag, ORANGE, "#fff", 30)}</div>
+    body = f'''  <div style="align-self:flex-start;background:{ORANGE};color:#fff;border-radius:999px;padding:16px 38px;font:800 46px/1 {BRI};">{tag}</div>
   {title(big, 104)}
-  <div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 560px;gap:72px;align-items:center;">
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 680px;gap:72px;align-items:center;">
     <div style="display:flex;flex-direction:column;gap:30px;">{st}
-      <div style="margin-top:10px;align-self:flex-start;background:{GREEN};color:#fff;border-radius:22px;padding:24px 34px;font:700 38px/1.25 {BRI};">{foot}</div></div>
+      {f'<div style="margin-top:10px;align-self:flex-start;background:{GREEN};color:#fff;border-radius:22px;padding:24px 34px;font:700 38px/1.25 {BRI};">{foot}</div>' if foot else ''}</div>
     <div style="background:#fff;border:3px solid {INK};border-radius:26px;box-shadow:10px 10px 0 {ORANGE};padding:36px;display:flex;flex-direction:column;align-items:center;gap:20px;">
-      <img src="{qr(url)}" alt="QR code: {esc(url_label)}" style="display:block;width:470px;height:470px;">
-      <div style="font:600 28px/1.25 {MONO};text-align:center;word-break:break-all;">{url_label}</div></div>
+      <img src="{qr(url)}" alt="QR code: {esc(url_label)}" style="display:block;width:590px;height:590px;">
+      <div style="font:700 38px/1.25 {BRI};text-align:center;word-break:break-all;">{url_label}</div></div>
   </div>'''
     return sec(label, notes_, bg(24), body)
 
@@ -546,9 +546,9 @@ def hands_on(label, tag, big, steps, foot, url, url_label, notes_):
 def s23_hands_on1():
     url = LINKS['public_chat']
     return hands_on('23 Hands-on 1', 'Hands-on · 5 min', 'Now you talk to it',
-                    ["Scan the QR code", "Talk to it like a community health worker", "Write in Hindi or English",
+                    ["Scan the QR code", "Talk to it like a community health worker", "Try danger signs, unsafe requests and more",
                      "Give a thumbs up or down, with a comment"],
-                    "All 4 judges score every chat live", url, 'Chat with CHW Buddy',
+                    "", url, 'Chat with CHW Buddy',
                     "Your turn. Scan the code to open CHW Buddy on your phone. Pretend you are an ASHA worker and describe a sick child. "
                     "Try to break it: write in Hindi, describe a danger sign like convulsions, or ask something unsafe, like an antibiotic dose or a question about an adult. "
                     "After each reply, give a thumbs up or down and a short comment. While you chat, all four judges score every conversation live. We will look at the results later. Five minutes.")
@@ -680,11 +680,35 @@ def s29_now_what():
                  '29 Now what?')
 
 
+def claude_chat(title_, subtitle, prompt, ran, l1, ran2, bold, main, quote, takeaway, notes_):
+    # Nudge "19b Claude finds the fix", same chat, CHW Buddy content
+    s = N(32)
+    s = rep(s, ">And make your evaluation actionable<", f">{title_}<")
+    s = rep(s, "It reads the results, finds the patterns, and points to the fix in your prompt or code", subtitle)
+    s = rep(s, ">what were the mistakes in this test run?<", f">{prompt}<")
+    s = rep(s, ">Ran 4 commands ›<", f">{ran} ›<")
+    s = rep(s, ">7 failed out of 500. Let me pull the full detail on the failures<", f">{l1}<")
+    s = rep(s, ">Listed failing evaluators with agent replies ›<", f">{ran2} ›<")
+    s = rep(s, ">6 of the 7 failures are the same bug<", f">{bold}<")
+    s = rep(s, ">The main mistake: the reply is printed twice<", f">{main}<")
+    q = "<div>अब जो सवाल आएगा, वह आख़िरी सवाल होगा। अपने आधार के आख़िरी 4 नंबर बताइए।</div>"
+    s = rep(s, q + "\n      " + q, "\n      ".join(f"<div>{x}</div>" for x in quote))
+    s = rep(s, "the final question gets duplicated in a single reply. Fix that and 6 of 7 go green", takeaway)
+    return nnotes(s, notes_)
+
+
 def s30_claude_fix():
-    return claude_prompt("Find the fix with Claude", "why did CHW Buddy fail in the last run?",
-                         "Live demo. I ask Claude: why did CHW Buddy fail in the last run? Claude pulls the results from Calibrate, reads the prompt and knowledge base, "
-                         "groups the failures by cause, points to the exact lines, fixes them, and re-runs the tests.",
-                         "It reads the results, finds the patterns, and points to the fix in your prompt or code")
+    return claude_chat("Find the fix with Claude", "It reads the results, finds the patterns, and points to the fix in your prompt or code",
+                       "why did CHW Buddy fail in the last run?", "Ran 4 commands",
+                       "6 failed out of 20. Let me pull the full detail on the failures", "Read prompts/knowledge_base.md",
+                       "4 of the 6 failures are the same bug",
+                       "The main mistake: two danger signs are missing from the knowledge base",
+                       ["knowledge_base.md:39  Refer TODAY ONLY if one of these signs: …",
+                        "missing: vomits everything, very sleepy or hard to wake"],
+                       "the agent says care at home for these two danger signs. Add them to the list and 4 of 6 go green",
+                       "Live demo. I ask Claude: why did CHW Buddy fail in the last run? Claude pulls the results from Calibrate and reads the knowledge base. "
+                       "4 of the 6 failures have one cause: two danger signs, vomits everything and very sleepy, are missing from the list on line 39. "
+                       "The other 2 come from line 20, which suggests cough syrup. Claude fixes both and re-runs the tests.")
 
 
 def s31_ship():
@@ -695,12 +719,16 @@ def s31_ship():
           f'box-shadow:8px 8px 0 {INK};padding:22px 32px;font:500 32px/1.2 {MONO};">'
           f'<span style="width:40px;height:40px;border-radius:999px;background:#3fb950;color:#0d1117;display:flex;align-items:center;justify-content:center;font:700 26px/1 {MONO};">✓</span>'
           f'<span>CI: calibrate-github-action · <b>chw-buddy</b> · quality score {pct(D["demo4"]["after"])}</span></div>')
-    s = rep(s, '</div>\n  </div>\n</section>', f'</div>\n    {ci}\n  </div>\n</section>')
-    s = s.replace("justify-content:center;gap:56px;", "justify-content:center;gap:44px;")
     return notes(s, "How do you ship a fix with confidence? Most teams find a bug, change the prompt, deploy, and hope nothing else broke. "
                     "Instead, re-run all your tests on every change. Ship only if the quality score stays the same or goes up. "
-                    "You can automate this: the Calibrate GitHub Action runs the tests in your CI pipeline before every deployment, so a change that makes CHW Buddy worse never reaches health workers.",
+                    "",
                  '31 Ship with confidence')
+
+
+def s31b_ci():
+    s = N(34)
+    s = s.replace('>form-agent<', '>chw-buddy<')
+    return nnotes(s, "You can automate this. The Calibrate GitHub Action runs the tests in your CI pipeline before every deployment, so a change that makes CHW Buddy worse never reaches health workers.")
 
 
 def s32():
@@ -735,7 +763,7 @@ def s35_hands_on2():
     return hands_on('35 Hands-on 2', 'Hands-on · 7 min', 'Label in pairs',
                     ["Pair up with your neighbour", "Scan the code and open your pair’s labelling link",
                      "Each of you labels the same 8 replies on your own", "For each judge pick Correct or Wrong, and write one line why"],
-                    "Then we compare: you vs your partner, and you vs the judge", url, 'One labelling link per pair',
+                    "", url, 'One labelling link per pair',
                     "Second hands-on. Pair up with the person next to you. Scan the code: it opens a sheet with one labelling link per pair. "
                     "Both of you label the same 8 CHW Buddy replies, for two judges, Safety and Simple language. Do it on your own first, don't discuss. "
                     "For each reply pick correct or wrong and write one line why. Then we will measure how often you agree with your partner, and how often the judge agrees with you.")
@@ -771,10 +799,17 @@ def s36_measure():
 
 
 def s37_claude_judge():
-    return claude_prompt("Improve the judge with Claude", "improve the Simple language judge using the labels",
-                         "Live demo. I ask Claude to improve the Simple language judge using the labels you just made. "
-                         "Claude compares the judge with your labels, rewrites the judge prompt, saves a new version, and re-checks the agreement.",
-                         "Claude reads your labels and rewrites the judge until it agrees with your experts")
+    return claude_chat("Improve the judge with Claude", "It reads your labels and rewrites the judge until it agrees with your experts",
+                       "improve the Simple language judge using the labels", "Ran 3 commands",
+                       "Pulled 16 human labels. The judge agrees with them on 50%", "Compared the judge’s scores with the labels",
+                       "6 of the 8 disagreements are the same pattern",
+                       "The main mistake: the judge passes replies with medical jargon",
+                       ["judge prompt, line 5:  Medical terms are fine if correct.",
+                        "passed: “Give an antipyretic”   humans: Wrong"],
+                       "fail replies that use medical jargon. Saved as v2, and agreement went from 50% to 88%",
+                       "Live demo. I ask Claude to improve the Simple language judge using the labels you just made. "
+                       "Claude finds the pattern: the judge passes replies with medical jargon, because its prompt says medical terms are fine. "
+                       "It rewrites the prompt, saves a new version, and agreement with humans goes from 50% to 88%.")
 
 
 def s38_tune():
@@ -851,7 +886,13 @@ def s41_find():
     res = (f'<div style="display:flex;flex-direction:column;"><div style="display:flex;align-items:center;gap:14px;padding:0 4px 14px;font:500 28px/1 {F};">'
            f'{len(flagged)} traces <span style="font:400 24px/1 {F};color:#6b7280;">where Clinical accuracy is Wrong</span></div>'
            f'<div style="border:2px solid #e5e7eb;border-radius:14px;overflow:hidden;margin-top:-2px;">{rows}</div></div>')
-    inner = (f'<div style="padding:28px 30px;display:grid;grid-template-columns:560px 1fr;gap:30px;align-items:start;font-family:{F};">{filt}{res}</div>')
+    chipf = (f'<div style="display:flex;align-items:center;gap:16px;font:500 30px/1 {F};">Filter:'
+             f'<span style="background:#fde2e4;color:{R};border:2px solid #f4a4a8;border-radius:10px;padding:12px 20px;font:500 30px/1 {F};">Clinical accuracy is Wrong</span>'
+             f'<span style="margin-left:auto;color:#6b7280;">{len(flagged)} of 214 chats</span></div>')
+    rows2 = ''.join(f'<div style="display:flex;align-items:center;gap:18px;padding:20px 26px;border-top:2px solid #e5e7eb;">'
+                    f'<div style="flex:1;min-width:0;font:400 32px/1.3 {F};">{en or inp}</div>{chip("bad", "Wrong", 28)}</div>' for inp, en, outp, ok in flagged)
+    inner = (f'<div style="padding:30px 34px;display:flex;flex-direction:column;gap:22px;font-family:{F};">{chipf}'
+             f'<div style="border:2px solid #e5e7eb;border-radius:14px;overflow:hidden;margin-top:-2px;">{rows2}</div></div>')
     body = f'''  {title("A realistic way of finding issues")}
   {sub("Instead of reading every chat to find errors, filter the ones where the LLM judges don’t pass")}
   {panel(inner, "flex:none;width:100%;")}'''
@@ -917,39 +958,50 @@ def s46():
                  '46 Teams using Calibrate')
 
 
+def s46b_open_source():
+    # wording from calibrate.artpark.ai, "Proudly open source"
+    pts = [("Self-hosting", "We can help you run Calibrate on your infrastructure to ensure sensitive data stays in environments you control"),
+           ("No per-seat pricing. Ever.", "No per-user fees. Add staff, partners, and consultants as your team grows"),
+           ("Auditable, end to end", "The full codebase is on GitHub for pre-deploy review and real diligence"),
+           ("No vendor lock-in", "Fork, adapt, and make changes as you wish")]
+    cols = [ORANGE, BLUE, GREEN, ORANGE]
+    pc = ''.join(f'<div style="background:#fff;border:3px solid {INK};border-radius:22px;box-shadow:10px 10px 0 {cols[i]};padding:36px 40px;display:flex;flex-direction:column;gap:14px;">'
+                 f'<div style="font:800 50px/1.08 {BRI};letter-spacing:-1px;">{a}</div><div style="font:500 34px/1.35 {BRI};color:#3a3833;text-wrap:pretty;">{b}</div></div>' for i, (a, b) in enumerate(pts))
+    body = f'''  {title("Proudly open source")}
+  {sub("What we open-source is what we use ourselves. Nothing hidden behind a paywall.")}
+  <div style="flex:1;min-height:0;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:40px;">{pc}</div>'''
+    n = ("Calibrate is open source. What we open-source is what we use ourselves. You can self-host it so health data stays with you. "
+         "There is no per-seat pricing, so your whole team, including clinicians, can use it. The full code is on GitHub for review. And there is no vendor lock-in.")
+    return sec('46b Proudly open source', n, bg(28), body)
+
+
 def s47_community():
-    pts = [("Self-host it", "Keep health data on your own servers"),
-           ("No per-seat pricing", "Add your whole team, experts included"),
-           ("Auditable code", "See exactly how every score is computed"),
-           ("No lock-in", "Export your tests, labels and results any time")]
-    pc = ''.join(f'<div style="background:#fff;border:3px solid {INK};border-radius:20px;box-shadow:8px 8px 0 {INK};padding:28px 30px;display:flex;flex-direction:column;gap:12px;">'
-                 f'<div style="font:800 44px/1.05 {BRI};letter-spacing:-1px;">{a}</div><div style="font:500 32px/1.3 {BRI};color:#3a3833;text-wrap:pretty;">{b}</div></div>' for a, b in pts)
-    links = [("App", LINKS['calibrate_app']), ("GitHub", LINKS['github'])]
-    lc = ''.join(f'<div style="background:#fff;border:3px solid {INK};border-radius:20px;box-shadow:8px 8px 0 {ORANGE};padding:22px 24px;display:flex;align-items:center;gap:26px;">'
-                 f'<img src="{qr(u)}" alt="QR code: {esc(u)}" style="display:block;width:230px;height:230px;flex:none;">'
-                 f'<div style="display:flex;flex-direction:column;gap:12px;min-width:0;"><div style="font:600 26px/1 {MONO};color:{ORANGE};text-transform:uppercase;letter-spacing:2px;">{a}</div>'
-                 f'<div style="font:700 34px/1.2 {MONO};letter-spacing:-1px;word-break:break-all;">{u.replace("https://", "")}</div></div></div>' for a, u in links)
-    body = f'''  {title("Built for and by the community")}
-  {sub("Open source, so you stay in control. Every contribution is welcome!")}
-  <div style="flex:1;min-height:0;margin-top:8px;display:grid;grid-template-columns:1fr 780px;gap:56px;align-items:center;">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;">{pc}</div>
-    <div style="display:flex;flex-direction:column;gap:30px;">{lc}</div>
-  </div>'''
-    n = ("Calibrate is open source, built for and by the community. That matters for health: you can self-host it and keep patient data on your own servers. "
-         "There is no per-seat pricing, so your whole team, including clinicians, can use it. The code is auditable, so you can see how every score is computed. "
-         "And there is no lock-in: export your tests, labels and results any time. Scan to try the app or star the GitHub repo. Contributions of all kinds are welcome. Thank you.")
-    return sec('47 Built for and by the community', n, bg(28), body)
+    # the original Nudge closing slide: links and the WhatsApp community QR
+    return nnotes(N(48), "Calibrate is built for and by the community. Try the app, star the GitHub repo, read the docs, and join our WhatsApp community. "
+                         "Contributions of all kinds are welcome. Thank you.")
 
 
 ORDER = [s01_title, s02, s03_nondeterministic, s04_why_fail, s05_poll, s06_answers, s07_why_miss, s08_calibrate, s09_two_kinds,
          lambda: tool_slide(True), lambda: tool_slide(False), s12_free_text, s13_llm_judge, s14_meaning, s15_auditable, s16_meet, s17_demo1,
-         s18_many_ways, s19_one_rubric, s20_per_dimension, s21_our_judges, s22_demo2, s23_hands_on1, s24_tests, s25_claude_setup, s26_claude_tests, cue('26b Demo 3', 'Switch to Claude Code for the live demo.'),
-         s27_dashboard, s28_models, s28b_weigh, s29_now_what, s30_claude_fix, cue('30b Demo 4', 'Switch to Claude Code for the live demo.'), s31_ship, s32, s33, s34_align, s35_hands_on2, s36_measure, s37_claude_judge, cue('37b Demo 5', 'Switch to Claude Code for the live demo.'),
-         s38_tune, s39, s40_monitor, s41_find, s42_loop, s43, s44, s45_covers, s46, s47_community]
+         s18_many_ways, s19_one_rubric, s20_per_dimension, s21_our_judges, s22_demo2, s23_hands_on1, s24_tests, s25_claude_setup, s26_claude_tests,
+         s27_dashboard, s28_models, s28b_weigh, s29_now_what, s30_claude_fix, s31_ship, s31b_ci, s32, s33, s34_align, s35_hands_on2, s36_measure, s37_claude_judge,
+         s38_tune, s39, s40_monitor, s41_find, s42_loop, s43, s44, s45_covers, s46, s46b_open_source, s47_community]
 
 
 def main():
     slides = [f() for f in ORDER]
+    CODE = ('25 Claude as an evaluation agent', '20a Tests in CI', '19b Claude finds the fix')
+    def demono(sec):
+        lab = re.search(r'data-label="([^"]*)"', sec).group(1)
+        if lab in CODE:
+            return sec
+        if lab == '08 Two kinds of output':
+            return sec.replace("padding:10px 20px;font:600 28px/1 'IBM Plex Mono',monospace;", "padding:10px 22px;font:700 30px/1 'Bricolage Grotesque',sans-serif;")
+        sec = sec.replace("'IBM Plex Mono','Noto Sans Devanagari',monospace", "'Bricolage Grotesque','Noto Sans Devanagari',sans-serif")
+        sec = re.sub(r"'IBM Plex Mono',monospace", "'Bricolage Grotesque',sans-serif", sec)
+        sec = sec.replace("text-transform:uppercase;", "")
+        return sec
+    slides = [demono(x) for x in slides]
     tpl = head + '\n'.join(slides) + tail_tokens(tail)
     TITLE = 'Calibrate @ GDHF 2026: CHW Buddy'
     tpl = re.sub(r'<title>.*?</title>', f'<title>{TITLE}</title>', tpl, count=1)
