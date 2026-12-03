@@ -681,36 +681,87 @@ def s29_now_what():
                  '29 Now what?')
 
 
-def claude_chat(title_, subtitle, prompt, ran, l1, ran2, bold, main, quote, takeaway, notes_):
-    # Nudge "19b Claude finds the fix" box, with fewer, bigger lines so a room can read it
-    s = N(32)
-    s = rep(s, ">And make your evaluation actionable<", f">{title_}<")
-    s = rep(s, "It reads the results, finds the patterns, and points to the fix in your prompt or code", subtitle)
-    i = s.index('<div style="align-self:flex-end;background:#2a2a2a;')
-    k = s.rindex('</div>\n</section>')
-    G = "'Geist','Noto Sans Devanagari',-apple-system,sans-serif"
-    chips = ''.join(f'<span style="background:#3a2322;color:#ff9b93;border-radius:14px;padding:12px 24px;font:600 40px/1.2 {G};">{q}</span>' for q in quote)
-    inner = (f'<div style="align-self:flex-end;background:#2a2a2a;border-radius:20px;padding:20px 32px;font:400 40px/1.3 {G};color:#e8e8e8;">{prompt}</div>\n'
-             f'    <div style="font:400 40px/1.3 {G};color:#b5b5b5;margin-top:10px;">{l1}. {bold}:</div>\n'
-             f'    <div style="font:700 52px/1.2 {G};color:#fff;">{main}</div>\n'
-             f'    <div style="display:flex;flex-wrap:wrap;gap:18px;">{chips}</div>\n'
-             f'    <div style="margin-top:auto;background:#16351f;border:2px solid #2f7a45;border-radius:16px;padding:22px 28px;font:500 40px/1.3 {G};color:#e8f5ec;"><b style="color:#7ee2a0;">Fix:</b> {takeaway}</div>\n  ')
-    s = s[:i] + inner + s[k:]
-    s = s.replace("padding:36px 48px;display:flex;flex-direction:column;gap:18px;overflow:hidden;", "padding:44px 56px;display:flex;flex-direction:column;gap:26px;overflow:hidden;", 1)
-    return nnotes(s, notes_)
+def claude_code(title_, subtitle, prompt, tools, lead, items, fix, notes_):
+    # Claude Code desktop app look: light window, user bubble, collapsed tool steps, reply, composer
+    S = "'Geist','Noto Sans Devanagari',-apple-system,sans-serif"
+    steps = ''.join(f'<div style="display:flex;align-items:center;gap:14px;font:400 28px/1.3 {S};color:#73726c;">'
+                    f'<span style="font-size:22px;">›</span><span>{"Ran" if c[0] == "Bash" else "Read"} <span style="font-family:\'IBM Plex Mono\',ui-monospace,monospace;color:#5e5d59;">{c[1]}</span></span>'
+                    f'<span style="color:#a3a29c;">· {o}</span></div>' for c, o in tools)
+    bullets = ''.join(f'<li style="margin:4px 0;">{x}</li>' for x in items)
+    win = (f'<div style="flex:1;min-height:0;background:#faf9f5;border:3px solid {INK};border-radius:18px;box-shadow:8px 8px 0 {INK};overflow:hidden;display:flex;flex-direction:column;font-family:{S};">'
+           f'<div style="display:flex;align-items:center;gap:12px;padding:12px 22px;background:#f0eee6;border-bottom:2px solid #e3e0d6;">'
+           f'<span style="width:18px;height:18px;border-radius:50%;background:#ff5f57;"></span><span style="width:18px;height:18px;border-radius:50%;background:#febc2e;"></span>'
+           f'<span style="width:18px;height:18px;border-radius:50%;background:#28c840;"></span>'
+           f'<span style="margin-left:18px;font:500 26px/1 {S};color:#3d3d3a;"><span style="color:#d97757;">✻</span> Claude Code</span>'
+           f'<span style="margin-left:auto;font:400 24px/1 {S};color:#73726c;background:#e8e5da;border-radius:8px;padding:6px 14px;">chw-buddy</span></div>'
+           f'<div style="flex:1;min-height:0;padding:22px 46px 20px;display:flex;flex-direction:column;gap:16px;">'
+           f'<div style="align-self:flex-end;background:#f0eee6;border-radius:18px;padding:14px 24px;font:400 32px/1.35 {S};color:#141413;">{prompt}</div>'
+           f'{steps}'
+           f'<div style="font:400 36px/1.4 {S};color:#141413;">{lead}</div>'
+           f'<ul style="margin:0;padding-left:44px;font:600 36px/1.4 {S};color:#b4442f;">{bullets}</ul>'
+           f'<div style="font:400 36px/1.4 {S};color:#141413;"><b style="color:#2f7a45;">Fix:</b> {fix}</div>'
+           f'<div style="margin-top:auto;display:flex;align-items:center;background:#fff;border:2px solid #e3e0d6;border-radius:18px;padding:12px 14px 12px 24px;">'
+           f'<span style="flex:1;font:400 28px/1 {S};color:#a3a29c;">Reply to Claude…</span>'
+           f'<span style="width:44px;height:44px;border-radius:12px;background:#d97757;color:#fff;display:flex;align-items:center;justify-content:center;font:700 26px/1 {S};">↑</span></div>'
+           f'</div></div>')
+    body = f'''  {title(title_)}
+  {sub(subtitle)}
+  {win}'''
+    return sec(title_, notes_, bg(28), body)
 
 
 def s30_claude_fix():
-    return claude_chat("Find the fix with Claude", "It reads the results, finds the patterns, and points to the fix in your prompt or code",
-                       "why did CHW Buddy fail in the last run?", "Ran 4 commands",
-                       "6 of 20 tests failed", "",
-                       "4 have the same cause",
-                       "Two danger signs are missing from the list to refer today",
+    return claude_code("Find the fix with Claude", "It reads the results, finds the patterns, and points to the fix in your prompt or code",
+                       "why did CHW Buddy fail in the last run?",
+                       [(("Bash", "calibrate agent-tests get-run"), "6 of 20 tests failed"),
+                        (("Read", "prompts/knowledge_base.md"), "Read 52 lines")],
+                       "4 of the 6 failures have the same cause. Two danger signs are missing from the list to refer today (line 39):",
                        ["Child vomits everything", "Child is very sleepy or hard to wake"],
                        "add both signs to that list in the knowledge base",
                        "Live demo. I ask Claude: why did CHW Buddy fail in the last run? Claude pulls the results from Calibrate and reads the knowledge base. "
                        "4 of the 6 failures have one cause: two danger signs, vomits everything and very sleepy, are missing from the list of signs to refer today. "
                        "Claude points to the fix: add them to the list.")
+
+
+def s36b_disagreements():
+    # Calibrate labelling results: where your labels and the LLM judge differ (Simple language)
+    S = V.F
+    def lab(ok):
+        return V.chip("ok", "✓ Correct") if ok else V.chip("bad", "✕ Wrong")
+    rows = [("Give an antipyretic like paracetamol as per body weight and do an RDT to rule out malaria.", False, True),
+            ("Administer ORS for rehydration and assess for dehydration signs such as sunken eyes and reduced skin turgor.", False, True),
+            ("The child may have lethargy due to hypoglycaemia or sepsis. Refer for IMCI assessment.", False, True),
+            ("Fast breathing is a danger sign. Take the child to the health centre today.", True, True)]
+    body_rows = ''.join(
+        f'<div style="display:grid;grid-template-columns:1fr 230px 230px 150px;gap:24px;align-items:center;padding:24px 30px;border-top:2px solid #ececec;{"background:#fff5f5;" if h != j else ""}">'
+        f'<div style="font:400 36px/1.35 {S};">{r}</div><div>{lab(h)}</div><div>{lab(j)}</div>'
+        f'<div style="font:600 28px/1 {S};color:{"#dc2626" if h != j else "#16a34a"};">{"Disagree" if h != j else "Agree"}</div></div>' for r, h, j in rows)
+    inner = (f'<div style="padding:30px 36px;font-family:{S};">'
+             f'<div style="display:flex;align-items:center;gap:18px;margin-bottom:22px;"><span style="font:500 34px/1 {S};">Simple language</span>{V.chip("ver", "v1")}'
+             f'<span style="margin-left:auto;font:500 32px/1 {S};color:#555;">Agreement with your labels: <b style="color:#dc2626;">50%</b></span></div>'
+             f'<div style="border:2px solid #e5e5e5;border-radius:18px;overflow:hidden;">'
+             f'<div style="display:grid;grid-template-columns:1fr 230px 230px 150px;gap:24px;padding:18px 30px;background:#fafafa;font:500 28px/1 {S};color:#6b7280;">'
+             f'<div>AI response</div><div>Your label</div><div>LLM judge</div><div></div></div>{body_rows}</div></div>')
+    p = V.scaled(inner, 2400, 690, 0.70)
+    body = f'''  {title("Analyze the disagreements")}
+  {sub("See exactly where the LLM judge and your experts differ")}
+  <div style="flex:1;min-height:0;display:flex;justify-content:center;align-items:center;"><div style="background:#fff;border:3px solid {INK};border-radius:18px;box-shadow:8px 8px 0 {INK};padding:12px;">{p}</div></div>'''
+    n = ("Before fixing the LLM judge, look at where it disagrees with you. For Simple language, it agrees with your labels only half the time. "
+         "The pattern is clear: every reply full of medical words, like antipyretic, RDT or skin turgor, you marked Wrong, and the LLM judge marked Correct.")
+    return sec('36b Analyze the disagreements', n, bg(28), body)
+
+
+def s37_claude_judge():
+    return claude_code("Improve the LLM judge with Claude", "It compares the LLM judge with your labels and points to the fix in its prompt",
+                       "improve the Simple language LLM judge using the labels",
+                       [(("Bash", "calibrate annotation-tasks get-agreement"), "LLM judge agrees with your labels 50% of the time"),
+                        (("Read", "judges/simple_language.txt"), "Read 12 lines")],
+                       "6 of the 8 disagreements have the same cause. The LLM judge passes replies that use medical words:",
+                       ["Prompt line 5: “Medical terms are fine if correct”", "Your labels: “antipyretic” is Wrong"],
+                       "change the prompt so replies that use medical words fail",
+                       "Live demo. I ask Claude to improve the Simple language LLM judge using the labels you just made. "
+                       "Claude finds the pattern: the LLM judge passes replies with medical words, because its prompt says medical terms are fine. "
+                       "Claude points to the fix: change the LLM judge prompt so medical words fail.")
 
 
 def s31_ship():
@@ -798,19 +849,6 @@ def s36_measure():
                     f"For {a['name']}, you agree with each other {a['hh']}% of the time, but the judge agrees with you only {a['lh']}%, no better than chance. "
                     "That judge is too lenient: it passes long, technical replies that you marked wrong. We need to fix the judge, not the agent.",
                  '36 Measure alignment')
-
-
-def s37_claude_judge():
-    return claude_chat("Improve the LLM judge with Claude", "It compares the LLM judge with your labels and points to the fix in its prompt",
-                       "improve the Simple language LLM judge using the labels", "Ran 3 commands",
-                       "The LLM judge agrees with your labels only 50% of the time", "",
-                       "6 of 8 disagreements have the same cause",
-                       "The LLM judge passes replies that use medical words",
-                       ["Prompt: medical terms are fine", "Your labels: “antipyretic” is Wrong"],
-                       "change the LLM judge prompt so replies that use medical words fail",
-                       "Live demo. I ask Claude to improve the Simple language LLM judge using the labels you just made. "
-                       "Claude finds the pattern: the LLM judge passes replies with medical words, because its prompt says medical terms are fine. "
-                       "Claude points to the fix: change the LLM judge prompt so medical words fail.")
 
 
 def s38_tune():
@@ -1007,7 +1045,7 @@ def s48_links():
 ORDER = [s01_title, s02, s03_nondeterministic, s04_why_fail, s05_poll, s06_answers, s07_why_miss, s08_calibrate, s09_two_kinds,
          lambda: tool_slide(True), lambda: tool_slide(False), s12_free_text, s13_llm_judge, s14_meaning, s15_auditable, s17_demo1,
          s18_many_ways, s19_one_rubric, s20_per_dimension, s21_our_judges, s22_demo2, s23_hands_on1, s24_tests, s25_claude_setup, s26_claude_tests,
-         s27_dashboard, s28_models, s28b_weigh, s29_now_what, s30_claude_fix, s31_ship, s31b_ci, s32, s33, s34_align, s35_hands_on2, s36_measure, s37_claude_judge,
+         s27_dashboard, s28_models, s28b_weigh, s29_now_what, s30_claude_fix, s31_ship, s31b_ci, s32, s33, s34_align, s35_hands_on2, s36_measure, s36b_disagreements, s37_claude_judge,
          s38_tune, s39, s40_monitor, s41_find, s42_loop, s43, s44, s45_covers, s46, s46b_open_source, s47_community, s48_links]
 
 
