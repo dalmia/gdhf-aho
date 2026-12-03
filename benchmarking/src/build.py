@@ -405,7 +405,7 @@ ARMMAN_3 = checklist("The 3 dimensions ARMMAN kept", [
 
 
 def PH(t):
-    return f'“<i>{t}</i>”'
+    return f'<b style="font-weight:800;">“{t}”</b>'
 
 
 FIX = {
