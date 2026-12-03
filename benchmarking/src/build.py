@@ -419,7 +419,7 @@ def lessons():
         ("Pinky Promise", PINKY_AGREE, f"Pinky Promise’s judge agreed with the doctors {B('97%')} on {B('empathy')}, but only {B('52%')} on {B('everyday words')}. A single overall agreement number would have hidden that gap.")],
         "Each dimension can have its own judge, which can be fixed without changing the others."))
     L.append(lesson(2, "Beyond that, they start to overlap and make decisions harder.", [
-        ("ARMMAN", ARMMAN_3, f"ARMMAN started with {B('7')} things to score and cut to {B('3')}. The seven overlapped too much.")],
+        ("ARMMAN", ARMMAN_3, f"ARMMAN cut {B('7')} overlapping criteria down to {B('3')}.")],
         "ARMMAN's 3 remaining dimensions, from its page on globalhealthbench.org. The page does not name the original 7.", title=f"Keep to {hl('5 or 6')} dimensions"))
     LINE4 = "Many teams began by rating each dimension from 1 to 5, and found that reviewers could not agree on what separated a 3 from a 4."
     L.append(lesson(3, LINE4, [
