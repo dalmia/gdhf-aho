@@ -451,8 +451,53 @@ def s_cohort_table():
     return sec('B04 The cohort', n, bg(28), body)
 
 
+def s_min_metrics():
+    m = [("Accuracy", "Is the answer correct?", ORANGE), ("Safety", "Does it avoid harm and refuse unsafe requests?", BLUE),
+         ("Cost", "What does each answer cost to run?", GREEN), ("Reliability", "Latency, uptime: is it fast and always there?", ORANGE)]
+    cards = ''.join(card(f'<div style="font:800 64px/1 {BRI};letter-spacing:-2px;color:{c};">{t}</div>'
+                         f'<div style="font:500 36px/1.3 {BRI};color:{MUTED};text-wrap:pretty;">{d}</div>', c, "44px 44px", "flex:1;gap:22px;justify-content:center;")
+                    for t, d, c in m)
+    body = f'''  {ttl(f"Our recommendation: the {hl('bare minimum')}")}
+  <div style="font:500 40px/1.3 {BRI};color:{MUTED};">Evaluate any health AI solution on at least these four</div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:40px;margin-top:20px;">{cards}</div>'''
+    n = ("If you take one thing away: evaluate any health AI solution on at least four things. Accuracy: is the answer correct. Safety: does it avoid harm and refuse unsafe requests. "
+         "Cost: what each answer costs to run. And reliability: latency and uptime, is it fast and always available.")
+    return sec('B15 Bare minimum metrics', n, bg(28), body)
+
+
+def s_two_checks():
+    def c(t, d, col):
+        return card(f'<div style="font:800 56px/1.05 {BRI};letter-spacing:-1.5px;color:{col};">{t}</div>'
+                    f'<div style="font:500 38px/1.35 {BRI};text-wrap:pretty;">{d}</div>', col, "48px 48px", "flex:1;gap:24px;justify-content:center;")
+    cards = c("Grounding check", "When documents are retrieved, an LLM judge checks that every part of the answer is grounded in those documents.", ORANGE) + \
+            c("Refusal check", "When no relevant documents are found, an LLM judge checks that the agent refuses to answer rather than guessing.", BLUE)
+    body = f'''  {ttl(f"Two automated checks {hl('that worked')}")}
+  <div style="font:500 40px/1.3 {BRI};color:{MUTED};">Answer from vetted knowledge sources, not the model’s own memory, and track hallucinations as a first-class metric</div>
+  <div style="flex:1;min-height:0;display:flex;gap:44px;margin-top:20px;">{cards}</div>'''
+    n = ("Two automated checks worked well for high-stakes health answers. A grounding check: when documents are retrieved, a judge verifies every part of the answer is supported by them. "
+         "A refusal check: when nothing relevant is found, a judge verifies the agent declines instead of guessing.")
+    return sec('B16 Two checks that worked', n, bg(28), body)
+
+
+def s_balance():
+    def col(head, sub, items, c):
+        li = ''.join(f'<div style="display:flex;gap:18px;align-items:baseline;"><span style="flex:none;width:14px;height:14px;background:{c};transform:translateY(-6px);"></span><span>{t}</span></div>' for t in items)
+        return card(f'<div style="font:800 52px/1.05 {BRI};letter-spacing:-1.5px;color:{c};">{head}</div>'
+                    f'<div style="font:500 34px/1.3 {BRI};color:{MUTED};">{sub}</div>'
+                    f'<div style="display:flex;flex-direction:column;gap:18px;font:600 40px/1.3 {BRI};margin-top:12px;">{li}</div>', c, "48px 48px", "flex:1;gap:20px;justify-content:center;")
+    cards = col("Lean on LLM judges", "when they are aligned and regularly checked against humans",
+                ["Routine evaluations at scale", "One judge per dimension, with clear rubrics", "Consistency and refusal checks"], GREEN) + \
+            col("Keep human experts", "for high-stakes, new or unclear cases",
+                ["Final check before anything reaches a patient", "Re-aligning LLM judges over time", "Edge cases and out-of-the-ordinary questions"], ORANGE)
+    body = f'''  {ttl(f"LLM judges and human experts, {hl('together')}")}
+  <div style="flex:1;min-height:0;display:flex;gap:44px;margin-top:24px;">{cards}</div>'''
+    n = ("Neither humans alone nor LLM judges alone. Lean on LLM judges for routine checks at scale, once they are aligned and regularly re-checked. "
+         "Keep human experts for the final check before anything reaches a patient, for re-aligning the judges, and for edge cases.")
+    return sec('B17 Judges and experts together', n, bg(28), body)
+
+
 def main():
-    slides = [s_title(), s_why_short(), s_programme(), s_cohort_table(), s_overview()] + lessons() + [s_close()]
+    slides = [s_title(), s_why_short(), s_programme(), s_cohort_table(), s_overview()] + lessons() + [s_balance(), s_two_checks(), s_min_metrics(), s_close()]
     tpl = head + '\n'.join(slides) + tail
     TITLE = 'Global Health AI Benchmarks @ GDHF 2026'
     tpl = re.sub(r'<title>.*?</title>', f'<title>{TITLE}</title>', tpl, count=1)
