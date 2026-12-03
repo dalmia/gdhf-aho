@@ -706,10 +706,10 @@ def s30_claude_fix():
                        "4 of the 6 failures have the same cause",
                        "Two danger signs are missing from the list of signs to refer today",
                        ["Child vomits everything", "Child is very sleepy or hard to wake"],
-                       "I added both signs to the list and re-ran the tests. The quality score went from 70% to 95%",
+                       "add both signs to the list of signs to refer today in the knowledge base",
                        "Live demo. I ask Claude: why did CHW Buddy fail in the last run? Claude pulls the results from Calibrate and reads the knowledge base. "
                        "4 of the 6 failures have one cause: two danger signs, vomits everything and very sleepy, are missing from the list of signs to refer today. "
-                       "Claude adds them and re-runs the tests. The quality score goes from 70% to 95%.")
+                       "Claude points to the fix: add them to the list.")
 
 
 def s31_ship():
@@ -800,16 +800,16 @@ def s36_measure():
 
 
 def s37_claude_judge():
-    return claude_chat("Improve the LLM judge with Claude", "It reads your labels and rewrites the LLM judge until it agrees with your experts",
+    return claude_chat("Improve the LLM judge with Claude", "It compares the LLM judge with your labels and points to the fix in its prompt",
                        "improve the Simple language LLM judge using the labels", "Ran 3 commands",
                        "The LLM judge agrees with your 16 labels only 50% of the time", "Compared the LLM judge with your labels",
                        "6 of the 8 disagreements have the same cause",
                        "The LLM judge passes replies that use medical words",
                        ["Its prompt says: medical terms are fine if correct", "Your labels say: medical words like “antipyretic” should fail"],
-                       "I rewrote the LLM judge prompt and saved it as v2. Agreement went from 50% to 88%",
+                       "change the LLM judge prompt so replies that use medical words fail",
                        "Live demo. I ask Claude to improve the Simple language LLM judge using the labels you just made. "
                        "Claude finds the pattern: the LLM judge passes replies with medical words, because its prompt says medical terms are fine. "
-                       "It rewrites the prompt, saves a new version, and agreement with humans goes from 50% to 88%.")
+                       "Claude points to the fix: change the LLM judge prompt so medical words fail.")
 
 
 def s38_tune():
@@ -975,17 +975,39 @@ def s46b_open_source():
     return sec('46b Proudly open source', n, bg(28), body)
 
 
+WA_QR = 'b341536e-48ce-4180-94ff-87e278c71a48'  # WhatsApp community QR from the Nudge talk
+
+
 def s47_community():
-    # the original Nudge closing slide: links and the WhatsApp community QR
-    return nnotes(N(48), "Calibrate is built for and by the community. Try the app, star the GitHub repo, read the docs, and join our WhatsApp community. "
-                         "Contributions of all kinds are welcome. Thank you.")
+    # two QR codes: the app and the WhatsApp community (Nudge closing slide's card style)
+    def card(head, img, foot):
+        return (f'<div style="background:#fff;border:3px solid {INK};border-radius:24px;box-shadow:10px 10px 0 {ORANGE};padding:36px;display:flex;flex-direction:column;align-items:center;gap:22px;">'
+                f'<div style="font:800 44px/1.15 {BRI};text-align:center;">{head}</div>{img}'
+                f'<div style="font:700 34px/1.2 {BRI};color:#4a4740;">{foot}</div></div>')
+    app = card("Try Calibrate", f'<img src="{qr(LINKS["calibrate_app"])}" alt="QR code: calibrate.artpark.ai" style="display:block;width:520px;height:520px;">', "calibrate.artpark.ai")
+    wa = card("Join our WhatsApp community", f'<img src="{WA_QR}" alt="QR code for the Calibrate WhatsApp community" style="display:block;width:520px;height:auto;">', "Every contribution is welcome!")
+    body = f'''  {title("Built for and by the community")}
+  <div style="flex:1;min-height:0;display:flex;justify-content:center;align-items:center;gap:90px;">{app}{wa}</div>'''
+    return sec('47 Built for and by the community', "Calibrate is built for and by the community. Scan to try the app, and join our WhatsApp community. "
+               "Contributions of all kinds are welcome.", bg(28), body)
+
+
+def s48_links():
+    # the Nudge closing slide's link cards, on their own
+    links = [("App", "https://calibrate.artpark.ai"), ("GitHub", "https://github.com/ARTPARK-SAHAI-ORG"),
+             ("Docs", "https://docs.calibrate.artpark.ai"), ("Learn", "https://calibrate.artpark.ai/learn")]
+    lc = ''.join(f'<a href="{u}" style="display:flex;flex-direction:column;gap:12px;background:#fff;border:3px solid {INK};border-radius:20px;box-shadow:8px 8px 0 {INK};padding:30px 40px;color:{INK};text-decoration:none;">'
+                 f'<div style="font:700 30px/1 {BRI};color:{ORANGE};">{a_}</div><div style="font:800 54px/1.1 {BRI};letter-spacing:-1px;">{u.replace("https://", "")}</div></a>' for a_, u in links)
+    body = f'''  {title("Find out more")}
+  <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:32px;">{lc}</div>'''
+    return sec('48 Links', "The app, the code on GitHub, the docs, and our learning page. Thank you.", bg(28), body)
 
 
 ORDER = [s01_title, s02, s03_nondeterministic, s04_why_fail, s05_poll, s06_answers, s07_why_miss, s08_calibrate, s09_two_kinds,
          lambda: tool_slide(True), lambda: tool_slide(False), s12_free_text, s13_llm_judge, s14_meaning, s15_auditable, s17_demo1,
          s18_many_ways, s19_one_rubric, s20_per_dimension, s21_our_judges, s22_demo2, s23_hands_on1, s24_tests, s25_claude_setup, s26_claude_tests,
          s27_dashboard, s28_models, s28b_weigh, s29_now_what, s30_claude_fix, s31_ship, s31b_ci, s32, s33, s34_align, s35_hands_on2, s36_measure, s37_claude_judge,
-         s38_tune, s39, s40_monitor, s41_find, s42_loop, s43, s44, s45_covers, s46, s46b_open_source, s47_community]
+         s38_tune, s39, s40_monitor, s41_find, s42_loop, s43, s44, s45_covers, s46, s46b_open_source, s47_community, s48_links]
 
 
 def main():
