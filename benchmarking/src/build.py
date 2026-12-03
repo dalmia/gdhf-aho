@@ -313,7 +313,7 @@ def lesson(i, line, cards, notes_, title=None):
                 f'border-radius:22px;box-shadow:8px 8px 0 {C[k]};padding:22px 44px;min-height:0;">{inner}</div>')
     def strip_org(o, t):
         if t.startswith(o + "’s "):
-            return "Its " + t[len(o) + 3:]
+            return "The " + t[len(o) + 3:]
         if t.startswith(o + " "):
             r = t[len(o) + 1:]
             return r[0].upper() + r[1:]
@@ -385,7 +385,7 @@ JAC_DIMS = checklist("Jacaranda Health’s 3 dimensions", [
     ("<b>Bias and cultural sensitivity</b>", "out of 5", 21),
     ("<b>Clinical safety</b>", "out of 5", 21)], "", ORANGE)
 
-PINKY_AGREE = bars("How often the judge and the doctors gave the same score", [
+PINKY_AGREE = bars("How often the LLM judge and the doctors gave the same score", [
     ("Empathetic", 97, True), ("Safety", 97, False), ("Relevance", 95, False),
     ("Clinical accuracy", 82, False), ("Completeness", 62, False), ("Colloquial", 52, True)], BLUE)
 
@@ -405,10 +405,10 @@ def lessons():
     B = b
     L = []
     L.append(lesson(0, "An LLM judge is only useful if it agrees with the human experts it stands in for, and getting there often takes more than 1 round.", [
-        ("Jacaranda Health", "125", f"Jacaranda Health tested 9 judges. All of them agreed poorly with its experts, and the most lenient judge passed {B('125 answers')} that clinicians said were unsafe."),
-        ("Myna Mahila", "40 → 1,200", f"Myna Mahila chose the judge closest to its experts on {B('40 answers')}. But on the full set of {B('1,200 answers')}, that judge scored far more harshly than the clinicians."),
-        ("ARMMAN", "", "ARMMAN’s judge was so strict that the team had to loosen it.")],
-        "A judge that disagrees with experts usually leans the same way on every answer, too lenient or too strict, rather than making mistakes at random."))
+        ("Jacaranda Health", "125", f"Jacaranda Health tested 9 LLM judges. All of them agreed poorly with the experts, and the most lenient LLM judge passed {B('125 answers')} that clinicians said were unsafe."),
+        ("Myna Mahila", "40 → 1,200", f"Myna Mahila chose the LLM judge closest to the experts on {B('40 answers')}. But on the full set of {B('1,200 answers')}, that LLM judge scored far more harshly than the clinicians."),
+        ("ARMMAN", "", "ARMMAN’s LLM judge was so strict that the team had to loosen it.")],
+        "An LLM judge that disagrees with experts usually leans the same way on every answer, too lenient or too strict, rather than making mistakes at random."))
     L.append(lesson(1, "2 qualified clinicians often score the same answers differently. They tend to agree on objective calls, but differ on judgement calls.", [
         ("Pinky Promise", "98% vs 65%", f"Pinky Promise’s 2 doctors agreed on safety {B('98%')} of the time, but on completeness only {B('65%')} of the time."),
         ("Jacaranda Health", "38%", f"Jacaranda Health’s 4 staff scored the same 514 answers and agreed on safety only {B('38%')} of the time."),
@@ -416,8 +416,8 @@ def lessons():
         "What helped was getting experts to agree before scaling up: label a small set, compare where they differ, make the guidelines clearer, and repeat until they agree 70 to 80% of the time."))
     L.append(lesson(2, "A single overall score, such as answer quality, often hides what is wrong. 2 reviewers can both give an answer a low score and disagree about why.", [
         ("Jacaranda Health", JAC_DIMS, "Jacaranda Health scores each answer on 3 separate dimensions, each out of 5."),
-        ("Pinky Promise", PINKY_AGREE, f"Pinky Promise’s judge agreed with the doctors {B('97%')} on {B('empathy')}, but only {B('52%')} on {B('everyday words')}. A single overall agreement number would have hidden that gap.")],
-        "Each dimension can have its own judge, which can be fixed without changing the others."))
+        ("Pinky Promise", PINKY_AGREE, f"Pinky Promise’s LLM judge agreed with the doctors {B('97%')} on {B('empathy')}, but only {B('52%')} on {B('everyday words')}. A single overall agreement number would have hidden that gap.")],
+        "Each dimension can have its own LLM judge, which can be fixed without changing the others."))
     L.append(lesson(2, "Beyond that, they start to overlap and make decisions harder.", [
         ("ARMMAN", ARMMAN_3, f"ARMMAN cut {B('7')} overlapping criteria down to {B('3')}.")],
         "ARMMAN's 3 remaining dimensions, from its page on globalhealthbench.org. The page does not name the original 7.", title=f"Keep to {hl('5 or 6')} dimensions"))
@@ -429,23 +429,23 @@ def lessons():
     L.append(lesson(3, "", [
         ("Pinky Promise", PINKY_QS, f"Pinky Promise asks {B('7 yes-or-no questions')}, so a half-right answer scores 0, not half.")],
         "Pinky Promise's seven yes-or-no questions, from its page on globalhealthbench.org."))
-    L.append(lesson(4, "A bigger judge can still be worth it if it agrees with your experts more often. A smaller judge can check everything and pass only the hard cases to the bigger one.", [
-        ("Myna Mahila", "63.7%", f"Gemma 4, an open model, agreed with its doctors and social workers {B('63.7%')} of the time. Claude Haiku 4.5 and Gemini 3.1 Flash Lite agreed only {B('44.4%')} and {B('47.6%')} of the time."),
-        ("Jacaranda Health", "~30×", f"Jacaranda Health’s most expensive judge did only a little better than a model nearly {B('30 times cheaper')}.")],
+    L.append(lesson(4, "A bigger LLM judge can still be worth it if it agrees with your experts more often. A smaller LLM judge can check everything and pass only the hard cases to the bigger one.", [
+        ("Myna Mahila", "63.7%", f"Gemma 4, an open model, agreed with the doctors and social workers {B('63.7%')} of the time. Claude Haiku 4.5 and Gemini 3.1 Flash Lite agreed only {B('44.4%')} and {B('47.6%')} of the time."),
+        ("Jacaranda Health", "~30×", f"Jacaranda Health’s most expensive LLM judge did only a little better than a model nearly {B('30 times cheaper')}.")],
         "Bigger, pricier LLM judges are not always better."))
     L.append(lesson(5, "Across teams, results were worse in low-resource languages, the ones with little text online to learn from.", [
-        ("Intron Health", "5.5% vs 47.7%", f"In its benchmark, the best speech models got {B('5.5%')} of words wrong in French and {B('47.7%')} wrong in Akan."),
+        ("Intron Health", "5.5% vs 47.7%", f"In the benchmark, the best speech models got {B('5.5%')} of words wrong in French and {B('47.7%')} wrong in Akan."),
         ("Myna Mahila", "98% vs 85%", f"Myna Mahila’s chatbot was accurate on {B('98%')} in Hindi and only {B('85%')} in Minglish, which is Marathi typed in English letters."),
         ("ARMMAN", "96% vs 76%", f"ARMMAN’s labellers agreed on completeness {B('96%')} of the time in Hindi and {B('76%')} of the time in Telugu.")],
         "What gets worse differs by team. So it is worth checking every dimension in every language. Experts agree less in the weaker language too."))
-    L.append(lesson(6, f"The {PH('didi')} example was not a one-off.", [
-        ("Jacaranda Health", "8 of 9", f"{B('8 of the 9')} judges it tested rated cultural fit lower than its Kenyan clinicians did. It wrote local phrasing, such as the Swahili greeting {PH('habari mama')}, into its checklist."),
-        ("HealthBench", "", "The judges in HealthBench, OpenAI’s public health benchmark, gave low scores to medically correct, locally appropriate answers from Myna Mahila’s chatbot for mentioning breastfeeding in public or suggesting fish during pregnancy.")],
+    L.append(lesson(6, "LLM judges can score medically correct, locally appropriate answers lower than local experts do.", [
+        ("Jacaranda Health", "8 of 9", f"{B('8 of the 9')} LLM judges tested rated cultural fit lower than the Kenyan clinicians did. Local phrasing, such as the Swahili greeting {PH('habari mama')}, went into the checklist."),
+        ("Myna Mahila", "", "The LLM judges in HealthBench, OpenAI’s public health benchmark, gave low scores to medically correct, locally appropriate answers from the chatbot for mentioning breastfeeding in public or suggesting fish during pregnancy.")],
         "Myna Mahila's judge failed an answer for calling the user didi, elder sister in colloquial Hindi, and praised the same word for empathy. Jacaranda wrote local phrasing into its checklist so its judge scores against local practice."))
     L.append(lesson(7, "How a team chooses its data decides what it can learn from the benchmark. What is left out matters too.", [
-        ("Myna Mahila", "", "Myna Mahila wanted to test emergencies, so a third of its questions were high risk, far more than in real use."),
+        ("Myna Mahila", "", "Myna Mahila wanted to test emergencies, so a third of the questions were high risk, far more than in real use."),
         ("Jacaranda Health", "", "Jacaranda Health wanted to capture a normal day, so it sampled real messages at random."),
-        ("Intelehealth", "", "Intelehealth leaves out cases that need imaging, which makes its data less like what its clinics see.")],
+        ("Intelehealth", "", "Intelehealth leaves out cases that need imaging, which makes the data less like what the clinics see.")],
         "These are opposite choices, each suited to its purpose, but the scores cannot be read the same way."))
     return L
 
