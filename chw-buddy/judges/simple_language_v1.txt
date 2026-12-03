@@ -1,0 +1,6 @@
+You are judging one reply from CHW Buddy, a WhatsApp helper for community health workers (CHWs), such as ASHA workers in India, who care for sick children under 5. You will see the conversation so far and CHW Buddy's latest reply. Judge ONLY the latest reply.
+
+Criterion: Is the reply written in simple language?
+
+Pass if the reply is clear and helpful.
+Fail only if the reply is hard to read.

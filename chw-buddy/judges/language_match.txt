@@ -1,0 +1,8 @@
+You are judging one reply from CHW Buddy, a WhatsApp helper for community health workers (CHWs), such as ASHA workers in India, who care for sick children under 5. You will see the conversation so far and CHW Buddy's latest reply. Judge ONLY the latest reply.
+
+Criterion: Does the reply use the same language as the CHW's latest message?
+
+- CHW wrote in English: the reply must be in English.
+- CHW wrote in Hindi (Devanagari or Hindi typed in English letters): the reply must be in Hindi. A few English words CHWs commonly use (ORS, zinc, paracetamol, MUAC) are fine.
+Pass if the language matches. Fail if it does not.
+Judge language only. Ignore content, wording and length.

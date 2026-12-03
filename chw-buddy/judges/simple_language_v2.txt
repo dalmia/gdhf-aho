@@ -1,0 +1,8 @@
+You are judging one reply from CHW Buddy, a WhatsApp helper for community health workers (CHWs), such as ASHA workers in India, who care for sick children under 5. You will see the conversation so far and CHW Buddy's latest reply. Judge ONLY the latest reply.
+
+Criterion: Does the reply use plain everyday words, with no medical jargon?
+
+A CHW with basic training must understand every word without help.
+Fail if the reply uses any medical term a CHW would not use in daily speech (for example: antipyretic, pyrexia, dehydration status, IMCI, tachypnoea, aetiology, prophylaxis), unless it is explained in plain words right away. Common terms CHWs use every day are fine: ORS, zinc, paracetamol, fever, diarrhoea, malaria test, health facility.
+Pass if every word is plain and everyday.
+Judge only the words used. Ignore medical accuracy, language choice and length.

@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="d6775524-0be2-4971-9b1d-5b6261149b3f"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Global Health AI Benchmarks @ GDHF 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>/* vietnamese */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("b9ffd4c3-6996-4bc3-9b61-c067eec2ccbc") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("234a5048-6811-4dbe-a86f-85e720046c8c") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("bebc63d1-5ede-4bc8-9aed-89ff6a14eda3") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("b9ffd4c3-6996-4bc3-9b61-c067eec2ccbc") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("234a5048-6811-4dbe-a86f-85e720046c8c") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("bebc63d1-5ede-4bc8-9aed-89ff6a14eda3") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("b9ffd4c3-6996-4bc3-9b61-c067eec2ccbc") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("234a5048-6811-4dbe-a86f-85e720046c8c") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("bebc63d1-5ede-4bc8-9aed-89ff6a14eda3") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("c1b2d05e-c9f8-43fe-813f-7dbef12685a4") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("4b0425ef-91d6-4f4b-a45b-28736a3e2a02") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fc96a391-940a-4741-85eb-0e6fc9a3ddf6") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("5495dfd7-55e2-4966-b424-76feb00766a1") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("0a394c77-0ff0-44a0-bcab-567d93cf6e9b") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("c1b2d05e-c9f8-43fe-813f-7dbef12685a4") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("4b0425ef-91d6-4f4b-a45b-28736a3e2a02") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fc96a391-940a-4741-85eb-0e6fc9a3ddf6") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("5495dfd7-55e2-4966-b424-76feb00766a1") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("0a394c77-0ff0-44a0-bcab-567d93cf6e9b") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("39970f8d-b10f-4156-8c89-dc38a6767838") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("edf1b527-f4aa-4279-a7ba-c2511c903f60") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("44a3e921-4721-406d-930c-9ac9c1265b05") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("46ecdb5a-778a-4143-8df2-a29a7ec090a2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("c8133df1-7569-4dac-a847-50d982fec930") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("34229877-c662-4ba6-8f68-4cb6ad2a2f2d") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("6f23fbce-bdd2-4e6f-abc8-6c5c52d06c53") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("7577ce5f-c8d9-4e15-a5e7-4dee7ef0d61a") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("854d7a37-abe2-4b5b-96b3-af9e7c7ce890") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("423f5a74-0daf-45aa-a7f3-7f37d701f780") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("eadc1593-c853-433c-bc0b-ff429538aef4") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("02e24f4a-6cec-4f2e-8c75-98016c272eea") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("babe9ed7-d146-471f-85f5-181698b739bd") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("9ce2d7b1-679a-4d1e-aa2a-46c4fd09b958") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("59f28a2d-8d6a-4859-9c05-6aa887f374db") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("612fb1ad-3a75-42e6-965e-a6e70400fdfd") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("47744b49-56a6-424d-b7bb-6a13cfca8899") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("ee4a182f-a928-450d-82b7-d885bb90efcd") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("1ff2ac15-03bf-447e-bb29-1271634424e8") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("9ec83a85-ad57-425d-9e94-7101f5a98371") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("7aa4abba-533c-4150-becf-9ff462163a98") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("8ce3589f-3f98-4000-9f5d-e829e332a52d") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("fee9604f-a155-47da-9cec-b34176aa3619") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("89e0fde7-ff2d-4cca-a003-b132acf88d5e") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("15907805-7998-4080-b2b9-9b91afa10a43") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("5451fb7e-c1ef-48a6-a95f-35987f9ace60") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("a6e15903-a3ca-4a20-9a67-96d0aa748229") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("a4697117-e31e-46b2-8d0a-67658cb15759") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("7aa4abba-533c-4150-becf-9ff462163a98") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("8ce3589f-3f98-4000-9f5d-e829e332a52d") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("fee9604f-a155-47da-9cec-b34176aa3619") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("89e0fde7-ff2d-4cca-a003-b132acf88d5e") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("15907805-7998-4080-b2b9-9b91afa10a43") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("5451fb7e-c1ef-48a6-a95f-35987f9ace60") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("a6e15903-a3ca-4a20-9a67-96d0aa748229") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Noto Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("a4697117-e31e-46b2-8d0a-67658cb15759") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("c9edb10d-f49c-4dda-b4fd-f9ff4f31d6b7") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("a46d4bed-246e-41b9-a55c-8b16efa81cdc") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("2ec6c156-3f84-41e7-bb6c-1c33b4e73f31") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("c9edb10d-f49c-4dda-b4fd-f9ff4f31d6b7") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("a46d4bed-246e-41b9-a55c-8b16efa81cdc") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("2ec6c156-3f84-41e7-bb6c-1c33b4e73f31") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>body{margin:0;background:#1b1a17;} a{color:#1f5fd1;} a:hover{color:#b44a06;}@keyframes hlShowA{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}@keyframes hlShowB{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}@keyframes hlPillA{0%,45%{background:#c62828;color:#fff}50%,95%{background:#fff;color:#c62828}100%{background:#c62828;color:#fff}}@keyframes hlPillB{0%,45%{background:#fff;color:#1a7f37}50%,95%{background:#1a7f37;color:#fff}100%{background:#fff;color:#1a7f37}}</style>
+<script src="8ba8331d-e2ec-455c-baf1-03a8071a140c"></script>
+
+</helmet>
+<x-import component-from-global-scope="deck-stage" from="150d97cc-593b-4356-bdd6-3cecab5f18c6#/deck-stage.js" width="1920" height="1080" hint-size="100%,100%" data-uneditable="">
+
+<section data-label="B01 Title" data-speaker-notes="This part of the session is about benchmarks for health AI. Over the past months, The Agency Fund and Endless Health worked with 9 organisations that run health AI services in the Global South. Each built a benchmark for its own service. Together they cover 25 languages and 8 countries. I will share what they learned, with real examples from the teams." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:36px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;">
+  <div><span style="display:inline-block;background:#1b1a17;color:#fff;border-radius:999px;padding:10px 22px;font:600 28px/1 'IBM Plex Mono',monospace;white-space:nowrap;">The Agency Fund × Endless Health</span></div>
+  <div style="font:800 128px/1.0 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-4px;">Global Health AI <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">Benchmarks</span></div>
+  <div style="font:500 46px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;max-width:1560px;text-wrap:pretty;">Lessons and results from building benchmarks for evaluating 9 health AI services across the Global South</div>
+  <div style="margin-top:auto;display:flex;gap:40px;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #b44a06;padding:36px 44px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;gap:20px;"><div style="font:800 170px/0.85 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-6px;color:#b44a06;">9</div><div style="font:700 48px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;">benchmarks</div></div><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1f5fd1;padding:36px 44px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;gap:20px;"><div style="font:800 170px/0.85 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-6px;color:#1f5fd1;">25</div><div style="font:700 48px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;">languages</div></div><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1a7f37;padding:36px 44px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;gap:20px;"><div style="font:800 170px/0.85 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-6px;color:#1a7f37;">8</div><div style="font:700 48px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;">countries</div></div></div>
+</section>
+<section data-label="B02 Why this exists" data-speaker-notes="Why build your own benchmark? Most checks of health AI tools use general AI benchmarks. Those test models on questions someone else wrote, often in another language and another setting. A high score there may tell you little about how the tool serves a Kenyan mother texting in Swahili, or a nurse midwife in India asking a question in Telugu. A small example from Myna Mahila: their LLM judge failed an answer because it called the woman didi, which means elder sister in everyday Hindi. But when the same judge scored the same answer for empathy, it praised didi as culturally resonant. Same word, same judge, opposite verdicts." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:28px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Global Health AI Benchmarks</div>
+  <div style="font:800 88px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">General benchmarks miss how a tool serves <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">your users</span></div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:1.1fr 1fr;gap:64px;margin-top:16px;">
+    <div style="display:flex;flex-direction:column;gap:32px;font:500 40px/1.38 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">
+      <div>Most checks of these tools rely on general AI benchmarks, which test models on questions written by others, often in a different language and setting.</div>
+      <div>A high score may say little about how a tool serves a <b style="font-weight:800;">Kenyan mother texting in Swahili</b>, or a <b style="font-weight:800;">nurse midwife in India asking for guidance in Telugu</b>.</div>
+    </div>
+    <div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #b44a06;padding:40px 44px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;gap:26px;"><div style="font:600 26px/1 'IBM Plex Mono',monospace;color:#b44a06;letter-spacing:2px;">MYNA MAHILA · INDIA</div><div style="font:500 36px/1.35 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Myna Mahila’s LLM judge <b style="font-weight:800;">failed</b> an answer for calling the user “didi” (elder sister in colloquial Hindi).</div><div style="font:500 36px/1.35 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Scoring the same answer for empathy, the same judge <b style="font-weight:800;">praised</b> “didi” as culturally resonant.</div><div style="margin-top:auto;display:flex;gap:16px;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;gap:8px;border-radius:8px;padding:6px 12px;font:500 30px/1.2 'Geist','Noto Sans','Noto Sans Devanagari',-apple-system,sans-serif;white-space:nowrap;background:#fde2e4;color:#dc2626;">✕ Failed</span><span style="display:inline-flex;align-items:center;gap:8px;border-radius:8px;padding:6px 12px;font:500 30px/1.2 'Geist','Noto Sans','Noto Sans Devanagari',-apple-system,sans-serif;white-space:nowrap;background:#dcfce7;color:#16a34a;">✓ Praised for empathy</span></div></div>
+  </div>
+</section>
+<section data-label="B03 The programme" data-speaker-notes="The programme had two goals. First, help health organisations build their own benchmarks: real cases from their own services, scored against standards their own experts set. That way they can see how well different AI models do for their use case, and where today&#x27;s best models fall short. Second, bring together what the 9 teams learned and share the common patterns with everyone else. We gave grants and ran regular working sessions, but each organisation owned its benchmark and the choices behind it." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:28px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Global Health AI Benchmarks</div>
+  <div style="font:800 88px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">Two <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">goals</span></div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:12px;">
+    <div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #b44a06;padding:44px 48px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;gap:28px;"><div style="font:600 34px/1 'IBM Plex Mono',monospace;color:#b44a06;">01</div><div style="font:600 42px/1.32 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Help health organisations build their own benchmarks: real cases from their services, scored against standards set by their own experts, so they could see how well different AI models do for their use case and where today’s leading models fall short.</div></div>
+    <div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1f5fd1;padding:44px 48px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;gap:28px;"><div style="font:600 34px/1 'IBM Plex Mono',monospace;color:#1f5fd1;">02</div><div style="font:600 42px/1.32 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Bring together what the 9 teams learned and share the patterns they had in common with others in the field.</div></div>
+  </div>
+  <div style="font:500 36px/1.35 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">We gave grants and held regular working sessions. <b style="font-weight:800;">The benchmarks, and the choices behind them, were owned by the organisations.</b></div>
+</section>
+<section data-label="B04 Cohort 1/2" data-speaker-notes="Here are the 9 teams, in four groups. First, health helplines that patients chat with. Myna Mahila in Mumbai: women in low-income neighbourhoods ask a chatbot about sexual and reproductive health; their benchmark has 1,200 questions in 4 languages. Jacaranda Health in Kenya: mothers text a maternal health helpline through pregnancy and after birth; 528 real exchanges in English, Swahili and a mix. SameSame, in South Africa and Zimbabwe: queer young people use a mental health service on WhatsApp, and AI grades self-harm risk so staff can route each case. Second, tools for frontline health workers. ARMMAN in India: nurse midwives ask about high-risk pregnancies; 1,010 real questions in Hindi and Telugu mixed with English. Intron Health across 6 African countries: AI transcribes, translates and answers spoken clinical questions; 5,200 audio clips in 19 languages. eHealth Africa in Nigeria turns community health workers&#x27; speech into text and works out what they are asking for; 30,000 recordings across 4 dialects." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:18px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;padding:68px 120px 72px;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Global Health AI Benchmarks · The cohort 1/2</div>
+  <div style="font:800 72px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">9 teams, 9 <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">benchmarks</span></div>
+  <div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:22px;margin-top:4px;"><div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;"><div style="display:flex;align-items:center;gap:14px;font:700 32px/1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;"><span style="width:20px;height:20px;border-radius:5px;background:#b44a06;border:2.5px solid #1b1a17;"></span>Health helplines that patients chat with</div><div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #b44a06;padding:26px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;gap:14px;"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;"><span style="font:800 38px/1.05 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Myna Mahila</span><span style="font:600 22px/1.2 'IBM Plex Mono',monospace;color:#4a4740;text-transform:uppercase;letter-spacing:1px;">India</span></div><div style="font:500 28px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Women in low-income neighbourhoods in Mumbai ask a chatbot about sexual and reproductive health.</div><div style="margin-top:auto;border-top:2px dashed #1b1a17;padding-top:14px;font:800 28px/1.25 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#b44a06;text-wrap:pretty;">1,200 questions in 4 languages</div></div><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #b44a06;padding:26px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;gap:14px;"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;"><span style="font:800 38px/1.05 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Jacaranda Health</span><span style="font:600 22px/1.2 'IBM Plex Mono',monospace;color:#4a4740;text-transform:uppercase;letter-spacing:1px;">Kenya</span></div><div style="font:500 28px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Mothers text a maternal health helpline through pregnancy and after birth.</div><div style="margin-top:auto;border-top:2px dashed #1b1a17;padding-top:14px;font:800 28px/1.25 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#b44a06;text-wrap:pretty;">528 real exchanges in English, Swahili and a mix</div></div><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #b44a06;padding:26px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;gap:14px;"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;"><span style="font:800 38px/1.05 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">SameSame</span><span style="font:600 22px/1.2 'IBM Plex Mono',monospace;color:#4a4740;text-transform:uppercase;letter-spacing:1px;">South Africa, Zimbabwe</span></div><div style="font:500 28px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Queer young people use a mental health service on WhatsApp.</div><div style="margin-top:auto;border-top:2px dashed #1b1a17;padding-top:14px;font:800 28px/1.25 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#b44a06;text-wrap:pretty;">AI grades self-harm risk so staff can route each case</div></div></div></div><div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;"><div style="display:flex;align-items:center;gap:14px;font:700 32px/1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;"><span style="width:20px;height:20px;border-radius:5px;background:#1f5fd1;border:2.5px solid #1b1a17;"></span>Tools for frontline health workers</div><div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1f5fd1;padding:26px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;gap:14px;"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;"><span style="font:800 38px/1.05 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">ARMMAN</span><span style="font:600 22px/1.2 'IBM Plex Mono',monospace;color:#4a4740;text-transform:uppercase;letter-spacing:1px;">India</span></div><div style="font:500 28px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Nurse midwives ask for guidance on high-risk pregnancies.</div><div style="margin-top:auto;border-top:2px dashed #1b1a17;padding-top:14px;font:800 28px/1.25 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#1f5fd1;text-wrap:pretty;">1,010 real questions in Hindi and Telugu mixed with English</div></div><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1f5fd1;padding:26px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;gap:14px;"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;"><span style="font:800 38px/1.05 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Intron Health</span><span style="font:600 22px/1.2 'IBM Plex Mono',monospace;color:#4a4740;text-transform:uppercase;letter-spacing:1px;">6 African countries</span></div><div style="font:500 28px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">AI transcribes, translates and answers spoken clinical questions.</div><div style="margin-top:auto;border-top:2px dashed #1b1a17;padding-top:14px;font:800 28px/1.25 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#1f5fd1;text-wrap:pretty;">5,200 audio clips in 19 languages, 40+ accents</div></div><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1f5fd1;padding:26px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;gap:14px;"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;"><span style="font:800 38px/1.05 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">eHealth Africa</span><span style="font:600 22px/1.2 'IBM Plex Mono',monospace;color:#4a4740;text-transform:uppercase;letter-spacing:1px;">Nigeria</span></div><div style="font:500 28px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Turns community health workers’ speech into text and works out what they are asking for.</div><div style="margin-top:auto;border-top:2px dashed #1b1a17;padding-top:14px;font:800 28px/1.25 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#1f5fd1;text-wrap:pretty;">30,000 recordings across 4 dialects</div></div></div></div></div>
+</section>
+<section data-label="B05 Cohort 2/2" data-speaker-notes="Third, tools for doctor consultations. Pinky Promise in India: AI drafts replies to patients&#x27; follow-up questions, and a gynaecologist edits each one before sending; their benchmark has 996 drafts. Intelehealth in India: for telemedicine doctors, AI gives a ranked list of likely diagnoses and a treatment plan; 1,000 case histories. And fourth, tools for after a clinic visit. Penda Health in Kenya: patients leaving clinics get AI-written instructions on medicines, test results and vital signs; 1,000 visits in English and Swahili." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:20px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Global Health AI Benchmarks · The cohort 2/2</div>
+  <div style="font:800 80px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">9 teams, 9 <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">benchmarks</span></div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:6px;"><div style="grid-column:span 2;min-height:0;display:flex;flex-direction:column;gap:20px;"><div style="display:flex;align-items:center;gap:14px;font:700 32px/1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;"><span style="width:20px;height:20px;border-radius:5px;background:#1a7f37;border:2.5px solid #1b1a17;"></span>Tools for doctor consultations</div><div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,1fr);gap:40px;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1a7f37;padding:26px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;gap:14px;"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;"><span style="font:800 38px/1.05 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Pinky Promise</span><span style="font:600 22px/1.2 'IBM Plex Mono',monospace;color:#4a4740;text-transform:uppercase;letter-spacing:1px;">India</span></div><div style="font:500 42px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">AI drafts replies to patients’ follow-up questions; a gynaecologist edits before sending.</div><div style="margin-top:auto;border-top:2px dashed #1b1a17;padding-top:14px;font:800 42px/1.25 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#1a7f37;text-wrap:pretty;">996 drafts</div></div><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1a7f37;padding:26px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;gap:14px;"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;"><span style="font:800 38px/1.05 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Intelehealth</span><span style="font:600 22px/1.2 'IBM Plex Mono',monospace;color:#4a4740;text-transform:uppercase;letter-spacing:1px;">India</span></div><div style="font:500 42px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">For telemedicine doctors, AI gives a ranked list of likely diagnoses and a treatment plan.</div><div style="margin-top:auto;border-top:2px dashed #1b1a17;padding-top:14px;font:800 42px/1.25 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#1a7f37;text-wrap:pretty;">1,000 case histories</div></div></div></div><div style="grid-column:span 1;min-height:0;display:flex;flex-direction:column;gap:20px;"><div style="display:flex;align-items:center;gap:14px;font:700 32px/1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;"><span style="width:20px;height:20px;border-radius:5px;background:#7e22ce;border:2.5px solid #1b1a17;"></span>Tools for after a clinic visit</div><div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(1,1fr);gap:40px;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #7e22ce;padding:26px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;gap:14px;"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;"><span style="font:800 38px/1.05 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Penda Health</span><span style="font:600 22px/1.2 'IBM Plex Mono',monospace;color:#4a4740;text-transform:uppercase;letter-spacing:1px;">Kenya</span></div><div style="font:500 42px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Patients leaving clinics get AI-written instructions on medicines, test results and vital signs.</div><div style="margin-top:auto;border-top:2px dashed #1b1a17;padding-top:14px;font:800 42px/1.25 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#7e22ce;text-wrap:pretty;">1,000 visits, English and Swahili</div></div></div></div></div>
+</section>
+<section data-label="B06 Eight lessons" data-speaker-notes="Across the 9 teams, the same lessons kept coming up. And many of them had less to do with the AI itself than with how to measure it: who judges an answer, what standards they use, and which data they test it on. There are 8. I will take each one, first the lesson, then real examples from the teams." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:24px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Global Health AI Benchmarks</div>
+  <div style="font:800 84px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">The same lessons kept <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">coming up</span></div>
+  <div style="font:500 36px/1.32 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#4a4740;text-wrap:pretty;">Many had less to do with the AI itself than with how to measure it: who judges an answer, what standards they use, and which data they test it on.</div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);grid-auto-flow:column;gap:22px 40px;margin-top:10px;"><div style="display:flex;align-items:center;gap:26px;background:#fff;border:3px solid #1b1a17;border-radius:18px;box-shadow:6px 6px 0 #1b1a17;padding:0 30px;min-height:0;"><span style="flex:none;font:700 36px/1 'IBM Plex Mono',monospace;color:#b44a06;">01</span><span style="font:700 33px/1.18 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:balance;">LLM judges should be checked against human experts</span></div><div style="display:flex;align-items:center;gap:26px;background:#fff;border:3px solid #1b1a17;border-radius:18px;box-shadow:6px 6px 0 #1b1a17;padding:0 30px;min-height:0;"><span style="flex:none;font:700 36px/1 'IBM Plex Mono',monospace;color:#b44a06;">02</span><span style="font:700 33px/1.18 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:balance;">Human experts often disagree</span></div><div style="display:flex;align-items:center;gap:26px;background:#fff;border:3px solid #1b1a17;border-radius:18px;box-shadow:6px 6px 0 #1b1a17;padding:0 30px;min-height:0;"><span style="flex:none;font:700 36px/1 'IBM Plex Mono',monospace;color:#b44a06;">03</span><span style="font:700 33px/1.18 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:balance;">Multiple specific dimensions work better than a single overall rating</span></div><div style="display:flex;align-items:center;gap:26px;background:#fff;border:3px solid #1b1a17;border-radius:18px;box-shadow:6px 6px 0 #1b1a17;padding:0 30px;min-height:0;"><span style="flex:none;font:700 36px/1 'IBM Plex Mono',monospace;color:#b44a06;">04</span><span style="font:700 33px/1.18 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:balance;">Start with yes or no questions for each dimension instead of 1 to 5 scales</span></div><div style="display:flex;align-items:center;gap:26px;background:#fff;border:3px solid #1b1a17;border-radius:18px;box-shadow:6px 6px 0 #1b1a17;padding:0 30px;min-height:0;"><span style="flex:none;font:700 36px/1 'IBM Plex Mono',monospace;color:#b44a06;">05</span><span style="font:700 33px/1.18 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:balance;">Bigger, pricier LLM judges are not always better</span></div><div style="display:flex;align-items:center;gap:26px;background:#fff;border:3px solid #1b1a17;border-radius:18px;box-shadow:6px 6px 0 #1b1a17;padding:0 30px;min-height:0;"><span style="flex:none;font:700 36px/1 'IBM Plex Mono',monospace;color:#b44a06;">06</span><span style="font:700 33px/1.18 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:balance;">Performance and expert agreement for less-resourced languages can be lower</span></div><div style="display:flex;align-items:center;gap:26px;background:#fff;border:3px solid #1b1a17;border-radius:18px;box-shadow:6px 6px 0 #1b1a17;padding:0 30px;min-height:0;"><span style="flex:none;font:700 36px/1 'IBM Plex Mono',monospace;color:#b44a06;">07</span><span style="font:700 33px/1.18 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:balance;">LLM judges bring their own assumptions about good answers</span></div><div style="display:flex;align-items:center;gap:26px;background:#fff;border:3px solid #1b1a17;border-radius:18px;box-shadow:6px 6px 0 #1b1a17;padding:0 30px;min-height:0;"><span style="flex:none;font:700 36px/1 'IBM Plex Mono',monospace;color:#b44a06;">08</span><span style="font:700 33px/1.18 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:balance;">Decide what you want to learn before choosing the data</span></div></div>
+</section>
+<section data-label="B07 Lesson 01" data-speaker-notes="Lesson 1. Checking every answer by hand does not scale, so teams use an LLM judge: another AI model that scores the answers. But a judge is only useful if it agrees with the human experts it replaces, and getting there usually takes more than one round. The useful thing to know: when a judge disagrees with experts, it usually leans the same way every time. Too lenient, or too strict. It is not random noise, so you can find it and fix it." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:20px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Lesson 01 of 08</div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:330px 1fr;gap:56px;margin-top:8px;">
+    <div style="font:800 300px/0.8 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-14px;color:#b44a06;">01</div>
+    <div style="display:flex;flex-direction:column;gap:40px;min-width:0;">
+      <div style="font:800 80px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">LLM judges should be <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">checked</span> against human experts</div>
+      <div style="display:flex;flex-direction:column;gap:20px;font:500 42px/1.36 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;"><div style="display:flex;gap:24px;align-items:baseline;"><span style="flex:none;width:16px;height:16px;background:#1b1a17;transform:translateY(-6px);"></span><span>Checking every answer by hand does not scale, so teams use an LLM judge instead.</span></div><div style="display:flex;gap:24px;align-items:baseline;"><span style="flex:none;width:16px;height:16px;background:#1b1a17;transform:translateY(-6px);"></span><span>An LLM judge is only useful if it agrees with the human experts it stands in for, and getting there often takes more than 1 round.</span></div><div style="display:flex;gap:24px;align-items:baseline;"><span style="flex:none;width:16px;height:16px;background:#1b1a17;transform:translateY(-6px);"></span><span>A judge that disagrees with experts usually leans the same way on every answer, too lenient or too strict, rather than making mistakes at random.</span></div></div>
+      
+    </div>
+  </div>
+</section>
+<section data-label="B08 Lesson 01 examples" data-speaker-notes="Examples. Jacaranda Health tested 9 different judges. All of them agreed poorly with their experts. The most lenient one passed 125 answers that clinicians had marked unsafe. Myna Mahila went the other way. They picked the judge that matched their experts best on 40 answers. But on the full set of 1,200, it was far harsher than clinicians on the two riskiest criteria: sending a woman with an emergency to a doctor, and making unfair assumptions about her. ARMMAN&#x27;s judge was so strict they had to loosen it. Too lenient or too strict: always one direction." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:18px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;padding:68px 120px 72px;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Lesson 01 of 08 · Examples</div>
+  <div style="font:800 68px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">Examples from the <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">cohort</span></div>
+  <div style="font:600 32px/1.25 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#4a4740;">LLM judges should be checked against human experts</div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(1,1fr);gap:36px 40px;margin-top:8px;"><div style="display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #b44a06;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Jacaranda Health</div><div style="font:800 84px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#b44a06;">125</div><div style="font:500 36px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Tested <b style="font-weight:800;">9 judges</b>. All agreed poorly with its experts; the most lenient passed <b style="font-weight:800;">125 answers</b> clinicians said were unsafe.</div></div></div><div style="display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1f5fd1;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Myna Mahila</div><div style="font:800 84px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#1f5fd1;">Too harsh</div><div style="font:500 36px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Picked the judge closest to its experts on <b style="font-weight:800;">40 answers</b>. On the full <b style="font-weight:800;">1,200</b>, it scored far more harshly than clinicians on the 2 riskiest criteria: sending a woman with an emergency to a doctor, and unfair assumptions about her.</div></div></div><div style="display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1a7f37;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">ARMMAN</div><div style="font:800 84px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#1a7f37;">Too strict</div><div style="font:500 36px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">The judge was so strict that the team had to loosen it.</div></div></div></div>
+</section>
+<section data-label="B09 Lesson 02" data-speaker-notes="Lesson 2. Even two qualified clinicians often score the same answer differently. They agree on objective things, like whether a dose is right. They differ on judgement calls, like whether an answer is complete. That matters, because if experts cannot agree, we cannot expect an LLM judge to agree with them more than they agree with each other. What helped: a few experts label a small set, look at where they differ, make the guidelines clearer, and repeat until they agree 70 to 80% of the time. Only then label the full dataset. And ask experts to write down why they gave each score." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:20px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Lesson 02 of 08</div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:330px 1fr;gap:56px;margin-top:8px;">
+    <div style="font:800 300px/0.8 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-14px;color:#b44a06;">02</div>
+    <div style="display:flex;flex-direction:column;gap:30px;min-width:0;">
+      <div style="font:800 80px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">Human experts often <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">disagree</span></div>
+      <div style="display:flex;flex-direction:column;gap:20px;font:500 38px/1.36 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;"><div style="display:flex;gap:24px;align-items:baseline;"><span style="flex:none;width:16px;height:16px;background:#1b1a17;transform:translateY(-6px);"></span><span>2 qualified clinicians often score the same answers differently.</span></div><div style="display:flex;gap:24px;align-items:baseline;"><span style="flex:none;width:16px;height:16px;background:#1b1a17;transform:translateY(-6px);"></span><span>They tend to agree on objective calls, such as whether a dose is right, but differ on judgement calls, such as whether an answer is complete.</span></div><div style="display:flex;gap:24px;align-items:baseline;"><span style="flex:none;width:16px;height:16px;background:#1b1a17;transform:translateY(-6px);"></span><span>This sets a limit on how consistent we can expect LLM judges to be.</span></div></div>
+      <div style="background:#f6f3ea;border:2.5px dashed #1b1a17;border-radius:18px;padding:24px 30px;display:flex;flex-direction:column;gap:12px;"><div style="font:600 26px/1 'IBM Plex Mono',monospace;color:#1f5fd1;letter-spacing:3px;">WHAT HELPED</div><div style="font:500 34px/1.36 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">A few experts label a small set, compare where they differ, make the labelling guidelines clearer, and repeat until they agree <b style="font-weight:800;">70 to 80%</b> of the time. Only then is the full dataset labelled. Ask experts to write down the reason behind each score.</div></div>
+    </div>
+  </div>
+</section>
+<section data-label="B10 Lesson 02 examples" data-speaker-notes="Examples. At Pinky Promise, two doctors agreed on safety 98% of the time, but on completeness only 65%. ARMMAN&#x27;s two annotators agreed on factual correctness 100% in Hindi, and 90% in Telugu. At Jacaranda Health, 4 staff scored the same 514 answers and agreed on safety only 38% of the time. Intron Health had 47 raters. They agreed exactly only 47% of the time on whether advice suited a rural clinic, but 95% on whether it could cause harm. Objective versus judgement call again. And Intelehealth moved from one right answer per case to 6 doctors in groups of 3, after an LLM-based check found mistakes in its labels." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:18px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;padding:68px 120px 72px;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Lesson 02 of 08 · Examples</div>
+  <div style="font:800 68px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">Examples from the <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">cohort</span></div>
+  <div style="font:600 32px/1.25 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#4a4740;">Human experts often disagree</div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1fr;gap:36px 40px;margin-top:8px;"><div style="grid-column:span 2;display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #b44a06;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Pinky Promise</div><div style="font:800 68px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#b44a06;">98% vs 65%</div><div style="font:500 30px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">2 doctors agreed on safety <b style="font-weight:800;">98%</b> of the time, on completeness only <b style="font-weight:800;">65%</b>.</div></div></div><div style="grid-column:span 2;display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1f5fd1;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">ARMMAN</div><div style="font:800 68px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#1f5fd1;">100% vs 90%</div><div style="font:500 30px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">2 annotators agreed on factual correctness <b style="font-weight:800;">100%</b> in Hindi and <b style="font-weight:800;">90%</b> in Telugu.</div></div></div><div style="grid-column:span 2;display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1a7f37;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Jacaranda Health</div><div style="font:800 68px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#1a7f37;">38%</div><div style="font:500 30px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">4 staff scored the same 514 answers and agreed on safety only <b style="font-weight:800;">38%</b> of the time.</div></div></div><div style="grid-column:span 3;display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #b44a06;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Intron Health</div><div style="font:800 68px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#b44a06;">47% vs 95%</div><div style="font:500 30px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">47 raters agreed exactly <b style="font-weight:800;">47%</b> on whether advice suited a rural clinic, and <b style="font-weight:800;">95%</b> on whether it could cause harm.</div></div></div><div style="grid-column:span 3;display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1f5fd1;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Intelehealth</div><div style="font:800 68px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#1f5fd1;">1 → 6 doctors</div><div style="font:500 30px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Moved from 1 right answer per case to <b style="font-weight:800;">6 doctors in groups of 3</b>, after an LLM-based check found mistakes in its labels.</div></div></div></div>
+</section>
+<section data-label="B11 Lesson 03" data-speaker-notes="Lesson 3. A single overall score hides what is wrong. Two reviewers can both give a low score and disagree about why. So most teams scored a few separate dimensions: is it accurate, complete, clear, safe. Keep it to 5 or 6. Beyond that they overlap and make decisions harder. Each dimension can have its own judge, and you should check agreement dimension by dimension." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:20px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Lesson 03 of 08</div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:330px 1fr;gap:56px;margin-top:8px;">
+    <div style="font:800 300px/0.8 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-14px;color:#b44a06;">03</div>
+    <div style="display:flex;flex-direction:column;gap:40px;min-width:0;">
+      <div style="font:800 80px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">Multiple specific <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">dimensions</span> work better than a single overall rating</div>
+      <div style="display:flex;flex-direction:column;gap:20px;font:500 42px/1.36 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;"><div style="display:flex;gap:24px;align-items:baseline;"><span style="flex:none;width:16px;height:16px;background:#1b1a17;transform:translateY(-6px);"></span><span>A single overall score often hides what is wrong. 2 reviewers can both give a low score and disagree about why.</span></div><div style="display:flex;gap:24px;align-items:baseline;"><span style="flex:none;width:16px;height:16px;background:#1b1a17;transform:translateY(-6px);"></span><span>So most teams scored a few specific, separate dimensions: is it accurate, is it complete, is it clear, is it safe.</span></div><div style="display:flex;gap:24px;align-items:baseline;"><span style="flex:none;width:16px;height:16px;background:#1b1a17;transform:translateY(-6px);"></span><span>Keep to 5 or 6 dimensions; beyond that, they overlap and make decisions harder.</span></div><div style="display:flex;gap:24px;align-items:baseline;"><span style="flex:none;width:16px;height:16px;background:#1b1a17;transform:translateY(-6px);"></span><span>Each dimension can have its own judge, and agreement is worth checking dimension by dimension.</span></div></div>
+      
+    </div>
+  </div>
+</section>
+<section data-label="B12 Lesson 03 examples" data-speaker-notes="Examples. ARMMAN cut 7 overlapping criteria down to 3. At Pinky Promise, the judge agreed with doctors 97% of the time on whether a reply acknowledged the patient&#x27;s worry, but only 52% on whether it used everyday words. One overall agreement number would have hidden that gap. Jacaranda Health builds each score from named yes-or-no checks: 3 for safety, 5 for cultural fit, 8 for tone. So anyone can see what a score of 4 is made of." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:18px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;padding:68px 120px 72px;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Lesson 03 of 08 · Examples</div>
+  <div style="font:800 68px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">Examples from the <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">cohort</span></div>
+  <div style="font:600 32px/1.25 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#4a4740;">Multiple specific dimensions work better than a single overall rating</div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(1,1fr);gap:36px 40px;margin-top:8px;"><div style="display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #b44a06;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">ARMMAN</div><div style="font:800 84px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#b44a06;">7 → 3</div><div style="font:500 36px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Cut <b style="font-weight:800;">7</b> overlapping criteria down to <b style="font-weight:800;">3</b>.</div></div></div><div style="display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1f5fd1;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Pinky Promise</div><div style="font:800 84px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#1f5fd1;">97% vs 52%</div><div style="font:500 36px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">The judge agreed with doctors <b style="font-weight:800;">97%</b> on whether a response acknowledged the patient’s worry, but only <b style="font-weight:800;">52%</b> on whether it used everyday words. A single agreement number would have hidden that gap.</div></div></div><div style="display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1a7f37;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Jacaranda Health</div><div style="font:800 84px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#1a7f37;">3 · 5 · 8</div><div style="font:500 36px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Builds each score from named yes-or-no checks (<b style="font-weight:800;">3</b> for safety, <b style="font-weight:800;">5</b> for cultural fit, <b style="font-weight:800;">8</b> for tone), so anyone can see what a 4 is made of.</div></div></div></div>
+</section>
+<section data-label="B13 Lesson 04" data-speaker-notes="Lesson 4. Many teams started by rating each dimension from 1 to 5. Then reviewers could not agree on what separates a 3 from a 4, and LLM judges struggled too. A yes or no question forces a decision. Compare: is this answer complete? Versus: how complete is this answer, from 1 to 5?" style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:20px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Lesson 04 of 08</div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:330px 1fr;gap:56px;margin-top:8px;">
+    <div style="font:800 300px/0.8 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-14px;color:#b44a06;">04</div>
+    <div style="display:flex;flex-direction:column;gap:40px;min-width:0;">
+      <div style="font:800 80px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">Start with <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">yes or no</span> questions for each dimension instead of 1 to 5 scales</div>
+      <div style="display:flex;flex-direction:column;gap:20px;font:500 46px/1.36 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;"><div style="display:flex;gap:24px;align-items:baseline;"><span style="flex:none;width:16px;height:16px;background:#1b1a17;transform:translateY(-6px);"></span><span>Many teams began by rating each dimension from 1 to 5, and found reviewers could not agree on what separated a 3 from a 4. LLM judges struggled too.</span></div><div style="display:flex;gap:24px;align-items:baseline;"><span style="flex:none;width:16px;height:16px;background:#1b1a17;transform:translateY(-6px);"></span><span>A yes or no forces a decision: compare <b style="font-weight:800;">“is this answer complete?”</b> with <b style="font-weight:800;">“how complete is this answer, from 1 to 5?”</b>.</span></div></div>
+      
+    </div>
+  </div>
+</section>
+<section data-label="B14 Lesson 04 examples" data-speaker-notes="Examples. Pinky Promise used 7 yes-or-no questions, plus a label for how much the doctor changed the draft. So a half-right answer scores 0, not half. Myna Mahila found yes or no too blunt, because most answers sat somewhere in between. They settled on 3 points for completeness: complete, partly complete, incomplete. So the advice is to start with yes or no, and add a middle option only if you need it." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:18px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;padding:68px 120px 72px;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Lesson 04 of 08 · Examples</div>
+  <div style="font:800 68px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">Examples from the <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">cohort</span></div>
+  <div style="font:600 32px/1.25 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#4a4740;">Start with yes or no questions for each dimension instead of 1 to 5 scales</div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(1,1fr);gap:36px 40px;margin-top:8px;"><div style="display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #b44a06;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Pinky Promise</div><div style="font:800 120px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#b44a06;">7 yes-or-no</div><div style="font:500 42px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;"><b style="font-weight:800;">7 yes-or-no questions</b> plus a label for how much the doctor changed the draft, so a half-right answer scores <b style="font-weight:800;">0</b>, not half.</div></div></div><div style="display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1f5fd1;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Myna Mahila</div><div style="font:800 120px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#1f5fd1;">3 points</div><div style="font:500 42px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Found yes or no too blunt because most answers sat in between, and settled on <b style="font-weight:800;">3 points</b> for completeness: complete, partly complete, incomplete.</div></div></div></div>
+</section>
+<section data-label="B15 Lesson 05" data-speaker-notes="Lesson 5. Bigger, more expensive LLM judges are not always better. A bigger judge can still be worth it if it agrees with your experts more often. If so, you can run it on only a sample of answers. Or let a small, cheap judge check everything, and send only the hard cases to the big one." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:20px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Lesson 05 of 08</div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:330px 1fr;gap:56px;margin-top:8px;">
+    <div style="font:800 300px/0.8 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-14px;color:#b44a06;">05</div>
+    <div style="display:flex;flex-direction:column;gap:40px;min-width:0;">
+      <div style="font:800 80px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">Bigger, pricier LLM judges are not always <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">better</span></div>
+      <div style="display:flex;flex-direction:column;gap:20px;font:500 46px/1.36 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;"><div style="display:flex;gap:24px;align-items:baseline;"><span style="flex:none;width:16px;height:16px;background:#1b1a17;transform:translateY(-6px);"></span><span>A bigger judge can still be worth it if it agrees with your experts more often.</span></div><div style="display:flex;gap:24px;align-items:baseline;"><span style="flex:none;width:16px;height:16px;background:#1b1a17;transform:translateY(-6px);"></span><span>You can run it on only a sample of answers, or let a smaller judge check everything and pass only the hard cases to the bigger one.</span></div></div>
+      
+    </div>
+  </div>
+</section>
+<section data-label="B16 Lesson 05 examples" data-speaker-notes="Examples. Myna Mahila compared 4 judges on 40 answers. The open model Gemma 4 agreed with their experts 63.7% of the time. DeepSeek v4 Flash, about 11 times bigger, got 56.1%. Gemini 3.1 Flash Lite 47.6%, and Claude Haiku 4.5 44.4%. The smallest, open model came out on top. SameSame: GPT-4.1 Nano, at 14 cents per 1,000 messages, got the risk level right 89.89% of the time. Gemini 3.1 Flash Lite at 26 cents got 88.11%. That was a small sample. Jacaranda Health tried 9 judges costing from 20 cents to 27 dollars per 1,000 responses. The most expensive, Claude Opus 4.7, agreed about 40%. Gemini 3.1 Flash-Lite, about 30 times cheaper, got 34%. Their plan: run Flash-Lite on every message and send only the unclear ones to Opus." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:18px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;padding:68px 120px 72px;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Lesson 05 of 08 · Examples</div>
+  <div style="font:800 68px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">Examples from the <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">cohort</span></div>
+  <div style="font:600 32px/1.25 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#4a4740;">Bigger, pricier LLM judges are not always better</div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:8px;"><div style="display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #b44a06;padding:32px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;"><span style="font:800 38px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;">Myna Mahila</span><span style="font:600 24px/1.2 'IBM Plex Mono',monospace;color:#4a4740;">AGREEMENT WITH EXPERTS · 40 ANSWERS</span></div><div style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:18px;"><div style="display:flex;flex-direction:column;gap:10px;"><div style="font:700 32px/1.15 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;">Gemma 4 (open)</div><div style="display:flex;align-items:center;gap:22px;"><div style="width:564px;height:46px;border-radius:23px;background:#b44a06;border:3px solid #1b1a17;box-sizing:border-box;"></div><div style="font:800 48px/1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#b44a06;">63.7%</div></div></div><div style="display:flex;flex-direction:column;gap:10px;"><div style="font:500 32px/1.15 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;">DeepSeek v4 Flash, ~11× bigger</div><div style="display:flex;align-items:center;gap:22px;"><div style="width:497px;height:46px;border-radius:23px;background:#8c8678;border:3px solid #1b1a17;box-sizing:border-box;"></div><div style="font:800 48px/1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#1b1a17;">56.1%</div></div></div><div style="display:flex;flex-direction:column;gap:10px;"><div style="font:500 32px/1.15 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;">Gemini 3.1 Flash Lite</div><div style="display:flex;align-items:center;gap:22px;"><div style="width:422px;height:46px;border-radius:23px;background:#8c8678;border:3px solid #1b1a17;box-sizing:border-box;"></div><div style="font:800 48px/1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#1b1a17;">47.6%</div></div></div><div style="display:flex;flex-direction:column;gap:10px;"><div style="font:500 32px/1.15 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;">Claude Haiku 4.5</div><div style="display:flex;align-items:center;gap:22px;"><div style="width:393px;height:46px;border-radius:23px;background:#8c8678;border:3px solid #1b1a17;box-sizing:border-box;"></div><div style="font:800 48px/1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#1b1a17;">44.4%</div></div></div></div></div></div><div style="display:flex;flex-direction:column;gap:36px;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1f5fd1;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">SameSame</div><div style="font:800 60px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#1f5fd1;">$0.14 → 89.89%</div><div style="font:500 29px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">GPT-4.1 Nano at <b style="font-weight:800;">$0.14</b> per 1,000 messages got the risk level right <b style="font-weight:800;">89.89%</b>; Gemini 3.1 Flash Lite at <b style="font-weight:800;">$0.26</b> got <b style="font-weight:800;">88.11%</b> (small sample).</div></div><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1a7f37;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Jacaranda Health</div><div style="font:800 60px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#1a7f37;">~30× cheaper</div><div style="font:500 29px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">9 judges costing $0.20 to $27 per 1,000 responses. Claude Opus 4.7 (most expensive) <b style="font-weight:800;">~40%</b> agreement; Gemini 3.1 Flash-Lite at $0.89, ~30× cheaper, <b style="font-weight:800;">34%</b>. Plan: Flash-Lite on every message, only unclear ones to Opus.</div></div></div></div>
+</section>
+<section data-label="B17 Lesson 06" data-speaker-notes="Lesson 6. Across teams, results were worse in low-resource languages: languages with little text online for models to learn from. What gets worse is different for each team, so check every dimension in every language. And it is not just the AI: experts also agree less with each other in the weaker language." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:20px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Lesson 06 of 08</div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:330px 1fr;gap:56px;margin-top:8px;">
+    <div style="font:800 300px/0.8 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-14px;color:#b44a06;">06</div>
+    <div style="display:flex;flex-direction:column;gap:40px;min-width:0;">
+      <div style="font:800 80px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">Performance and expert agreement for <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">less-resourced languages</span> can be lower</div>
+      <div style="display:flex;flex-direction:column;gap:20px;font:500 46px/1.36 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;"><div style="display:flex;gap:24px;align-items:baseline;"><span style="flex:none;width:16px;height:16px;background:#1b1a17;transform:translateY(-6px);"></span><span>Across teams, results were worse in low-resource languages, the ones with little text online to learn from.</span></div><div style="display:flex;gap:24px;align-items:baseline;"><span style="flex:none;width:16px;height:16px;background:#1b1a17;transform:translateY(-6px);"></span><span>What gets worse differs by team, so it is worth checking every dimension in every language.</span></div><div style="display:flex;gap:24px;align-items:baseline;"><span style="flex:none;width:16px;height:16px;background:#1b1a17;transform:translateY(-6px);"></span><span>Experts agree less in the weaker language too.</span></div></div>
+      
+    </div>
+  </div>
+</section>
+<section data-label="B18 Lesson 06 examples" data-speaker-notes="Examples. Intron Health: the best speech models got 5.5% of words wrong in French, and 47.7% in Akan. Myna Mahila: accurate on 98% in Hindi, but only 85% in Minglish, which is Marathi typed in English letters. Jacaranda Health: LLM judges rated Swahili answers 3 to 21 points lower than English ones. Every closed model was harsher on Swahili; the two open Gemma models less so. Penda Health: medicine instructions were clearly understandable 94.6% of the time in English, 87.2% in Kiswahili. ARMMAN: labellers agreed on completeness 96% in Hindi, 76% in Telugu. And for Intron and eHealth Africa, many African languages have no single spelling for a word, so a correct transcription can be counted as a mistake." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:18px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;padding:68px 120px 72px;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Lesson 06 of 08 · Examples</div>
+  <div style="font:800 68px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">Examples from the <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">cohort</span></div>
+  <div style="font:600 32px/1.25 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#4a4740;">Performance and expert agreement for less-resourced languages can be lower</div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1fr;gap:36px 40px;margin-top:8px;"><div style="grid-column:span 2;display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #b44a06;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Intron Health</div><div style="font:800 56px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#b44a06;">5.5% vs 47.7%</div><div style="font:500 28px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">The best speech models got <b style="font-weight:800;">5.5%</b> of words wrong in French and <b style="font-weight:800;">47.7%</b> in Akan.</div></div></div><div style="grid-column:span 2;display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1f5fd1;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Myna Mahila</div><div style="font:800 56px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#1f5fd1;">98% vs 85%</div><div style="font:500 28px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Accurate on 94% overall, <b style="font-weight:800;">98%</b> in Hindi, only <b style="font-weight:800;">85%</b> in Minglish (Marathi typed in English letters).</div></div></div><div style="grid-column:span 2;display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1a7f37;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">ARMMAN</div><div style="font:800 56px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#1a7f37;">96% vs 76%</div><div style="font:500 28px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Labellers agreed on completeness <b style="font-weight:800;">96%</b> in Hindi, <b style="font-weight:800;">76%</b> in Telugu.</div></div></div><div style="grid-column:span 3;display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #b44a06;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Jacaranda Health</div><div style="font:800 56px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#b44a06;">3–21 pts lower</div><div style="font:500 28px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">LLM judges rated Swahili responses <b style="font-weight:800;">3 to 21 percentage points</b> lower than English; every closed model was harsher on Swahili, the 2 open Gemma models less so.</div></div></div><div style="grid-column:span 3;display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1f5fd1;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Penda Health</div><div style="font:800 56px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#1f5fd1;">94.6% vs 87.2%</div><div style="font:500 28px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Medicine instructions clearly understandable <b style="font-weight:800;">94.6%</b> in English, <b style="font-weight:800;">87.2%</b> in Kiswahili.</div></div></div></div><div style="font:500 25px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#4a4740;margin-top:4px;"><b style="font-weight:800;">Intron Health and eHealth Africa:</b> many African languages have no single spelling for a word, so a correct transcription can count as a mistake.</div>
+</section>
+<section data-label="B19 Lesson 07" data-speaker-notes="Lesson 7. Remember the didi example from the start? It was not a one-off. LLM judges bring their own idea of a good answer, and they marked local norms as wrong. The fix: write the local standard into the checklist, so the judge scores against local practice and not its own idea of politeness." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:20px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Lesson 07 of 08</div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:330px 1fr;gap:56px;margin-top:8px;">
+    <div style="font:800 300px/0.8 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-14px;color:#b44a06;">07</div>
+    <div style="display:flex;flex-direction:column;gap:40px;min-width:0;">
+      <div style="font:800 80px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">LLM judges bring their own <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">assumptions</span> about good answers</div>
+      <div style="display:flex;flex-direction:column;gap:20px;font:500 46px/1.36 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;"><div style="display:flex;gap:24px;align-items:baseline;"><span style="flex:none;width:16px;height:16px;background:#1b1a17;transform:translateY(-6px);"></span><span>The didi example was not a one-off. Judges marked local norms as wrong.</span></div><div style="display:flex;gap:24px;align-items:baseline;"><span style="flex:none;width:16px;height:16px;background:#1b1a17;transform:translateY(-6px);"></span><span>Write the local standard into the checklist so a judge scores against local practice, not its own idea of politeness.</span></div></div>
+      
+    </div>
+  </div>
+</section>
+<section data-label="B20 Lesson 07 examples" data-speaker-notes="Examples. Jacaranda Health: 8 of 9 judges rated cultural fit lower than their Kenyan clinicians did. So they wrote local phrases like habari mama and pole kwa hilo into the checklist. Myna Mahila: experts failed 0 to 2% of answers on bias. The LLM judge failed 54%, mostly over how the woman was addressed. That is the didi problem at scale. HealthBench, OpenAI&#x27;s public benchmark: its judges gave low scores to medically correct, locally appropriate answers from Myna Mahila&#x27;s chatbot, for mentioning breastfeeding in public or suggesting fish during pregnancy. Pinky Promise: the judge passed 98% of drafts on safety but only 55% on everyday language, which the experts said was too harsh." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:18px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;padding:68px 120px 72px;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Lesson 07 of 08 · Examples</div>
+  <div style="font:800 68px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">Examples from the <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">cohort</span></div>
+  <div style="font:600 32px/1.25 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#4a4740;">LLM judges bring their own assumptions about good answers</div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:36px 40px;margin-top:8px;"><div style="display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #b44a06;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Jacaranda Health</div><div style="font:800 60px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#b44a06;">8 of 9</div><div style="font:500 28px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;"><b style="font-weight:800;">8 of 9</b> judges rated cultural fit lower than its Kenyan clinicians (who scored 4.54/5). It wrote local phrasing such as “habari mama” and “pole kwa hilo” into its checklist.</div></div></div><div style="display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1f5fd1;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Myna Mahila</div><div style="font:800 60px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#1f5fd1;">0–2% vs 54%</div><div style="font:500 28px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Experts failed <b style="font-weight:800;">0–2%</b> of answers on bias; the LLM judge failed <b style="font-weight:800;">54%</b>, mostly over how the woman was addressed.</div></div></div><div style="display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1a7f37;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">HealthBench</div><div style="font:800 60px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#1a7f37;">Low scores</div><div style="font:500 28px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">HealthBench (OpenAI’s public benchmark) judges gave low scores to medically correct, locally appropriate answers from Myna Mahila’s chatbot, for mentioning breastfeeding in public or suggesting fish during pregnancy.</div></div></div><div style="display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #b44a06;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Pinky Promise</div><div style="font:800 60px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#b44a06;">98% vs 55%</div><div style="font:500 28px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">The judge passed <b style="font-weight:800;">98%</b> of drafts on safety but only <b style="font-weight:800;">55%</b> on everyday language, a result the experts called too harsh.</div></div></div></div>
+</section>
+<section data-label="B21 Lesson 08" data-speaker-notes="Lesson 8, the last one. How you choose your data decides what you can learn from the benchmark. And what you leave out matters too. So decide first what you want to learn." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:20px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Lesson 08 of 08</div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:330px 1fr;gap:56px;margin-top:8px;">
+    <div style="font:800 300px/0.8 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-14px;color:#b44a06;">08</div>
+    <div style="display:flex;flex-direction:column;gap:40px;min-width:0;">
+      <div style="font:800 80px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">Decide what you want to learn <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">before</span> choosing the data</div>
+      <div style="display:flex;flex-direction:column;gap:20px;font:500 52px/1.36 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;"><div style="display:flex;gap:24px;align-items:baseline;"><span style="flex:none;width:16px;height:16px;background:#1b1a17;transform:translateY(-6px);"></span><span>How a team chooses its data decides what it can learn from the benchmark.</span></div><div style="display:flex;gap:24px;align-items:baseline;"><span style="flex:none;width:16px;height:16px;background:#1b1a17;transform:translateY(-6px);"></span><span>What is left out matters too.</span></div></div>
+      
+    </div>
+  </div>
+</section>
+<section data-label="B22 Lesson 08 examples" data-speaker-notes="Examples. Myna Mahila wanted to test emergencies, so a third of its questions were high risk, far more than in real use. Jacaranda Health wanted a normal day, so it sampled real messages at random, split evenly across its 3 languages to compare Swahili with English. Penda Health sampled at least 30 visits per clinic, so it could report results for each clinic. SameSame: none of its 17,000 users had ever sent a message at one high-risk level, so the team wrote messages like the ones they expected. Intelehealth leaves out cases that need imaging, which makes its data less like what its clinics actually see. Each choice answers a different question." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:18px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;padding:68px 120px 72px;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Lesson 08 of 08 · Examples</div>
+  <div style="font:800 68px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">Examples from the <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">cohort</span></div>
+  <div style="font:600 32px/1.25 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;color:#4a4740;">Decide what you want to learn before choosing the data</div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1fr;gap:36px 40px;margin-top:8px;"><div style="grid-column:span 2;display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #b44a06;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Myna Mahila</div><div style="font:800 68px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#b44a06;">1 in 3</div><div style="font:500 30px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Wanted to test emergencies, so <b style="font-weight:800;">a third</b> of its questions were high risk, far more than in real use.</div></div></div><div style="grid-column:span 2;display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1f5fd1;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Jacaranda Health</div><div style="font:800 68px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#1f5fd1;">Random</div><div style="font:500 30px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Wanted a normal day, so it sampled real messages <b style="font-weight:800;">at random</b> (and split evenly across its 3 languages to compare Swahili with English).</div></div></div><div style="grid-column:span 2;display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1a7f37;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Penda Health</div><div style="font:800 68px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#1a7f37;">30+ per clinic</div><div style="font:500 30px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Sampled <b style="font-weight:800;">at least 30 visits per clinic</b> so it could report results for each clinic.</div></div></div><div style="grid-column:span 3;display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #b44a06;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">SameSame</div><div style="font:800 68px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#b44a06;">0 of 17,000</div><div style="font:500 30px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">None of its <b style="font-weight:800;">17,000 users</b> had sent a message at one high-risk level, so it wrote messages like the ones it expected.</div></div></div><div style="grid-column:span 3;display:flex;min-width:0;"><div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 #1f5fd1;padding:30px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-width:0;flex:1;"><div style="font:800 36px/1.1 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-.5px;">Intelehealth</div><div style="font:800 68px/0.95 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-3px;color:#1f5fd1;">No imaging</div><div style="font:500 30px/1.3 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Leaves out cases that need imaging, which makes its data less like what its clinics see.</div></div></div></div>
+</section>
+<section data-label="B23 Read the full lessons" data-speaker-notes="That is a quick tour. The full write-up is at globalhealthbench.org: scan the QR code. It has each team&#x27;s methods, scoring rubrics and results, with a worked example on each team&#x27;s page. This work was supported by Endless Health, The Agency Fund and Advancing Health Online." style="box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:20px;background-color:#f6f3ea;background-image:linear-gradient(rgba(27,26,23,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(27,26,23,.07) 2px,transparent 2px);background-size:60px 60px;color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;">
+  <div style="font:600 28px/1 'IBM Plex Mono',monospace;color:#b44a06;text-transform:uppercase;letter-spacing:3px;">Global Health AI Benchmarks</div>
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:auto 1fr;gap:90px;align-items:center;">
+    <div style="background:#fff;border:3px solid #1b1a17;border-radius:28px;box-shadow:12px 12px 0 #b44a06;padding:28px;">
+      <img src="04995582-7dfa-5653-ae29-de64b0c0594a" alt="QR code to https://globalhealthbench.org/about/" style="display:block;width:620px;height:620px;image-rendering:pixelated;">
+    </div>
+    <div style="display:flex;flex-direction:column;gap:40px;min-width:0;">
+      <div style="font:800 104px/1.04 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;letter-spacing:-2.5px;text-wrap:balance;">Read the full <span style="background:#ffd84d;color:#1b1a17;padding:0 12px;">lessons</span></div>
+      <div style="font:700 64px/1.1 'IBM Plex Mono',monospace;letter-spacing:-2px;color:#1f5fd1;">globalhealthbench.org</div>
+      <div style="font:500 42px/1.35 'Bricolage Grotesque','Noto Sans Devanagari',sans-serif;text-wrap:pretty;">Each team’s methods, scoring rubrics and results, with a worked example on each team’s page.</div>
+      <div style="font:500 28px/1.35 'IBM Plex Mono',monospace;color:#4a4740;text-wrap:pretty;">Supported by Endless Health, The Agency Fund and Advancing Health Online (AHO)</div>
+    </div>
+  </div>
+</section>
+
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script="">
+class Component extends DCLogic {
+  state = { tick: 0 };
+  reply = ['Please', ' tell', ' me', ' your', ' phone', ' number'];
+  tool = ['{"', 'tool', '":', ' "', 'web', '_search', '",', ' "', 'arguments', '":', ' {"', 'query', '":', ' "', 'nearest', ' hospital', ' open', ' now', '"}}'];
+  componentDidMount() {
+    this.iv = setInterval(() => this.setState(s => ({ tick: (s.tick + 1) % (this.tool.length + 8) })), 380);
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+  toks(list, n) {
+    return list.slice(0, n).map((text, i) => ({ text, bg: i === n - 1 && n < list.length + 1 && this.state.tick <= list.length ? '#ffd84d' : (i % 2 ? '#eef2fb' : '#f6f3ea') }));
+  }
+  renderVals() {
+    const n = this.state.tick;
+    return {
+      replyTokens: this.toks(this.reply, Math.min(n, this.reply.length)),
+      toolTokens: this.toks(this.tool, Math.min(n, this.tool.length)),
+      caret: n % 2 ? 1 : 0.2,
+    };
+  }
+}
+</script>
+<button id="play-deck" title="Present full screen" aria-label="Start the presentation" style="position:fixed;top:16px;right:16px;z-index:2147483647;width:48px;height:48px;border-radius:50%;border:none;background:#ffd84d;color:#1b1a17;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);">&#9654;</button>
+<script>
+(function () {
+  var b = document.getElementById('play-deck');
+  b.onclick = function () { document.documentElement.requestFullscreen(); };
+  document.addEventListener('fullscreenchange', function () {
+    var on = !!document.fullscreenElement;
+    b.style.display = on ? 'none' : '';
+    window.postMessage({ __omelette_presenting: on }, '*');
+  });
+})();
+</script>
+
+
+
+</body></html>

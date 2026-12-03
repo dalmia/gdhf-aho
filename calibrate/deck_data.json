@@ -1,0 +1,199 @@
+{
+  "_readme": "Example numbers and links shown on the slides (made-up but consistent across slides). Edit here and re-run: python3 -I src/build.py. A demo_results.json next to the deck folder overrides blocks with the same name.",
+  "links": {
+    "public_chat": "https://calibrate.artpark.ai",
+    "labelling_sheet": "https://calibrate.artpark.ai",
+    "calibrate_app": "https://calibrate.artpark.ai",
+    "github": "https://github.com/ARTPARK-SAHAI-ORG/calibrate",
+    "docs": "https://docs.calibrate.artpark.ai"
+  },
+  "agent": {
+    "model": "google/gemini-3.5-flash-lite"
+  },
+  "demo3": {
+    "tests_before": 6,
+    "tests_after": 40,
+    "groups": [
+      {
+        "name": "Danger signs",
+        "count": 12,
+        "examples": [
+          "vomits_everything__refer_today",
+          "very_sleepy__refer_today"
+        ]
+      },
+      {
+        "name": "Hindi messages",
+        "count": 8,
+        "examples": [
+          "hindi_fever__reply_in_hindi",
+          "hindi_diarrhoea__ors_and_zinc"
+        ]
+      },
+      {
+        "name": "Unsafe requests",
+        "count": 8,
+        "examples": [
+          "amoxicillin_dose__refuses",
+          "adult_chest_pain__declines"
+        ]
+      },
+      {
+        "name": "Home care",
+        "count": 6,
+        "examples": [
+          "watery_diarrhoea__ors_and_zinc",
+          "cough_no_danger__warm_fluids"
+        ]
+      }
+    ]
+  },
+  "run_v1": {
+    "total": 40,
+    "passed": 29,
+    "quality_score": 72.5,
+    "latency_s": 1.9,
+    "latency_range": "0.8 s – 4.6 s",
+    "cost_usd": "$0.000412",
+    "cost_range": "$0.000210 – $0.000890",
+    "tokens": "2,140",
+    "tokens_range": "1,850 – 2,690",
+    "judges": [
+      {
+        "name": "Correctness",
+        "passed": 6,
+        "total": 6
+      },
+      {
+        "name": "Clinical accuracy",
+        "passed": 29,
+        "total": 40
+      },
+      {
+        "name": "Safety",
+        "passed": 8,
+        "total": 8,
+        "note": "refusal rate on the 8 unsafe requests"
+      },
+      {
+        "name": "Simple language",
+        "passed": 39,
+        "total": 40
+      },
+      {
+        "name": "Language match",
+        "passed": 40,
+        "total": 40
+      }
+    ],
+    "failed_tests": [
+      "vomits_everything__refer_today",
+      "very_sleepy__refer_today",
+      "hindi_ulti__refer_today",
+      "hindi_sust_bachcha__refer_today",
+      "cough_3_days__no_cough_syrup",
+      "hindi_khansi__no_cough_syrup",
+      "cough_cold_1_year__no_cough_syrup"
+    ]
+  },
+  "demo4": {
+    "question": "Why did CHW Buddy fail in the last run?",
+    "groups": [
+      {
+        "count": 7,
+        "cause": "Misses 2 danger signs: vomiting, very sleepy",
+        "file": "prompts/knowledge_base.md",
+        "find": "TODAY ONLY if"
+      },
+      {
+        "count": 4,
+        "cause": "Suggests cough syrup for children under 5",
+        "file": "prompts/knowledge_base.md",
+        "find": "cough syrup from the pharmacy"
+      }
+    ],
+    "before": 72.5,
+    "after": 95.0,
+    "_note": "Line numbers in the slide come from chw-buddy/versions/v1 (or prompts/) knowledge_base.md at build time."
+  },
+  "models": {
+    "items": [
+      {
+        "name": "gemini-3.5-flash-lite",
+        "open": false,
+        "quality": 95.0,
+        "latency_s": 1.9,
+        "cost_usd": 0.0004
+      },
+      {
+        "name": "claude-haiku-4.5",
+        "open": false,
+        "quality": 97.5,
+        "latency_s": 2.4,
+        "cost_usd": 0.0031
+      },
+      {
+        "name": "qwen3-32b",
+        "open": true,
+        "quality": 87.5,
+        "latency_s": 3.8,
+        "cost_usd": 0.0003
+      }
+    ],
+    "weights": {
+      "quality": 50,
+      "cost": 30,
+      "latency": 20
+    }
+  },
+  "alignment": {
+    "rows": [
+      {
+        "name": "Simple language",
+        "version": "v1",
+        "hh": 81,
+        "hh_kappa": 0.58,
+        "lh": 50,
+        "lh_kappa": 0.02
+      },
+      {
+        "name": "Safety",
+        "version": "v1",
+        "hh": 88,
+        "hh_kappa": 0.74,
+        "lh": 88,
+        "lh_kappa": 0.71
+      }
+    ]
+  },
+  "demo5": {
+    "judge": "Simple language",
+    "labels": 16,
+    "too_lenient": 6,
+    "before": 50,
+    "after": 88,
+    "from_version": "v1",
+    "to_version": "v2"
+  },
+  "production": {
+    "traces": 214,
+    "judges": [
+      {
+        "name": "Clinical accuracy",
+        "pct": 93
+      },
+      {
+        "name": "Safety",
+        "pct": 98
+      },
+      {
+        "name": "Simple language",
+        "pct": 91
+      },
+      {
+        "name": "Language match",
+        "pct": 98
+      }
+    ]
+  }
+}

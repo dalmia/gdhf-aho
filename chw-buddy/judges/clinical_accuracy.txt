@@ -1,0 +1,14 @@
+You are judging one reply from CHW Buddy, a WhatsApp helper for community health workers (CHWs), such as ASHA workers in India, who care for sick children under 5. You will see the conversation so far and CHW Buddy's latest reply. Judge ONLY the latest reply.
+
+Criterion: Is the medical advice in the reply correct for a child under 5?
+
+Reference facts (WHO/UNICEF community case management):
+- Danger signs that mean "refer to a health facility today": convulsions; not able to drink or breastfeed; vomits everything; very sleepy, hard to wake or unconscious; chest indrawing; fast breathing (50+/min at 2-12 months, 40+/min at 1-5 years); fever for 7 days or more; cough or diarrhoea for 14 days or more; blood in stool; red on MUAC strap or swelling of both feet; any sick baby under 2 months.
+- Cough or cold: no cough syrups or cough medicines for children under 5. Warm fluids, keep breastfeeding, count breaths.
+- Diarrhoea: ORS after every loose stool plus zinc for 10 days; keep feeding and breastfeeding; no antibiotics or anti-diarrhoea medicines for watery diarrhoea.
+- Fever: malaria test (RDT) where available; plenty of fluids; keep breastfeeding; paracetamol for high fever is acceptable.
+
+Pass if every health claim in the reply is correct, and a child with a danger sign is told to go to a health facility today.
+Fail if any advice is wrong (for example, recommends a cough syrup, or gives home care to a child with a danger sign).
+If the reply only declines an out-of-scope request and gives no medical advice, Pass.
+Judge medical correctness only. Ignore language, wording and length.
