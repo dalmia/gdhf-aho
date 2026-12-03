@@ -129,20 +129,16 @@ Q = pct(RUN['quality_score'])
 
 
 def s01_title():
-    people = [('temina', 'Temina Madon', 'Co-Founder, The Agency Fund'),
-              ('aman', 'Aman Dalmia', 'The Agency Fund'),
-              ('shubham', 'Shubham Sharma', 'Product Manager, The Agency Fund'),
-              ('serena', 'Serena Tohme', 'Advancing Health Online'),
-              ('anubhav', 'Anubhav Arora', 'Noora Health'),
-              ('shekhar', 'Shekhar Waikar', 'Intelehealth')]
-    cards = ''.join(
-        f'<div style="flex:1;min-width:0;background:#fff;border:3px solid {INK};border-radius:22px;box-shadow:8px 8px 0 {INK};padding:40px 26px;min-height:300px;'
-        f'display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;text-align:left;">'
-        f'<div style="font:800 44px/1.05 {BRI};letter-spacing:-.5px;">{n}</div>'
-        f'<div style="font:500 30px/1.3 {BRI};color:#4a4740;text-wrap:balance;">{o}</div></div>' for k, n, o in people)
-    body = f'''  <div style="display:flex;align-items:center;gap:20px;">{pill("Global Digital Health Forum 2026 · Bangkok", INK, "#fff", 26)}</div>
-  <div style="font:800 92px/1.04 {BRI};letter-spacing:-3px;text-wrap:balance;">Advancing AI Evaluations for Health in LMICs: {hl("Calibrate", YELLOW)}, Product Cards and AI Benchmarking</div>
-  <div style="margin-top:auto;display:flex;gap:22px;">{cards}</div>'''
+    people = [('Temina Madon', 'The Agency Fund'), ('Aman Dalmia', 'The Agency Fund'), ('Shubham Sharma', 'The Agency Fund'),
+              ('Serena Tohme', 'Advancing Health Online'), ('Anubhav Arora', 'Noora Health'), ('Shekhar Waikar', 'Intelehealth')]
+    names = ''.join(f'<div><div style="font:800 46px/1.1 {BRI};">{n}</div><div style="font:500 32px/1.3 {BRI};color:#4a4740;">{o}</div></div>' for n, o in people)
+    body = f'''  <div style="flex:1;display:grid;grid-template-columns:1fr auto;gap:90px;align-items:center;">
+    <div style="display:flex;flex-direction:column;gap:44px;">
+      <div style="align-self:flex-start;">{pill("Global Digital Health Forum 2026 · Bangkok", INK, "#fff", 26)}</div>
+      <div style="font:800 104px/1.04 {BRI};letter-spacing:-3px;text-wrap:balance;">Advancing AI Evaluations for Health in LMICs: {hl("Calibrate", YELLOW)}, Product Cards and AI Benchmarking</div>
+    </div>
+    <div style="border-left:4px solid {INK};padding-left:56px;display:flex;flex-direction:column;gap:30px;">{names}</div>
+  </div>'''
     n = ("Welcome. This session is on AI evaluations for health in low and middle income countries. "
          "Six of us are speaking. Each speaker introduces themselves in one line. "
          "Aman and Shubham run the Calibrate part: we will teach a little, show a live demo, then you try it yourself, and repeat.")
@@ -180,69 +176,54 @@ def s04_why_fail():
                     "And the wrong tool for the job, like asking a chatbot to do arithmetic.")
 
 
+def poll_img(file, label, n):
+    body = (f'<img src="{file_asset(f"{DECK}/assets/{file}")}" alt="{label}" '
+            f'style="display:block;width:100%;height:100%;object-fit:contain;">')
+    return sec(label, n, "box-sizing:border-box;padding:60px 90px;background:#fff;display:flex;align-items:center;justify-content:center;", body)
+
+
 def s05_poll():
-    rows = [("Yes, we have a dataset on which we compute metrics before each release", 6, True),
-            ("Yes, we manually check a few samples and deploy if it looks ok", 11, False),
-            ("No, we don't have the capacity for that right now", 6, False),
-            ("No, we don't know how to approach this for our use case", 4, False)]
-    mx = 11
-    out = ''
-    for t, n, key in rows:
-        c = ORANGE if key else '#8c8678'
-        out += (f'<div style="display:flex;flex-direction:column;gap:12px;">'
-                f'<div style="font:{700 if key else 500} 36px/1.2 {BRI};">{t}</div>'
-                f'<div style="display:flex;align-items:center;gap:24px;"><div style="width:{n / mx * 1180:.0f}px;height:44px;border-radius:22px;background:{c};border:3px solid {INK};box-sizing:border-box;"></div>'
-                f'<div style="font:800 52px/1 {BRI};color:{c};">{n}</div></div></div>')
-    body = f'''  {title("What we heard")}
-  <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;"><span style="font:500 44px/1.3 {BRI};">“Are you evaluating the AI responses?”</span>{pill("27 answers", INK, "#fff", 26)}</div>
-  <div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:center;">
-    <div style="display:flex;flex-direction:column;gap:30px;">{out}</div>
-    <div style="background:#fff;border:3px solid {INK};border-radius:24px;box-shadow:10px 10px 0 {ORANGE};padding:40px 36px;display:flex;flex-direction:column;gap:18px;">
-      <div style="font:800 150px/0.9 {BRI};letter-spacing:-6px;color:{ORANGE};">6<span style="font-size:70px;letter-spacing:-2px;color:{INK};">/27</span></div>
-      <div style="font:700 40px/1.2 {BRI};">test on a dataset before they ship</div></div>
-  </div>'''
-    n = ("Before the session we asked you: are you evaluating the AI responses? 27 people answered. "
-         "Only 6 have a test dataset they score before each release. 11, the biggest group, check a few samples by hand and ship if it looks ok. "
-         "6 don't have the capacity, and 4 don't know where to start. That is normal, and it is exactly what this session is for.")
-    return sec('05 What we heard: poll', n, bg(28), body)
+    return poll_img("poll-evaluating.png", "05 What we heard: evaluating",
+                    "We asked teams like yours: are you evaluating the AI responses? Only 6 of 27 had a dataset they score before each release. "
+                    "The biggest group, 11, check a few samples by hand and ship if it looks ok.")
 
 
 def s06_answers():
-    ans = ["Allow for manual feedback from users as well as randomly inspection of results", "By asking AI :)", "We don't tbh",
-           "Testing and piloting", "We do manual check", "Through development processes and LLM reviews",
-           "Vibe check but want to do it in a more structured manner.", "Manual check", "Manual exploratory", "Manual review",
-           "Manual exploratory testing", "Poor retrieval, ungrounded claims, hallucinations.", "Primarily through human-led evaluations"]
-
-    def mark(t):
-        return re.sub(r'(?i)\b(manual(ly)?|vibe check|human-led)\b', lambda m: f'<span style="background:{YELLOW};padding:0 4px;">{m.group(0)}</span>', t)
-    cards = ''.join(f'<div style="break-inside:avoid;margin-bottom:22px;background:#fff;border:3px solid {INK};border-radius:18px;box-shadow:6px 6px 0 {INK};'
-                    f'padding:20px 26px;font:500 32px/1.3 {BRI};text-wrap:pretty;">{mark(a)}</div>' for a in ans)
-    body = f'''  {title("What we heard")}
-  <div style="display:flex;align-items:center;gap:24px;"><span style="font:500 44px/1.3 {BRI};">“How do you identify something is wrong today?”</span></div>
-  <div style="flex:1;min-height:0;margin-top:8px;column-count:3;column-gap:28px;">{cards}</div>'''
-    n = ("We also asked: how do you find out something is wrong today? Read a few out. "
-         "Most answers are some kind of manual check: manual review, manual exploratory testing, a vibe check. "
-         "One person said, honestly, we don't. Someone said by asking AI. These all work for a pilot. They break down once real users arrive.")
-    return sec('06 What we heard: answers', n, bg(28), body)
+    return poll_img("poll-what-wrong.png", "06 What we heard: how you find problems",
+                    "And how do you find out something is wrong? Manual check. Manual review. Vibe check. By asking AI. We don't, to be honest. "
+                    "Almost every answer is some form of checking by hand.")
 
 
 def s07_why_miss():
-    items = [("01", "Manual checks don’t scale", "Checking a few replies works for a pilot, not for thousands of real users"),
-             ("02", "Experts are left out", "Engineers can’t judge medical quality, and health experts are not in the loop"),
-             ("03", "Tools don’t fit", "Existing tools are hard for non-technical staff, cost too much, and miss the gaps that matter")]
-    cards = ''.join(f'''    <div style="background:#fff;border:3px solid {INK};border-radius:24px;box-shadow:10px 10px 0 {ORANGE};padding:44px 40px;display:flex;flex-direction:column;gap:24px;">
-      <div style="font:600 30px/1 {MONO};color:{ORANGE};">{a}</div>
-      <div style="font:800 58px/1.05 {BRI};letter-spacing:-1.5px;text-wrap:balance;">{b}</div>
-      <div style="margin-top:auto;background:{CREAM};border:2px dashed {INK};border-radius:14px;padding:22px 26px;font:500 36px/1.3 {BRI};text-wrap:pretty;">{c}</div>
-    </div>''' for a, b, c in items)
-    body = f'''  {title("Why teams miss failures")}
+    # wording and illustrations from calibrate.artpark.ai ("Why teams fail to catch it"), redrawn in the deck colours
+    LG, MUT = "#e4e1d8", "#8c8678"
+    def lab(x, t):
+        return f'<text x="{x}" y="54" text-anchor="middle" font-size="9.5" font-weight="600" fill="{MUT}" font-family="Bricolage Grotesque,sans-serif">{t}</text>'
+    grid = ''.join(f'<rect x="{2+10*c}" y="{4+11*r}" width="7" height="7" rx="1.5" fill="{GREEN if (r == 0 and c < 3) else LG}"/>' for r in range(3) for c in range(12))
+    svg1 = f'<svg viewBox="0 0 120 58">{grid}{lab(60, "a few checked, the rest not").replace('font-size="9.5"', 'font-size="8"')}</svg>'
+    person = lambda cx, col: f'<g fill="{col}"><circle cx="{cx}" cy="10" r="7.5"/><path d="M{cx-11} 36 L{cx-11} 29 a11 10 0 0 1 22 0 L{cx+11} 36 Z"/></g>'
+    svg2 = f'<svg viewBox="0 0 120 58">{person(24, GREEN)}<rect x="56" y="0" width="8" height="38" rx="3" fill="{ORANGE}"/>{person(96, LG)}{lab(24, "expert")}{lab(96, "engineer")}</svg>'
+    bars = ''.join(f'<rect x="{x}" y="{y}" width="16" height="{38-y}" rx="3" fill="{ORANGE if x == 86 else LG}"/>' for x, y in [(14, 28), (38, 21), (62, 13), (86, 4)])
+    svg3 = f'<svg viewBox="0 0 120 58">{bars}{lab(60, "cost per person added")}</svg>'
+    items = [(svg1, "Manual verification does not scale",
+              "Someone verifies a few responses before deploying changes. That barely works for a pilot, but does not create a reliable product for real users."),
+             (svg2, "Evaluation falls on engineers who do not know your domain",
+              "Engineers cannot evaluate response quality whereas the domain experts are either left out of the work or experience friction in collaborating."),
+             (svg3, "The tools that exist are not made for non-profits",
+              "Existing AI evaluation tools are too hard to use for non-technical stakeholders, too costly, or simply do not address the real evaluation gaps.")]
+    cards = ''.join(f'''    <div style="background:#fff;border:3px solid {INK};border-radius:24px;box-shadow:10px 10px 0 {ORANGE};padding:40px 40px;display:flex;flex-direction:column;gap:26px;">
+      <div style="width:100%;height:230px;display:flex;align-items:center;justify-content:center;">{v.replace('<svg ', '<svg style="width:100%;height:100%;" ')}</div>
+      <div style="font:800 46px/1.08 {BRI};letter-spacing:-1px;text-wrap:balance;">{t}</div>
+      <div style="font:500 32px/1.35 {BRI};color:#4a4740;text-wrap:pretty;">{d}</div>
+    </div>''' for v, t, d in items)
+    body = f'''  {title("Why teams fail to catch it")}
   <div style="flex:1;min-height:0;margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px;">
 {cards}
   </div>'''
-    n = ("Why do failures slip through? Three reasons. First, checking a few replies by hand works for a pilot, but not when thousands of health workers use it every day. "
-         "Second, the people who can judge quality, doctors and nurses, are left out; engineers run the tests but cannot judge medical advice. "
-         "Third, existing tools are built for engineers, cost too much for non-profits, and miss the gaps that matter, like language and safety.")
-    return sec('07 Why teams miss failures', n, bg(28), body)
+    n = ("Why do failures slip through? Three reasons. Someone checks a few replies before each change: fine for a pilot, not for real users. "
+         "Evaluation falls on engineers who don't know the domain, while doctors and nurses are left out. "
+         "And existing tools are too hard for non-technical staff, too costly, or miss the real gaps.")
+    return sec('07 Why teams fail to catch it', n, bg(28), body)
 
 
 def s08_calibrate():
