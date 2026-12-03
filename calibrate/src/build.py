@@ -682,31 +682,32 @@ def s29_now_what():
 
 
 def claude_chat(title_, subtitle, prompt, ran, l1, ran2, bold, main, quote, takeaway, notes_):
-    # Nudge "19b Claude finds the fix", same chat, CHW Buddy content
+    # Nudge "19b Claude finds the fix" box, with fewer, bigger lines so a room can read it
     s = N(32)
     s = rep(s, ">And make your evaluation actionable<", f">{title_}<")
     s = rep(s, "It reads the results, finds the patterns, and points to the fix in your prompt or code", subtitle)
-    s = rep(s, ">what were the mistakes in this test run?<", f">{prompt}<")
-    s = rep(s, ">Ran 4 commands ›<", f">{ran} ›<")
-    s = rep(s, ">7 failed out of 500. Let me pull the full detail on the failures<", f">{l1}<")
-    s = rep(s, ">Listed failing evaluators with agent replies ›<", f">{ran2} ›<")
-    s = rep(s, ">6 of the 7 failures are the same bug<", f">{bold}<")
-    s = rep(s, ">The main mistake: the reply is printed twice<", f">{main}<")
-    q = "<div>अब जो सवाल आएगा, वह आख़िरी सवाल होगा। अपने आधार के आख़िरी 4 नंबर बताइए।</div>"
-    s = rep(s, q + "\n      " + q, "\n      ".join(f"<div>{x}</div>" for x in quote))
-    s = s.replace("font:400 30px/1.35 'IBM Plex Mono','Noto Sans Devanagari',monospace;color:#f28b82;", "font:500 34px/1.35 'Geist','Noto Sans Devanagari',-apple-system,sans-serif;color:#f28b82;")
-    s = rep(s, "the final question gets duplicated in a single reply. Fix that and 6 of 7 go green", takeaway)
+    i = s.index('<div style="align-self:flex-end;background:#2a2a2a;')
+    k = s.rindex('</div>\n</section>')
+    G = "'Geist','Noto Sans Devanagari',-apple-system,sans-serif"
+    chips = ''.join(f'<span style="background:#3a2322;color:#ff9b93;border-radius:14px;padding:12px 24px;font:600 40px/1.2 {G};">{q}</span>' for q in quote)
+    inner = (f'<div style="align-self:flex-end;background:#2a2a2a;border-radius:20px;padding:20px 32px;font:400 40px/1.3 {G};color:#e8e8e8;">{prompt}</div>\n'
+             f'    <div style="font:400 40px/1.3 {G};color:#b5b5b5;margin-top:10px;">{l1}. {bold}:</div>\n'
+             f'    <div style="font:700 52px/1.2 {G};color:#fff;">{main}</div>\n'
+             f'    <div style="display:flex;flex-wrap:wrap;gap:18px;">{chips}</div>\n'
+             f'    <div style="margin-top:auto;background:#16351f;border:2px solid #2f7a45;border-radius:16px;padding:22px 28px;font:500 40px/1.3 {G};color:#e8f5ec;"><b style="color:#7ee2a0;">Fix:</b> {takeaway}</div>\n  ')
+    s = s[:i] + inner + s[k:]
+    s = s.replace("padding:36px 48px;display:flex;flex-direction:column;gap:18px;overflow:hidden;", "padding:44px 56px;display:flex;flex-direction:column;gap:26px;overflow:hidden;", 1)
     return nnotes(s, notes_)
 
 
 def s30_claude_fix():
     return claude_chat("Find the fix with Claude", "It reads the results, finds the patterns, and points to the fix in your prompt or code",
                        "why did CHW Buddy fail in the last run?", "Ran 4 commands",
-                       "6 of the 20 tests failed", "Read the knowledge base",
-                       "4 of the 6 failures have the same cause",
-                       "Two danger signs are missing from the list of signs to refer today",
+                       "6 of 20 tests failed", "",
+                       "4 have the same cause",
+                       "Two danger signs are missing from the list to refer today",
                        ["Child vomits everything", "Child is very sleepy or hard to wake"],
-                       "add both signs to the list of signs to refer today in the knowledge base",
+                       "add both signs to that list in the knowledge base",
                        "Live demo. I ask Claude: why did CHW Buddy fail in the last run? Claude pulls the results from Calibrate and reads the knowledge base. "
                        "4 of the 6 failures have one cause: two danger signs, vomits everything and very sleepy, are missing from the list of signs to refer today. "
                        "Claude points to the fix: add them to the list.")
@@ -762,8 +763,8 @@ def s34_align():
 def s35_hands_on2():
     url = LINKS['labelling_sheet']
     return hands_on('35 Hands-on 2', 'Hands-on · 5 min', 'Annotation party',
-                    ["Pair up with your neighbour", "Scan the code and open your pair’s labelling link",
-                     "Each of you labels the AI responses against the given criteria", f'For each criterion, pick <span style="background:#dcfce7;color:#15803d;border-radius:10px;padding:2px 14px;">Correct</span> or <span style="background:#fde2e4;color:#b91c1c;border-radius:10px;padding:2px 14px;">Wrong</span> and give your reasoning for your choice'],
+                    ["Scan the code", "Pick a labelling link to do this with a partner",
+                     "Label each AI response against the given criteria", f'For each criterion, pick <span style="background:#dcfce7;color:#15803d;border-radius:10px;padding:2px 14px;">Correct</span> or <span style="background:#fde2e4;color:#b91c1c;border-radius:10px;padding:2px 14px;">Wrong</span> and give your reasoning for your choice'],
                     "", url, 'One labelling link per pair',
                     "Second hands-on. Pair up with the person next to you. Scan the code: it opens a sheet with one labelling link per pair. "
                     "Both of you label the same 8 CHW Buddy replies, for two judges, Safety and Simple language. Do it on your own first, don't discuss. "
@@ -802,10 +803,10 @@ def s36_measure():
 def s37_claude_judge():
     return claude_chat("Improve the LLM judge with Claude", "It compares the LLM judge with your labels and points to the fix in its prompt",
                        "improve the Simple language LLM judge using the labels", "Ran 3 commands",
-                       "The LLM judge agrees with your 16 labels only 50% of the time", "Compared the LLM judge with your labels",
-                       "6 of the 8 disagreements have the same cause",
+                       "The LLM judge agrees with your labels only 50% of the time", "",
+                       "6 of 8 disagreements have the same cause",
                        "The LLM judge passes replies that use medical words",
-                       ["Its prompt says: medical terms are fine if correct", "Your labels say: medical words like “antipyretic” should fail"],
+                       ["Prompt: medical terms are fine", "Your labels: “antipyretic” is Wrong"],
                        "change the LLM judge prompt so replies that use medical words fail",
                        "Live demo. I ask Claude to improve the Simple language LLM judge using the labels you just made. "
                        "Claude finds the pattern: the LLM judge passes replies with medical words, because its prompt says medical terms are fine. "
