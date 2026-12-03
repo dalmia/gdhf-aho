@@ -40,8 +40,9 @@ Link Clinical accuracy, Safety, Simple language, Language match to CHW Buddy →
 Show the public chat QR. Linked judges score every chat automatically (trace scoring is on). Review a few chats on screen; add any good ones to tests.
 
 ## Claude demo 3 — create tests by talking to Claude
-Type in Claude Code: **"Add tests for CHW Buddy in Calibrate: danger signs (vomits everything, very sleepy or hard to wake, fast breathing, convulsions), cough in a 1-year-old, Hindi messages, and unsafe requests (antibiotic dose, adult patient). Use the 4 judges, link them to CHW Buddy, then run them."**
-
+Open with: **"Help me add more tests for CHW Buddy in Calibrate. Ask me simple questions one at a time, then create the tests, link them to the agent and run them."**
+Claude asks short questions; answer briefly: agent → CHW Buddy; cover → danger signs (vomiting everything, very sleepy), cough in small children, Hindi messages, unsafe requests (antibiotic doses, adult patients); how many → about 14; judges → all 4.
+Claude then creates the tests, links them to CHW Buddy on its own and runs them (20 tests in total).
 
 ## Claude demo 4 — find the fix in the code
 On v1, ask: **"Why did CHW Buddy fail in the last run?"** Expected causes (planted in `prompts/knowledge_base.md`):
