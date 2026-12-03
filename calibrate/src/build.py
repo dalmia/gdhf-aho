@@ -994,13 +994,13 @@ def s47_community():
 
 def s48_links():
     # the Nudge closing slide's link cards, on their own
-    links = [("App", "https://calibrate.artpark.ai"), ("GitHub", "https://github.com/ARTPARK-SAHAI-ORG"),
+    links = [("GitHub", "https://github.com/ARTPARK-SAHAI-ORG"),
              ("Docs", "https://docs.calibrate.artpark.ai"), ("Learn", "https://calibrate.artpark.ai/learn")]
     lc = ''.join(f'<a href="{u}" style="display:flex;flex-direction:column;gap:12px;background:#fff;border:3px solid {INK};border-radius:20px;box-shadow:8px 8px 0 {INK};padding:30px 40px;color:{INK};text-decoration:none;">'
                  f'<div style="font:700 30px/1 {BRI};color:{ORANGE};">{a_}</div><div style="font:800 54px/1.1 {BRI};letter-spacing:-1px;">{u.replace("https://", "")}</div></a>' for a_, u in links)
-    body = f'''  {title("Find out more")}
+    body = f'''  {title("Learn more")}
   <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:32px;">{lc}</div>'''
-    return sec('48 Links', "The app, the code on GitHub, the docs, and our learning page. Thank you.", bg(28), body)
+    return sec('48 Links', "The code on GitHub, the docs, and our learning page. Thank you.", bg(28), body)
 
 
 ORDER = [s01_title, s02, s03_nondeterministic, s04_why_fail, s05_poll, s06_answers, s07_why_miss, s08_calibrate, s09_two_kinds,
