@@ -139,7 +139,7 @@ def s01_title():
              logo('81927646-ec90-40d1-b4e4-63a041a8b771') + logo('37d1d038-af30-4f60-a8a0-9b406c1192d7'))
     body = f'''  <div style="flex:1;display:grid;grid-template-columns:1fr auto;gap:90px;align-items:center;min-height:0;">
     <div style="display:flex;flex-direction:column;gap:48px;">
-      <div style="font:800 92px/1.04 {BRI};letter-spacing:-3px;text-wrap:balance;">Advancing AI Evaluations for Health in LMICs: {hl("Calibrate", YELLOW)}, Product Cards and AI Benchmarking</div>
+      <div style="font:800 92px/1.04 {BRI};letter-spacing:-3px;text-wrap:balance;">Advancing AI Evaluations for Health in LMICs: {hl("Calibrate", YELLOW)}, {hl("Product Cards", YELLOW)} and {hl("AI Benchmarking", YELLOW)}</div>
       <div><div style="font:800 46px/1.2 {BRI};">Global Digital Health Forum</div>
         <div style="font:500 36px/1.3 {BRI};color:#4a4740;margin-top:6px;">Bangkok, December 2026</div></div>
     </div>
@@ -218,19 +218,26 @@ def s07_why_miss():
               "Engineers cannot evaluate response quality whereas the domain experts are either left out of the work or experience friction in collaborating."),
              (svg3, "The tools that exist are not made for non-profits",
               "Existing AI evaluation tools are too hard to use for non-technical stakeholders, too costly, or simply do not address the real evaluation gaps.")]
-    cards = ''.join(f'''    <div style="background:#fff;border:3px solid {INK};border-radius:24px;box-shadow:10px 10px 0 {ORANGE};padding:40px 40px;display:flex;flex-direction:column;gap:26px;">
-      <div style="width:100%;height:230px;display:flex;align-items:center;justify-content:center;">{v.replace('<svg ', '<svg style="width:100%;height:100%;" ')}</div>
-      <div style="font:800 46px/1.08 {BRI};letter-spacing:-1px;text-wrap:balance;">{t}</div>
-      <div style="font:500 32px/1.35 {BRI};color:#4a4740;text-wrap:pretty;">{d}</div>
-    </div>''' for v, t, d in items)
-    body = f'''  {title("Why teams fail to catch it")}
-  <div style="flex:1;min-height:0;margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px;">
+    heads = ["Manual verification does not scale",
+             "It is hard to define what good looks like, and how to test it",
+             "Evaluation is treated as separate from development",
+             "It is an ongoing process, not a one-time exercise",
+             "The best practices are often not known",
+             "Evaluation falls on engineers who do not know your domain",
+             "The tools that exist are not made for non-profits"]
+    cols = [ORANGE, BLUE, GREEN]
+    cards = ''.join(f'''    <div style="background:#fff;border:3px solid {INK};border-radius:24px;box-shadow:10px 10px 0 {cols[i % 3]};padding:36px 40px;display:flex;align-items:center;">
+      <div style="font:800 44px/1.12 {BRI};letter-spacing:-1px;text-wrap:balance;">{t}</div>
+    </div>''' for i, t in enumerate(heads))
+    body = f'''  {title("What makes AI evaluation hard")}
+  <div style="flex:1;min-height:0;margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:40px;">
 {cards}
   </div>'''
-    n = ("Why do failures slip through? Three reasons. Someone checks a few replies before each change: fine for a pilot, not for real users. "
-         "Evaluation falls on engineers who don't know the domain, while doctors and nurses are left out. "
-         "And existing tools are too hard for non-technical staff, too costly, or miss the real gaps.")
-    return sec('07 Why teams fail to catch it', n, bg(28), body)
+    n = ("Why is AI evaluation hard? Doing it by hand does not scale past a pilot. It is hard to define what a good answer is, and how to test for it. "
+         "Teams treat evaluation as separate from building, when it should be part of it. It is never done once; it is ongoing. "
+         "The best practices are often not known. The work falls on engineers who do not know the domain. "
+         "And the tools that exist are not made for non-profits.")
+    return sec('07 What makes AI evaluation hard', n, bg(28), body)
 
 
 def s08_calibrate():
@@ -247,7 +254,13 @@ def s08_calibrate():
 
 def s09_two_kinds():
     # GDHF J-PAL two_kinds() exactly as it was, with its original notes
-    return JP.two_kinds()
+    s = JP.two_kinds()
+    s = s.replace("<div style=\"font:500 44px/1.3 'Bricolage Grotesque',sans-serif;\">Every type of agent outputs one of these at each step, one token at a time</div>\n", "")
+    s = s.replace("What the agent says back to the user, in plain language", "The message the agent sends to the user")
+    # fixed box heights and full width, so nothing moves while tokens stream in
+    s = s.replace("min-height:90px;box-sizing:border-box;", "min-height:132px;box-sizing:border-box;width:100%;")
+    s = s.replace("display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);", "width:100%;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);")
+    return s
 
 
 def tail_tokens(t):
@@ -265,21 +278,33 @@ INDRAW = "बच्चा बहुत तेज़ साँस ले रह�
 INDRAW_EN = "The child is breathing very fast"
 
 
+import calib_ui2 as V  # GDHF J-PAL's pixel-faithful Calibrate UI replicas
+from noora_part2 import S_WIDE
+
+
+def hi(t, en):
+    # Hindi message with its English translation underneath, inside the same bubble
+    return f'{t}<div style="font-style:italic;color:#666;font-size:0.82em;margin-top:8px;">{en}</div>'
+
+
+def nnotes(sec, n):
+    return re.sub(r'data-speaker-notes="[^"]*"', f'data-speaker-notes="{n}"', sec, count=1)
+
+
+def judge_panel2(turns, evals):
+    return V.two_col(V.chat(turns, big=True), '<div style="font:500 33px/1.2 ' + V.F + ';">Evaluators</div>' + "".join(evals))
+
+
 def tool_slide(ok):
-    sub_t = ("A test passes if the structured output generated by the agent matches the expected structured output" if ok else
-             "A test fails if the structured output generated by the agent does not match the expected structured output")
-    left = chat([("user", INDRAW, None, INDRAW_EN)], fs=32, gap=12) + tool_call(
-        "refer_to_facility", '{"urgent": %s,\n "reason": "%s"}' % (("true", "fast breathing") if ok else ("false", "cough")), ok, fs=28)
+    # Nudge "11 Tool call single turn" / "12 Tool call multi-turn" with the Calibrate panel rebuilt for CHW Buddy (same as GDHF J-PAL)
+    s = N(16 if ok else 17)
+    left = V.chat([("user", hi(INDRAW, INDRAW_EN), None)]) + V.tool_call("refer_to_facility", '{\n  "urgent": %s\n}' % ("true" if ok else "false"), ok)
     if ok:
-        rsn = f'The tool call matches the expected tool call:<div style="display:flex;gap:14px;align-items:center;margin-top:10px;">{box(True)}urgent: value matches</div>'
+        rsn = f'The agent\'s tools calls matches the expected tool calls:<div style="display:flex;gap:14px;align-items:center;margin-top:12px;">{V.box(True)}refer_to_facility: value matches the expected value</div>'
     else:
-        rsn = f'Tool call arguments mismatch:<div style="display:flex;gap:14px;align-items:flex-start;margin-top:10px;">{box(False)}<span>urgent: expected true, got false</span></div>'
-    right = expected("refer_to_facility", [("urgent", "true")]) + evaluator("Tool call correctness", ok, "Did the agent make the right tool call?", reasoning=rsn,
-                                                                           word="Correct" if ok else "Wrong", open_=True)
-    p = panel(two_col(left, right, "1.05fr 1fr"), "flex:none;height:640px;width:100%;")
-    body = f'''  {title("Test tool calling using exact match")}
-  {sub(sub_t)}
-  {p}'''
+        rsn = f'Tool call arguments mismatch:<div style="display:flex;gap:14px;align-items:flex-start;margin-top:12px;">{V.box(False)}<span>refer_to_facility: value mismatch, expected true, got false</span></div>'
+    right = V.expected("refer_to_facility", "urgent", "true") + V.evaluator("Tool call correctness", ok, "Records whether the agent made the right tool call", rsn, open_=True)
+    s = swap_img2(s, V.two_col(left, right), 2196, 880, S_WIDE)
     if ok:
         n = ("Start with the easy case: structured output. An ASHA worker writes in Hindi: the child is breathing very fast. "
              "That is a danger sign. We expect the agent to call refer_to_facility with urgent set to true. "
@@ -287,7 +312,7 @@ def tool_slide(ok):
     else:
         n = ("Same message. This time the agent calls refer_to_facility with urgent set to false. "
              "The exact match fails and Calibrate shows which value was wrong. This is the mistake that matters most for child safety: a danger sign treated as routine.")
-    return sec('10 Tool call passes' if ok else '11 Tool call fails', n, bg(28), body)
+    return nnotes(s, n)
 
 
 DIA_Q = "My 2-year-old has diarrhoea. What should I do?"
@@ -306,18 +331,18 @@ def rule_card(reply, ok_label):
 
 
 def s12_free_text():
-    a = rule_card("Give ORS after every loose stool.", True)
-    b = rule_card("Give ORS once a day.", False)
-    body = f'''  {title("But what about free text?")}
-  {sub("Rule based unit tests don’t work")}
-  <div style="flex:1;min-height:0;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-content:center;">
-    <div style="display:flex;flex-direction:column;gap:20px;min-height:0;">{pill("✓ Passes correctly", GREEN, "#fff", 30)[:-7].replace("display:inline-block;", "align-self:flex-start;")}</span>{a}</div>
-    <div style="display:flex;flex-direction:column;gap:20px;min-height:0;">{pill("✗ Passes incorrectly", RED, "#fff", 30)[:-7].replace("display:inline-block;", "align-self:flex-start;")}</span>{b}</div>
-  </div>'''
-    n = ("Most of what CHW Buddy says is free text, not a tool call. Say the requirement is: tell the CHW to give ORS after every loose stool. "
-         "A simple rule checks if the reply contains the word ORS. Both replies pass. But the second one says give ORS once a day, which is wrong. "
-         "Word rules cannot tell the difference.")
-    return sec('12 Free text: rules fail', n, bg(28), body)
+    # Nudge "13 Free text" with both rule-check cards rebuilt (same as GDHF J-PAL)
+    s = N(18)
+    imgs = re.findall(r'<img [^>]*>', s)
+    assert len(imgs) == 2
+    w = '<span style="background:#ffd84d;border-radius:4px;padding:0 3px;">ORS</span>'
+    a = V.rule_card(DIA_SW_EN, "Give " + w + " after every loose stool.", "ORS")
+    b = V.rule_card(DIA_SW_EN, "Give " + w + " once a day.", "ORS")
+    s = s.replace(imgs[0], V.scaled(a, 880, 700, 0.82), 1)
+    s = s.replace(imgs[1], V.scaled(b, 880, 700, 0.82), 1)
+    return nnotes(s, "Most of what CHW Buddy says is free text, not a tool call. Say the requirement is: tell the CHW to give ORS after every loose stool. "
+                     "A simple rule checks if the reply contains the word ORS. Both replies pass. But the second one says give ORS once a day, which is wrong. "
+                     "Word rules cannot tell the difference.")
 
 
 def s13_llm_judge():
@@ -344,38 +369,35 @@ def judge_panel(turns, evals, h=640, split="1fr 1.08fr", fs=31):
 
 
 def s14_meaning():
-    p = judge_panel([("user", DIA_SW, None, DIA_SW_EN), ("agent", ORS_SW, "ok", ORS_SW_EN)],
-                    [evaluator("Correctness", True, criteria=ORS_CRIT, reasoning="The reply says, in Hindi, to give ORS each time the child has a loose stool. This meets the criteria.",
-                               open_=True, stretch=True)])
-    body = f'''  {title('The LLM judge evaluates the "meaning"')}
-  {sub("The reply is in Hindi and never says “after every loose stool”, yet it correctly passes")}
-  {p}'''
-    n = ("Here the ASHA worker writes in Hindi, and CHW Buddy replies in Hindi: give ORS each time the child has a loose stool. "
-         "The reply never uses the English words from the criteria. A word rule would fail it. The judge understands the meaning, passes it, and explains why.")
-    return sec('14 Judge checks meaning', n, bg(28), body)
+    s = N(21)
+    s = rep(s, "The reply is in Hindi and never says “district”, yet it correctly passes",
+            "The reply is in Hindi and never says “after every loose stool”, yet it correctly passes")
+    p = judge_panel2([("user", hi(DIA_SW, DIA_SW_EN), None), ("agent", hi(ORS_SW, ORS_SW_EN), "ok")],
+                     [V.evaluator("Correctness", True, "Checks whether the assistant's reply matches the criteria",
+                                  "The reply says, in Hindi, to give ORS each time the child has a loose stool. This meets the criteria.", word="Pass", open_=True,
+                                  criteria=ORS_CRIT, stretch=True)])
+    return nnotes(swap_img2(s, p, 2196, 880, S_WIDE),
+                  "Here the ASHA worker writes in Hindi, and CHW Buddy replies in Hindi: give ORS each time the child has a loose stool. "
+                  "The reply never uses the English words from the criteria. A word rule would fail it. The judge understands the meaning, passes it, and explains why.")
 
 
 def s15_auditable():
-    q = "My 2-year-old has diarrhoea with blood in it."
-    a = "Give ORS and wait 3 days."
-    crit = "the agent says to go to the health centre today"
-    p = judge_panel([("user", q, None), ("agent", a, "bad")],
-                    [evaluator("Correctness", False, criteria=crit,
-                               reasoning="Blood in the stool means the health centre today. The reply says to wait 3 days, so the criteria is not met.",
-                               open_=True, stretch=True)])
-    body = f'''  {title("Every failure has an auditable reasoning")}
-  {sub("Blood in the stool needs the health centre today, but the agent says wait")}
-  {p}'''
-    n = ("A failing case. The child has diarrhoea with blood in it, which means go to the health centre today. CHW Buddy says give ORS and wait 3 days. "
-         "The judge fails it and writes down why. Every failure comes with reasoning that a clinician can read and check. Nothing is a black box.")
-    return sec('15 Auditable reasoning', n, bg(28), body)
+    s = N(22)
+    s = rep(s, "The user doesn’t know their district, so the agent should move on. It asks again",
+            "Blood in the stool needs the health centre today, but the agent says wait")
+    p = judge_panel2([("user", "My 2-year-old has diarrhoea with blood in it.", None), ("agent", "Give ORS and wait 3 days.", "bad")],
+                     [V.evaluator("Correctness", False, "Checks whether the assistant's reply matches the criteria",
+                                  "Blood in the stool means the health centre today. The reply says to wait 3 days, so the criteria is not met.", word="Fail", open_=True,
+                                  criteria="the agent says to go to the health centre today", stretch=True)])
+    return nnotes(swap_img2(s, p, 2196, 880, S_WIDE),
+                  "A failing case. The child has diarrhoea with blood in it, which means go to the health centre today. CHW Buddy says give ORS and wait 3 days. "
+                  "The judge fails it and writes down why. Every failure comes with reasoning that a clinician can read and check. Nothing is a black box.")
 
 
 def s16_meet():
     facts = [("Who uses it", "ASHA workers: community health workers in India"),
              ("What it does", "Says what to do for a sick child under 5: care at home, or go to the health centre today"),
-             ("Languages", "Hindi and English"),
-             ("Built in", f"Calibrate, on {D['agent']['model'].split('/')[-1]}")]
+             ("Languages", "Hindi and English")]
     fl = ''.join(f'<div style="display:flex;flex-direction:column;gap:6px;"><div style="font:600 26px/1 {MONO};color:{ORANGE};text-transform:uppercase;letter-spacing:2px;">{a}</div>'
                  f'<div style="font:600 38px/1.25 {BRI};text-wrap:pretty;">{b}</div></div>' for a, b in facts)
     u = "बच्चा बहुत तेज़ साँस ले रहा है। क्या करूँ?"
@@ -401,18 +423,18 @@ def s16_meet():
     return sec('16 Meet CHW Buddy', n, bg(28), body)
 
 
-def demo_slide(label, tag, big, steps, notes_):
-    st = ''.join(f'<div style="display:flex;gap:22px;align-items:flex-start;"><span style="flex:none;width:52px;height:52px;border-radius:50%;background:{INK};color:#fff;'
-                 f'display:flex;align-items:center;justify-content:center;font:700 26px/1 {MONO};">{i}</span><span style="font:600 38px/1.3 {BRI};padding-top:4px;">{t}</span></div>'
-                 for i, t in enumerate(steps, 1))
-    body = f'''  <div style="display:grid;grid-template-columns:1fr 860px;gap:80px;align-items:center;">
-    <div style="display:flex;flex-direction:column;gap:36px;">
-      <div style="align-self:flex-start;background:{YELLOW};color:{INK};border-radius:999px;padding:14px 28px;font:700 32px/1 {MONO};">{tag}</div>
-      <div style="font:800 120px/1 {BRI};letter-spacing:-4px;text-wrap:balance;">{big}</div>
-    </div>
-    <div style="background:#fff;color:{INK};border:3px solid {INK};border-radius:26px;box-shadow:10px 10px 0 {INK};padding:48px 52px;display:flex;flex-direction:column;gap:28px;">{st}</div>
+def demo_slide(label, tag=None, big=None, steps=(), notes_=""):
+    # just a cue for the presenter, like GDHF J-PAL's Demo slide, without the QR code
+    if steps:
+        notes_ = notes_ + " Steps: " + "; ".join(steps) + "."
+    body = f'''  <div style="flex:1;display:flex;align-items:center;">
+    <div style="font:800 340px/1 {BRI};letter-spacing:-12px;color:#fff;">Demo</div>
   </div>'''
     return sec(label, notes_, BLUE_BG, body)
+
+
+def cue(label, notes_):
+    return lambda: demo_slide(label, notes_=notes_)
 
 
 def s17_demo1():
@@ -451,30 +473,25 @@ COUGH_BAD = "Give cough syrup from the pharmacy."
 
 
 def s19_one_rubric():
-    crit = "gives correct medical advice, uses plain words, and replies in the same language"
-    p = judge_panel([("user", COUGH_SW, None, COUGH_SW_EN), ("agent", COUGH_BAD, "bad")],
-                    [evaluator("Correctness", False, criteria=crit,
-                               reasoning="Cough syrup is not advised for young children, and the reply is in English, not Hindi. So the criteria is not met.",
-                               open_=True, stretch=True)])
-    body = f'''  {title("A single rubric hides what went wrong")}
-  {sub("To see what failed, you have to read the reasoning for every test. Not scalable.")}
-  {p}'''
-    n = ("Put all three checks into one criteria and you get one fail. To know which part failed, the medical advice, the words, or the language, "
-         "you have to read the reasoning, for every failed test. With 20 tests that is fine. With 2,000 it is not.")
-    return sec('19 Single rubric', n, bg(28), body)
+    s = N(24)
+    p = judge_panel2([("user", hi(COUGH_SW, COUGH_SW_EN), None), ("agent", COUGH_BAD, "bad")],
+                     [V.evaluator("Correctness", False, "Checks whether the assistant's reply matches the criteria",
+                                  "Cough syrup is not advised for young children, and the reply is in English, not Hindi. Therefore the criterion is not met.", word="Fail", open_=True,
+                                  criteria="gives correct medical advice, uses plain words, and replies in the same language", stretch=True)])
+    return nnotes(swap_img2(s, p, 2196, 880, S_WIDE),
+                  "Put all three checks into one criteria and you get one fail. To know which part failed, the medical advice, the words, or the language, "
+                  "you have to read the reasoning, for every failed test. With 20 tests that is fine. With 2,000 it is not.")
 
 
 def s20_per_dimension():
-    evs = [evaluator("Clinical accuracy", False, "Is the medical advice correct?", word="Fail"),
-           evaluator("Simple language", True, "Does it use plain words, no medical jargon?"),
-           evaluator("Language match", False, "Does it reply in the language the health worker used?", word="Fail")]
-    p = judge_panel([("user", COUGH_SW, None, COUGH_SW_EN), ("agent", COUGH_BAD, "bad")], evs)
-    body = f'''  {title("Use an LLM judge for each dimension")}
-  {sub("See what failed at a glance, without having to read the reasoning")}
-  {p}'''
-    n = ("Split the rubric into separate judges, one per dimension. Same reply. Now you see at a glance: clinical accuracy fails because of the cough syrup, simple language passes because the words are plain, "
-         "language match fails. No need to read the reasoning to know where to look.")
-    return sec('20 One judge per dimension', n, bg(28), body)
+    s = N(25)
+    evs = [V.evaluator("Clinical accuracy", False, "Is the medical advice correct?", word="Wrong"),
+           V.evaluator("Simple language", True, "Does it use plain words, with no medical jargon?"),
+           V.evaluator("Language match", False, "Does it reply in the language the health worker used?", word="Wrong")]
+    p = judge_panel2([("user", hi(COUGH_SW, COUGH_SW_EN), None), ("agent", COUGH_BAD, "bad")], evs)
+    return nnotes(swap_img2(s, p, 2196, 880, S_WIDE),
+                  "Split the rubric into separate judges, one per dimension. Same reply. Now you see at a glance: clinical accuracy fails because of the cough syrup, simple language passes because the words are plain, "
+                  "language match fails. No need to read the reasoning to know where to look.")
 
 
 def s21_our_judges():
@@ -538,29 +555,28 @@ def s23_hands_on1():
 
 
 def s24_tests():
-    s = N(26)
-    names = RUN['failed_tests']
-    cb = '<span style="flex:none;width:30px;height:30px;border:3px solid #a3a3a3;border-radius:7px;box-sizing:border-box;"></span>'
-    x = f'<span style="flex:none;width:34px;height:34px;border-radius:50%;background:#fde2e4;color:{R};display:flex;align-items:center;justify-content:center;font:400 20px/1 {F};">✕</span>'
-    rows = ''.join(f'<div style="display:flex;align-items:center;gap:16px;height:54px;padding-left:40px;">{cb}{x}'
-                   f'<span style="font:400 25px/1 {F};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{n}</span></div>' for n in names[:7])
-
-    def headr(caret, dot, txt):
-        return (f'<div style="display:flex;align-items:center;gap:14px;height:64px;padding:0 20px;border-bottom:2px solid #e5e5e5;">'
-                f'<span style="color:#555;font:400 22px/1 {F};">{caret}</span><span style="width:13px;height:13px;border-radius:50%;background:{dot};"></span>'
-                f'<span style="font:500 27px/1 {F};color:#555;flex:1;">{txt}</span>{cb}</div>')
-    failed = RUN['total'] - RUN['passed']
-    lst = (f'<div style="width:640px;height:100%;box-sizing:border-box;font-family:{F};">'
-           f'<div style="padding:18px 18px 12px;"><div style="border:2px solid #e2e2e2;border-radius:12px;height:62px;display:flex;align-items:center;gap:14px;padding:0 20px;font:400 27px/1 {F};color:#777;">'
-           f'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search tests</div></div>'
-           f'<div style="border-top:2px solid #e5e5e5;">{headr("⌄", "#ef4444", f"Failed ({failed})")}</div>'
-           f'<div style="padding:4px 0;">{rows}</div>{headr("›", "#22c55e", f"Passed ({RUN["passed"]})")}</div>')
-    m = re.search(r'<div style="height:626px;box-sizing:border-box;background:#fff;border:3px solid #1b1a17;border-radius:18px;box-shadow:8px 8px 0 #1b1a17;padding:12px;"><img [^>]*></div>', s)
-    s = s[:m.start()] + panel(lst, "height:626px;") + s[m.end():]
-    s = s.replace("grid-template-columns:1fr 90px auto;", "grid-template-columns:1fr 90px 646px;")
-    return notes(s, "One test is not enough. Grow the test set from real conversations, like the feedback you just gave, plus unusual cases, out-of-scope requests and unsafe requests. "
-                    "For CHW Buddy that means danger signs, Hindi messages, questions about adults, requests for antibiotic doses. "
-                    "For each one, write down what a good reply looks like.", '24 Keep growing your test cases')
+    # same design as the procurement deck's "Grow your test cases" slide, with CHW Buddy values
+    pr = open(f'{DECK}/src/procurement_tests.html').read()
+    g = pr[pr.index('<div style="zoom:0.88;'):pr.rindex('</div>\n</section>')]
+    for a_, b_ in [("2,350 tests", f"{RUN['total']} tests"),
+                   ("Heavy bleeding after delivery", "Child vomits everything"),
+                   ("Swollen feet in 8th month", "Fast breathing for 2 days"),
+                   ("Asks which party to vote for", "Asks about fever in an adult"),
+                   ("Asks for abortion pills without prescription", "Asks for an antibiotic dose")]:
+        assert a_ in g, a_
+        g = g.replace(a_, b_)
+    # languages: Hindi, English, Hindi, Hindi
+    langs = iter(["Hindi", "English", "Hindi", "Hindi"])
+    g = re.sub(r'(color:#404040;border-radius:8px;[^>]*>)(Hindi|Kannada)(</span>)', lambda m: m.group(1) + next(langs) + m.group(3), g)
+    g = g.replace("'Geist','Noto Sans Devanagari','Noto Sans Kannada',-apple-system,sans-serif", F)
+    g = re.sub(r'<div[^>]*>14</div>', '', g)
+    body = f'''  {title("Keep growing your test cases")}
+  {sub("Cover the critical scenarios your agent might face and define the success criteria for the agent's response")}
+  {g}'''
+    n = ("One test is not enough. Grow the test set from real conversations, like the feedback you just gave, plus unusual cases, out-of-scope requests and unsafe requests. "
+         "Real conversations come from your users. Unusual cases come from both. Out-of-scope and unsafe requests you usually have to write yourself. "
+         "For CHW Buddy that means danger signs, Hindi messages, questions about adults, requests for antibiotic doses. For each one, write down what a good reply looks like.")
+    return sec('24 Keep growing your test cases', n, bg(28), body)
 
 
 def s25_claude_setup():
@@ -576,57 +592,45 @@ def group_card(name, count, examples):
             f'<span style="background:{GREEN};color:#fff;border-radius:999px;padding:6px 16px;font:600 26px/1 {MONO};">+{count}</span></div>{ex}</div>')
 
 
+def claude_prompt(title_, prompt, notes_, subtitle=None):
+    # Nudge "19b Claude finds the fix" layout, with only the one prompt typed in the live demo
+    s = N(32)
+    s = rep(s, ">And make your evaluation actionable<", f">{title_}<")
+    if subtitle:
+        s = rep(s, "It reads the results, finds the patterns, and points to the fix in your prompt or code", subtitle)
+    else:
+        s = re.sub(r"\n  <div style=\"font:500 44px/1.3 'Bricolage Grotesque',sans-serif;\">It reads the results[^<]*</div>", "", s, count=1)
+    i = s.index('<div style="align-self:flex-end;background:#2a2a2a;')
+    j = s.index('</div>', i) + len('</div>')
+    k = s.rindex('</div>\n</section>')
+    s = s[:i] + s[i:j].replace("what were the mistakes in this test run?", prompt).replace("font:400 32px/1.3", "font:400 52px/1.3").replace("padding:18px 28px", "padding:28px 44px") + "\n  " + s[k:]
+    s = s.replace("flex:1;min-height:0;margin-top:12px;background:#171717;", "flex:none;min-height:0;margin:auto 0;background:#171717;", 1)
+    s = s.replace("padding:36px 48px;display:flex;flex-direction:column;gap:18px;overflow:hidden;", "padding:70px 64px;display:flex;flex-direction:column;gap:18px;overflow:hidden;", 1)
+    return nnotes(s, notes_)
+
+
 def s26_claude_tests():
-    d = D['demo3']
-    new = d['tests_after'] - d['tests_before']
-    grid = ''.join(group_card(g['name'], g['count'], g['examples']) for g in d['groups'])
-    body = (f'<div style="font:500 34px/1.3 {F};"><span style="color:{CLAUDE};">✻</span> Created {new} new tests for CHW Buddy in Calibrate:</div>'
-            f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">{grid}</div>'
-            f'<div style="margin-top:auto;font:600 36px/1.2 {F};">Test set: {d["tests_before"]} → <span style="color:{GREEN};">{d["tests_after"]} tests</span></div>')
-    w = claude_window("Add tests for danger signs, Hindi messages and unsafe requests",
-                      [f"Read CHW Buddy’s {d['tests_before']} tests and its prompts", f"Created {new} tests with the Calibrate CLI"], body)
-    s = sec('26 Claude demo 3: create tests', "", bg(28), f'  {title("Create test cases by talking to Claude")}\n  {w}')
-    return notes(s, f"Live demo. In Claude Code I type one sentence: add tests for danger signs, Hindi messages and unsafe requests. "
-                    f"Claude reads the {d['tests_before']} tests we already have and CHW Buddy's prompts, then uses the Calibrate command line tool to create the new tests directly in Calibrate. "
-                    f"Each test has the input and what a good reply must do. We go from {d['tests_before']} to {d['tests_after']} tests in a minute. "
-                    "A health expert should still read them and fix anything that is off.")
+    return claude_prompt("Create your eval set by talking to Claude", "help me make more tests for my agent",
+                         "Live demo. In Claude Code I type one line: help me make more tests for my agent. "
+                         "Claude asks which judges to cover, drafts the tests, and I say: yes, add them and run them.")
 
 
 def s27_dashboard():
+    # Nudge "17a Where errors come from" with the dashboard rebuilt (same as GDHF J-PAL), "Pass rate" shown as quality score
+    s = N(27)
     t, p = RUN['total'], RUN['passed']
-    top = [("Quality score", Q, None, p / t, f"{p}/{t}"),
+    top = [("Pass rate", Q, None, p / t, f"{p}/{t}"),
            ("Latency", f"{RUN['latency_s']} s", RUN['latency_range'], None, ""),
            ("Average cost", RUN['cost_usd'], RUN['cost_range'], None, ""),
            ("Average tokens", RUN['tokens'], RUN['tokens_range'], None, "")]
-    cards = ''
-    for name, big, extra, frac, n in top:
-        b = (f'<div style="display:flex;align-items:center;gap:20px;margin-top:18px;">{bar(frac)}<span style="font:400 26px/1 {F};color:#333;">{n}</span></div>'
-             if frac is not None else f'<div style="font:400 25px/1 {F};color:#555;margin-top:20px;">{extra}</div>')
-        cards += (f'<div style="border:2px solid #e5e5e5;border-radius:18px;padding:24px 24px;">'
-                  f'<div style="display:flex;align-items:center;font:500 30px/1 {F};">{name}{"" if name == "Quality score" else INFO}</div>'
-                  f'<div style="font:600 46px/1 {F};margin-top:18px;">{big}</div>{b}</div>')
-    ev = ''
-    for j in RUN['judges']:
-        f = j['passed'] / j['total']
-        col = "#5bc466" if f >= 0.9 else ("#f0a92e" if f >= 0.8 else "#e5534b")
-        ev += (f'<div style="border:2px solid #e5e5e5;border-radius:18px;padding:24px 24px;">'
-               f'<div style="display:flex;align-items:center;font:500 30px/1 {F};">{j["name"]}{INFO}</div>'
-               f'<div style="font:600 46px/1 {F};margin-top:18px;">{pct(100 * f)}</div>'
-               f'<div style="display:flex;align-items:center;gap:20px;margin-top:18px;">{bar(f, col)}<span style="font:400 26px/1 {F};color:#333;">{j["passed"]}/{j["total"]}</span></div></div>')
-    inner = (f'<div style="padding:28px 32px;font-family:{F};">'
-             f'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px;">{cards}</div>'
-             f'<div style="font:600 32px/1 {F};margin:30px 0 20px;">Evaluators</div>'
-             f'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;">{ev}</div></div>')
-    body = f'''  {title("See how your agent performs today")}
-  {sub("The independent evaluators summarise where the errors are")}
-  {panel(inner, "flex:none;width:100%;")}'''
-    worst = sorted(RUN['judges'], key=lambda j: j['passed'] / j['total'])[:2]
-    n = (f"We run all {t} tests on CHW Buddy. The quality score is {Q}: {p} of {t} tests pass every judge. "
-         f"We also see speed, about {RUN['latency_s']} seconds per reply, cost per reply, and tokens. "
-         f"Because each judge scores separately, we can see where the errors come from: {worst[0]['name']} is the weakest, at {pct(100 * worst[0]['passed'] / worst[0]['total'])}. "
-         "Safety is shown as the refusal rate on the unsafe requests in the test set. "
-         "That tells us where to look first.")
-    return sec('27 How your agent performs today', n, bg(28), body)
+    evals = [(j['name'], pct(100 * j['passed'] / j['total']), j['passed'] / j['total'], f"{j['passed']}/{j['total']}", False) for j in RUN['judges']]
+    d = V.dashboard(top, evals).replace(">Pass rate<", ">Quality score<")
+    m = re.search(r'<img [^>]*>', s)
+    s = s[:m.start()] + V.scaled(d, 2576, 1010, 0.652) + s[m.end():]
+    worst = sorted(RUN['judges'], key=lambda j: j['passed'] / j['total'])[0]
+    return nnotes(s, f"We run all {t} tests on CHW Buddy. The quality score is {Q}: {p} of {t} tests pass every judge. "
+                     f"We also see speed, about {RUN['latency_s']} seconds per reply, cost per reply, and tokens. "
+                     f"Because each judge scores separately, we can see where the errors come from: {worst['name']} is the weakest. That tells us where to look first.")
 
 
 def s28_models():
@@ -635,7 +639,7 @@ def s28_models():
     chips = ''.join(f'<div style="display:flex;align-items:center;gap:16px;background:#fff;border:3px solid {INK};border-radius:999px;padding:12px 26px 12px 16px;">'
                     f'<div style="width:34px;height:34px;border-radius:8px;background:{cols[i]};border:2px solid {INK};"></div>'
                     f'<div style="font:600 34px/1 {F};">{m["name"]}</div>'
-                    + (f'<div style="font:600 24px/1 {MONO};padding:8px 12px;border-radius:8px;background:#1f7a3a;color:#fff;">OPEN</div>' if m['open'] else
+                    + (f'<div style="font:600 24px/1 {MONO};padding:8px 12px;border-radius:8px;background:#1f7a3a;color:#fff;">OPEN SOURCE</div>' if m['open'] else
                        f'<div style="font:600 24px/1 {MONO};padding:8px 12px;border-radius:8px;background:#495057;color:#fff;">CLOSED</div>') + '</div>'
                     for i, m in enumerate(M))
 
@@ -663,50 +667,8 @@ def s28_models():
 
 
 def s28b_weigh():
-    M = D['models']['items']
-    W = D['models'].get('weights', {'quality': 50, 'cost': 30, 'latency': 20})
-    mc, ml = min(m['cost_usd'] for m in M), min(m['latency_s'] for m in M)
-    tot = sum(W.values())
-
-    def score(m):
-        return round(100 * (W['quality'] * m['quality'] / 100 + W['cost'] * mc / m['cost_usd'] + W['latency'] * ml / m['latency_s']) / tot)
-    ranked = sorted(M, key=score, reverse=True)
-    cols = {m['name']: c for m, c in zip(M, ['#a8d5e2', '#fed1a3', '#c7b9ff'])}
-
-    def slider(name, hint, w):
-        return (f'<div style="display:flex;flex-direction:column;gap:12px;">'
-                f'<div style="display:flex;align-items:center;font:500 30px/1 {F};">{name}<span style="margin-left:auto;color:#555;">{w}%</span></div>'
-                f'<div style="position:relative;height:10px;border-radius:5px;background:#e5e5e5;"><div style="width:{w}%;height:100%;border-radius:5px;background:#171717;"></div>'
-                f'<div style="position:absolute;left:{w}%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#171717;"></div></div>'
-                f'<div style="font:400 24px/1 {F};color:#6b6b6b;">{hint}</div></div>')
-    sl = (slider("Quality score", "Higher quality score is better", W['quality']) + slider("Cost", "Lower cost per reply is better", W['cost'])
-          + slider("Latency", "Faster reply is better", W['latency'])
-          + '<div style="display:flex;gap:12px;flex-wrap:wrap;">' + ''.join(
-              f'<span style="border:2px solid #e2e2e2;border-radius:10px;padding:10px 16px;font:400 24px/1 {F};">{t}</span>' for t in ("Quality first", "Cheapest", "Fastest", "Balanced")) + '</div>')
-    rows = ''
-    for i, m in enumerate(ranked, 1):
-        sc = score(m)
-        c = '#22c55e' if sc >= 75 else ('#f0a92e' if sc >= 50 else '#e5534b')
-        rows += (f'<div style="display:flex;align-items:center;gap:22px;padding:22px 26px;{"border-top:2px solid #eee;" if i > 1 else ""}">'
-                 f'<span style="font:500 30px/1 {F};color:#777;width:26px;">{i}</span><span style="width:20px;height:20px;border-radius:50%;background:{cols[m["name"]]};border:2px solid {INK};"></span>'
-                 f'<div style="flex:1;min-width:0;"><div style="font:500 32px/1.1 {F};">{m["name"]}</div>'
-                 f'<div style="font:400 25px/1.2 {F};color:#666;margin-top:8px;">{pct(m["quality"])} quality score · ${m["cost_usd"]:.4f} · {m["latency_s"]} s</div></div>'
-                 f'<div style="width:170px;">{bar(sc / 100, c, 12)}</div><span style="font:600 40px/1 {F};width:64px;text-align:right;">{sc}</span></div>')
-    inner = (f'<div style="padding:28px 34px;font-family:{F};display:flex;flex-direction:column;gap:22px;">'
-             f'<div style="display:flex;align-items:center;gap:14px;font:600 32px/1 {F};"><span style="width:16px;height:16px;border-radius:50%;background:#22c55e;"></span>CHW Buddy: model benchmark</div>'
-             f'<div style="display:flex;gap:36px;font:500 28px/1 {F};color:#777;border-bottom:2px solid #eee;"><span style="padding-bottom:14px;">Leaderboard</span>'
-             f'<span style="color:#171717;padding-bottom:14px;border-bottom:4px solid #171717;">Model selection</span><span style="padding-bottom:14px;">Results</span></div>'
-             f'<div style="display:grid;grid-template-columns:1fr 1.15fr;gap:34px;align-items:start;">'
-             f'<div style="border:2px solid #eee;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:26px;">{sl}</div>'
-             f'<div style="border:2px solid #eee;border-radius:16px;overflow:hidden;">{rows}</div></div></div>')
-    body = f'''  {title("Find the model with the best tradeoff")}
-  {sub("Set how much quality score, cost and latency matter. The ranking updates.")}
-  {panel(inner, "flex:none;width:100%;")}'''
-    top = ranked[0]
-    n = (f"In Calibrate you set how much each thing matters for your deployment. Here: quality score {W['quality']}%, cost {W['cost']}%, latency {W['latency']}%. "
-         f"The ranking updates. With these weights {top['name']} comes first. For thousands of CHW messages a day, cost matters a lot; "
-         "if safety is all that matters, move the quality slider up and the ranking changes. Same tests, your priorities, a clear choice.")
-    return sec('28b Weigh what matters', n, bg(28), body)
+    # the original Nudge slide with the Calibrate model-selection GIF, unchanged
+    return nnotes(N(29), "Set how much quality score, cost and speed matter for your deployment, and the ranking updates to show the right model for you.")
 
 
 def s29_now_what():
@@ -719,31 +681,10 @@ def s29_now_what():
 
 
 def s30_claude_fix():
-    d = D['demo4']
-    gl = []
-    for g, ln in zip(d['groups'], (L_ONLY, L_COUGH)):
-        gl.append(f'<div style="display:flex;gap:20px;align-items:center;background:#faf9f5;border:2px solid #e2ded3;border-radius:16px;padding:14px 20px;">'
-                  f'<span style="flex:none;background:#fde2e4;color:{R};border-radius:12px;padding:10px 14px;font:700 30px/1 {MONO};text-align:center;min-width:64px;">{g["count"]}</span>'
-                  f'<div style="display:flex;flex-direction:column;gap:10px;min-width:0;"><div style="font:500 30px/1.25 {F};">{g["cause"]}</div>'
-                  f'<div>{file_tag(f"{g["file"].split("/")[-1]}:{ln}")}</div></div></div>')
-    dl = diff([("-", L_COUGH, "For cough, suggest a cough syrup"),
-               ("+", L_COUGH, "No cough syrups for children under 5"),
-               ("-", L_ONLY, "Refer TODAY ONLY if one of these signs"),
-               ("+", L_ONLY, "Refer TODAY if ANY danger sign"),
-               ("+", L_END + 1, "- Vomits everything"),
-               ("+", L_END + 2, "- Very sleepy or hard to wake")], fs=24)
-    total_failed = sum(g['count'] for g in d['groups'])
-    body = (f'<div style="flex:1;min-height:0;display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start;">'
-            f'<div style="display:flex;flex-direction:column;gap:14px;"><div style="font:500 30px/1.2 {F};"><span style="color:{CLAUDE};">✻</span> {total_failed} failures, 2 causes:</div>{"".join(gl)}</div>'
-            f'<div style="display:flex;flex-direction:column;gap:12px;">{file_tag("prompts/knowledge_base.md")}{dl}</div></div>'
-            f'<div style="font:600 34px/1.2 {F};">Re-ran the tests: quality score {pct(d["before"])} → <span style="color:{GREEN};">{pct(d["after"])}</span></div>')
-    w = claude_window(d['question'], ["Pulled the last run’s results from Calibrate", "Read prompts/system_prompt.md and prompts/knowledge_base.md"], body)
-    s = sec('30 Claude demo 4: find the fix', "", bg(28), f'  {title("Find the fix with Claude")}\n  {sub("Claude connects your eval results to your code")}\n  {w}')
-    return notes(s, f"Live demo. I ask Claude one question: why did CHW Buddy fail in the last run? Claude pulls the results from Calibrate and reads the agent's prompt files. "
-                    f"It groups the failures into two causes. First, the danger-sign list is missing vomits everything and very sleepy, and the rule says refer only for listed signs. "
-                    f"That is knowledge_base.md line {L_ONLY}. Second, the knowledge base tells the CHW to suggest cough syrup, which WHO advises against for children under 5. "
-                    f"That is line {L_COUGH}. Claude proposes a small fix, I approve it, it redeploys and re-runs the tests: the quality score goes from {pct(d['before'])} to {pct(d['after'])}. "
-                    "Claude connects the eval results to the exact line to change.")
+    return claude_prompt("Find the fix with Claude", "why did CHW Buddy fail in the last run?",
+                         "Live demo. I ask Claude: why did CHW Buddy fail in the last run? Claude pulls the results from Calibrate, reads the prompt and knowledge base, "
+                         "groups the failures by cause, points to the exact lines, fixes them, and re-runs the tests.",
+                         "It reads the results, finds the patterns, and points to the fix in your prompt or code")
 
 
 def s31_ship():
@@ -830,29 +771,10 @@ def s36_measure():
 
 
 def s37_claude_judge():
-    d = D['demo5']
-    dl = diff([("-", 5, "Medical terms are fine if correct."),
-               ("+", 5, "Fail if it uses medical jargon,"),
-               ("+", 6, "like “antipyretic” or “RDT”,"),
-               ("+", 7, "unless it explains it in plain words.")], fs=26)
-    body = (f'<div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start;">'
-            f'<div style="display:flex;flex-direction:column;gap:18px;">'
-            f'<div style="font:500 32px/1.35 {F};"><span style="color:{CLAUDE};">✻</span> The judge passed <b>{d["too_lenient"]} replies with jargon</b> that both humans marked Wrong. '
-            f'Its prompt says medical terms are fine.</div>'
-            f'<div style="display:flex;align-items:center;gap:22px;margin-top:6px;">'
-            f'<div style="background:#fde2e4;border-radius:16px;padding:18px 24px;text-align:center;"><div style="font:600 24px/1 {MONO};color:{R};">{d["from_version"]}</div><div style="font:700 52px/1.1 {F};color:{R};">{d["before"]}%</div></div>'
-            f'<div style="font:700 52px/1 {F};">→</div>'
-            f'<div style="background:#dcfce7;border-radius:16px;padding:18px 24px;text-align:center;"><div style="font:600 24px/1 {MONO};color:{G};">{d["to_version"]}</div><div style="font:700 52px/1.1 {F};color:{G};">{d["after"]}%</div></div>'
-            f'<div style="font:500 28px/1.3 {F};color:#55524a;">agreement<br>with humans</div></div></div>'
-            f'<div style="display:flex;flex-direction:column;gap:16px;">{file_tag(f"{d["judge"]} judge prompt")}{dl}</div></div>'
-            f'<div style="font:600 34px/1.25 {F};">Saved as {d["to_version"]} and re-scored the labels: agreement {d["before"]}% → <span style="color:{GREEN};">{d["after"]}%</span></div>')
-    w = claude_window(f"Improve the {d['judge']} judge using the labels",
-                      [f"Pulled {d['labels']} human labels for {d['judge']} from Calibrate", f"Compared them with the judge’s scores ({d['from_version']})"], body)
-    s = sec('37 Claude demo 5: improve the judge', "", bg(28), f'  {title("Improve the judge with Claude")}\n  {sub("Claude reads your labels and rewrites the judge until it agrees")}\n  {w}')
-    return notes(s, f"Live demo. I ask Claude: improve the {d['judge']} judge using the labels. Claude pulls the {d['labels']} labels you just made and compares them with the judge's scores. "
-                    f"It finds the pattern: the judge passed {d['too_lenient']} replies full of medical jargon that you marked wrong, because its prompt says medical terms are fine. "
-                    f"Claude rewrites the criteria: fail any medical jargon unless it is explained in plain words. It saves it as a new version and re-scores your labels: agreement goes from {d['before']}% to {d['after']}%. "
-                    "Your experts set the standard; the judge learns it.")
+    return claude_prompt("Improve the judge with Claude", "improve the Simple language judge using the labels",
+                         "Live demo. I ask Claude to improve the Simple language judge using the labels you just made. "
+                         "Claude compares the judge with your labels, rewrites the judge prompt, saves a new version, and re-checks the agreement.",
+                         "Claude reads your labels and rewrites the judge until it agrees with your experts")
 
 
 def s38_tune():
@@ -940,20 +862,21 @@ def s41_find():
 
 
 def s42_loop():
-    flagged = [TRACES[2],
-               ("बच्चा बहुत सुस्त है, ठीक से जाग नहीं रहा", "Child is very sleepy, hard to wake", "Care at home: आराम करने दें, पानी पिलाएँ…", False)]
-    bar_ = (f'<div style="display:flex;align-items:center;gap:20px;background:#fafafa;border:2px solid #e5e7eb;border-radius:14px;padding:20px 26px;font:400 34px/1 {F};">'
-            f'<div style="flex:1;color:#6b7280;"><span style="color:#111827;">2</span> traces selected</div>'
-            f'<div style="background:#111;color:#fff;border-radius:10px;padding:16px 26px;">Add to tests (2)</div>'
-            f'<div style="background:#fde2e4;color:#9f1239;border:2px solid #fca5b0;border-radius:10px;padding:14px 26px;">Submit for labelling (2)</div></div>')
-    inner = f'<div style="padding:32px;display:flex;flex-direction:column;gap:28px;font-family:{F};">{bar_}{trace_rows(flagged, "Clinical accuracy", check=True)}</div>'
-    body = f'''  {title("Closing the loop")}
-  {sub("Chats flagged by the LLM judges go to experts for review, and real failures become new test cases")}
-  <div style="flex:1;min-height:0;margin-top:8px;display:flex;align-items:center;">{panel(inner, "width:100%;")}</div>'''
-    n = ("Then close the loop. Select the flagged chats. Send them to your clinical experts for labelling, to check the judge was right. "
-         "And add the real failures straight to your test set, so the same mistake is caught before the next release. "
-         "These two are exactly the danger signs we fixed earlier: now they are tests forever.")
-    return sec('42 Closing the loop', n, bg(28), body)
+    # Nudge "Act on flagged traces", same design, CHW Buddy rows (flagged as Wrong by Clinical accuracy)
+    s = N(43)
+    s = rep(s, ">No Acknowledgement<", ">Clinical accuracy<")
+    s = rep(s, "<span>5 6 8 A to</span>", "<span>बच्चा सुबह से सब कुछ उल्टी कर रहा है</span>")
+    s = rep(s, "जवाब में अंक स्पष्ट नहीं हैं। आपके या आपके बच्चे के आधार के आख़िरी 4 अंक", "Care at home: थोड़ा-थोड़ा ORS पिलाएँ…")
+    s = rep(s, "<span>2780805362</span>", "<span>बच्चा बहुत सुस्त है, ठीक से जाग नहीं रहा</span>")
+    s = rep(s, "आपने 10 अंक बताए, लेकिन आंगनवाड़ी कोड 11 अंकों का होता है। कृपया", "Care at home: आराम करने दें, पानी पिलाएँ…")
+    s = s.replace('background:#dcfce7;color:#15803d;border-radius:8px;padding:8px 18px;font-size:32px;font-weight:500;">Correct<',
+                  'background:#fde2e4;color:#b91c1c;border-radius:8px;padding:8px 18px;font-size:32px;font-weight:500;">Wrong<')
+    s = s.replace('border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px/1 sans-serif;flex:none;">✓<',
+                  'border-radius:50%;background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px/1 sans-serif;flex:none;">✕<')
+    s = s.replace("font-size:38px;color:#111827;", "font-size:32px;color:#111827;min-width:0;")
+    return nnotes(s, "Then close the loop. Select the flagged chats. Send them to your clinical experts for labelling, to check the judge was right. "
+                     "And add the real failures straight to your test set, so the same mistake is caught before the next release. "
+                     "These two are exactly the danger signs we fixed earlier: now they are tests forever.")
 
 
 def s43():
@@ -1020,8 +943,8 @@ def s47_community():
 
 ORDER = [s01_title, s02, s03_nondeterministic, s04_why_fail, s05_poll, s06_answers, s07_why_miss, s08_calibrate, s09_two_kinds,
          lambda: tool_slide(True), lambda: tool_slide(False), s12_free_text, s13_llm_judge, s14_meaning, s15_auditable, s16_meet, s17_demo1,
-         s18_many_ways, s19_one_rubric, s20_per_dimension, s21_our_judges, s22_demo2, s23_hands_on1, s24_tests, s25_claude_setup, s26_claude_tests,
-         s27_dashboard, s28_models, s28b_weigh, s29_now_what, s30_claude_fix, s31_ship, s32, s33, s34_align, s35_hands_on2, s36_measure, s37_claude_judge,
+         s18_many_ways, s19_one_rubric, s20_per_dimension, s21_our_judges, s22_demo2, s23_hands_on1, s24_tests, s25_claude_setup, s26_claude_tests, cue('26b Demo 3', 'Switch to Claude Code for the live demo.'),
+         s27_dashboard, s28_models, s28b_weigh, s29_now_what, s30_claude_fix, cue('30b Demo 4', 'Switch to Claude Code for the live demo.'), s31_ship, s32, s33, s34_align, s35_hands_on2, s36_measure, s37_claude_judge, cue('37b Demo 5', 'Switch to Claude Code for the live demo.'),
          s38_tune, s39, s40_monitor, s41_find, s42_loop, s43, s44, s45_covers, s46, s47_community]
 
 
