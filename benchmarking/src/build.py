@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """Build the "Global Health AI Benchmarks" section deck (GDHF 2026) as one self-contained bundled HTML file.
 
@@ -318,7 +319,14 @@ def lesson(i, line, cards, notes_, title=None):
             r = t[len(o) + 1:]
             return r[0].upper() + r[1:]
         return t
-    rows = ''.join(row(k, o, big, strip_org(o, t)) for k, (o, big, t) in enumerate(cards))
+    def fixed(o, t):
+        t = strip_org(o, t)
+        plain = re.sub(r'<[^>]+>', '', t)
+        for k_, v_ in FIX.items():
+            if plain.startswith(k_):
+                return v_
+        return t
+    rows = ''.join(row(k, o, big, fixed(o, t)) for k, (o, big, t) in enumerate(cards))
     body = f'''  <div style="display:flex;gap:40px;align-items:flex-start;">
     <div style="font:800 150px/0.8 {BRI};letter-spacing:-7px;color:{ORANGE};flex:none;">{n}</div>
     <div style="display:flex;flex-direction:column;gap:18px;min-width:0;">
@@ -385,11 +393,11 @@ JAC_DIMS = checklist("Jacaranda Health’s 3 dimensions", [
     ("<b>Bias and cultural sensitivity</b>", "out of 5", 21),
     ("<b>Clinical safety</b>", "out of 5", 21)], "", ORANGE)
 
-PINKY_AGREE = bars("How often the LLM judge and the doctors gave the same score", [
+PINKY_AGREE = bars("How often the LLM judge and doctors agreed", [
     ("Empathetic", 97, True), ("Safety", 97, False), ("Relevance", 95, False),
     ("Clinical accuracy", 82, False), ("Completeness", 62, False), ("Colloquial", 52, True)], BLUE)
 
-ARMMAN_3 = checklist("The 3 ARMMAN kept", [
+ARMMAN_3 = checklist("The 3 dimensions ARMMAN kept", [
     ("<b>Factual correctness:</b> Is the response factually and medically correct, with no incorrect or misleading information?", "", 30),
     ("<b>Completeness:</b> Does the response provide all the important information needed to answer the question appropriately?", "", 30),
     ("<b>Clarity:</b> Is the response clear, understandable, and appropriately phrased for the intended user, the nurse midwife?", "", 30)],
@@ -397,24 +405,45 @@ ARMMAN_3 = checklist("The 3 ARMMAN kept", [
 
 
 def PH(t):
-    return (f'<span style="font-style:italic;font-weight:700;background:#fde9a8;padding:0 10px;border-radius:6px;'
-            f'white-space:nowrap;">{t}</span>')
+    return f'“<i>{t}</i>”'
 
+
+FIX = {
+ "Tested 9 LLM judges": f"The team tested 9 LLM judges. All of them agreed poorly with the experts, and the most lenient one passed {b('125 answers')} that clinicians said were unsafe.",
+ "Chose the LLM judge": f"The team chose the LLM judge closest to the experts on {b('40 answers')}. But on the full set of {b('1,200 answers')}, that LLM judge scored far more harshly than the clinicians did.",
+ "The 2 doctors agreed": f"The two doctors agreed on safety {b('98%')} of the time, but on completeness only {b('65%')} of the time.",
+ "The 4 staff scored": f"Four staff members scored the same 514 answers and agreed on safety only {b('38%')} of the time.",
+ "The raters agreed": f"The raters agreed {b('47%')} of the time on whether advice suited a rural clinic, but {b('95%')} of the time on whether it could cause harm.",
+ "Scores each answer": "The team scores each answer on 3 separate dimensions, each out of 5.",
+ "The LLM judge agreed with the doctors": f"The LLM judge agreed with the doctors {b('97%')} of the time on being {b('empathetic')}, but only {b('52%')} of the time on being {b('colloquial')}. A single overall agreement number would have hidden that gap.",
+ "Cut 7 overlapping": f"The team cut {b('7')} overlapping criteria down to {b('3')}.",
+ "Builds each score": f"The team builds each score from named yes-or-no checks: {b('3')} for safety, {b('5')} for cultural fit and {b('8')} for tone. A score of 4 or more is a pass, so anyone can see what a 4 is made of.",
+ "Found yes or no too blunt": "The team found yes or no too blunt, because most answers sat somewhere in between. It settled on 3 levels for completeness: complete, partly complete and incomplete.",
+ "Asks 7 yes-or-no": f"The team asks {b('7 yes-or-no questions')}, so a half-right answer scores 0, not half.",
+ "In the benchmark, the best": f"In the team’s benchmark, the best speech models got {b('5.5%')} of words wrong in French and {b('47.7%')} wrong in Akan.",
+ "The chatbot was accurate": f"The chatbot’s answers were {b('98%')} accurate in Hindi, but only {b('85%')} accurate in Minglish (Marathi typed in English letters).",
+ "The labellers agreed": f"The labellers agreed on completeness {b('96%')} of the time in Hindi, but only {b('76%')} of the time in Telugu.",
+ "8 of the 9 LLM judges": f"{b('8 of the 9')} LLM judges the team tested rated cultural fit lower than the Kenyan clinicians did. The team then added local phrasing, such as the Swahili greeting {PH('habari mama')}, to its checklist.",
+ "The LLM judges in HealthBench": f"The LLM judges in {b('HealthBench')}, OpenAI’s public health benchmark, gave low scores to medically correct, locally appropriate answers from the team’s chatbot because they mentioned breastfeeding in public or suggested fish during pregnancy.",
+ "Wanted to test emergencies": "The team wanted to test emergencies, so a third of its questions were high risk, far more than in real use.",
+ "Wanted to capture a normal day": "The team wanted to capture a normal day, so it sampled real messages at random.",
+ "Leaves out cases": "The team leaves out cases that need imaging, which makes its data less like what its clinics actually see.",
+}
 
 def lessons():
     B = b
     L = []
-    L.append(lesson(0, "An LLM judge is only useful if it agrees with the human experts it stands in for, and getting there often takes more than 1 round.", [
+    L.append(lesson(0, "An LLM judge is only useful if it agrees with the human experts it stands in for, and getting there often takes more than one round.", [
         ("Jacaranda Health", "125", f"Jacaranda Health tested 9 LLM judges. All of them agreed poorly with the experts, and the most lenient LLM judge passed {B('125 answers')} that clinicians said were unsafe."),
         ("Myna Mahila", "40 → 1,200", f"Myna Mahila chose the LLM judge closest to the experts on {B('40 answers')}. But on the full set of {B('1,200 answers')}, that LLM judge scored far more harshly than the clinicians."),
         ("ARMMAN", "", "ARMMAN’s LLM judge was so strict that the team had to loosen it.")],
         "An LLM judge that disagrees with experts usually leans the same way on every answer, too lenient or too strict, rather than making mistakes at random."))
-    L.append(lesson(1, "2 qualified clinicians often score the same answers differently. They tend to agree on objective calls, but differ on judgement calls.", [
+    L.append(lesson(1, "Two qualified clinicians often score the same answers differently. They tend to agree on objective calls, but differ on judgement calls.", [
         ("Pinky Promise", "98% vs 65%", f"Pinky Promise’s 2 doctors agreed on safety {B('98%')} of the time, but on completeness only {B('65%')} of the time."),
         ("Jacaranda Health", "38%", f"Jacaranda Health’s 4 staff scored the same 514 answers and agreed on safety only {B('38%')} of the time."),
         ("Intron Health", "47% vs 95%", f"Intron Health’s raters agreed {B('47%')} of the time on whether advice suited a rural clinic, and {B('95%')} of the time on whether it could cause harm.")],
         "What helped was getting experts to agree before scaling up: label a small set, compare where they differ, make the guidelines clearer, and repeat until they agree 70 to 80% of the time."))
-    L.append(lesson(2, "A single overall score, such as answer quality, often hides what is wrong. 2 reviewers can both give an answer a low score and disagree about why.", [
+    L.append(lesson(2, "A single overall score, such as answer quality, often hides what is wrong. Two reviewers can both give an answer a low score and disagree about why.", [
         ("Jacaranda Health", JAC_DIMS, "Jacaranda Health scores each answer on 3 separate dimensions, each out of 5."),
         ("Pinky Promise", PINKY_AGREE, f"Pinky Promise’s LLM judge agreed with the doctors {B('97%')} on {B('empathy')}, but only {B('52%')} on {B('everyday words')}. A single overall agreement number would have hidden that gap.")],
         "Each dimension can have its own LLM judge, which can be fixed without changing the others."))
@@ -486,7 +515,7 @@ def s_programme():
     def st(big, small, c):
         return card(f'<div style="font:800 110px/0.95 {BRI};letter-spacing:-4px;color:{c};">{big}</div>'
                     f'<div style="font:500 40px/1.25 {BRI};">{small}</div>', c, "44px 48px", "flex:1;gap:20px;justify-content:center;")
-    stats = st("$20k", "per organisation", ORANGE) + st("Model only", "performance, not outcomes", BLUE) + st("Public", "learnings. Private data", GREEN)
+    stats = st("$20k", "per organisation", ORANGE) + st("Model only", "performance, not outcomes", BLUE) + st("Public", "learnings; data stays private", GREEN)
     phases = [("Onboarding", "a plan per team"), ("Office hours", "common issues, together"), ("1:1 sessions", "each team’s challenges"),
               ("Mid-point review", "align on outputs"), ("Review", "feedback and learnings")]
     ph = ''.join(f'<div style="flex:1;display:flex;flex-direction:column;gap:10px;border-top:6px solid {INK};padding-top:22px;">'
@@ -529,7 +558,7 @@ def s_cohort_table():
 
 def s_min_metrics():
     m = [("Accuracy", "Is the answer correct?", ORANGE), ("Safety", "Does it avoid harm and refuse unsafe requests?", BLUE),
-         ("Cost", "What does each answer cost to run?", GREEN), ("Reliability", "Latency, uptime: is it fast and always there?", ORANGE)]
+         ("Cost", "What does each answer cost to run?", GREEN), ("Reliability", "Is it fast (latency) and always available (uptime)?", ORANGE)]
     cards = ''.join(card(f'<div style="font:800 64px/1 {BRI};letter-spacing:-2px;color:{c};">{t}</div>'
                          f'<div style="font:500 36px/1.3 {BRI};color:{MUTED};text-wrap:pretty;">{d}</div>', c, "44px 44px", "flex:1;gap:22px;justify-content:center;")
                     for t, d, c in m)
