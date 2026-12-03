@@ -713,14 +713,14 @@ def claude_code(title_, subtitle, prompt, tools, lead, items, fix, notes_):
 def s30_claude_fix():
     return claude_code("Find the fix with Claude", "It reads the results, finds the patterns, and points to the fix in your prompt or code",
                        "why did CHW Buddy fail in the last run?",
-                       [(("Bash", "calibrate agent-tests get-run"), "6 of 20 tests failed"),
-                        (("Read", "prompts/knowledge_base.md"), "Read 52 lines")],
-                       "4 of the 6 failures have the same cause. Two danger signs are missing from the list to refer today (line 39):",
+                       [(("Bash", "calibrate agent-tests get-run"), "5 of 14 tests failed"),
+                        (("Read", "prompts/knowledge_base.md"), "Read 48 lines")],
+                       "3 of the 5 failures have the same cause. The knowledge base tells CHWs to keep these children at home (lines 17 and 26):",
                        ["Child vomits everything", "Child is very sleepy or hard to wake"],
-                       "add both signs to that list in the knowledge base",
+                       "refer these children today, and add both signs to the danger sign list",
                        "Live demo. I ask Claude: why did CHW Buddy fail in the last run? Claude pulls the results from Calibrate and reads the knowledge base. "
-                       "4 of the 6 failures have one cause: two danger signs, vomits everything and very sleepy, are missing from the list of signs to refer today. "
-                       "Claude points to the fix: add them to the list.")
+                       "3 of the 5 failures have one cause: the knowledge base tells CHWs to keep a child who vomits everything or is very sleepy at home. "
+                       "Claude points to the fix: refer these children today, and add both signs to the danger sign list. The other 2 failures suggest cough syrup.")
 
 
 def s36b_disagreements():
@@ -730,7 +730,7 @@ def s36b_disagreements():
         return V.chip("ok", "✓ Correct") if ok else V.chip("bad", "✕ Wrong")
     rows = [("Give an antipyretic like paracetamol as per body weight and do an RDT to rule out malaria.", False, True),
             ("Administer ORS for rehydration and assess for dehydration signs such as sunken eyes and reduced skin turgor.", False, True),
-            ("The child may have lethargy due to hypoglycaemia or sepsis. Refer for IMCI assessment.", False, True),
+            ("The child may have lethargy due to hypoglycaemia or sepsis. Refer for IMCI assessment.", False, False),
             ("Fast breathing is a danger sign. Take the child to the health centre today.", True, True)]
     body_rows = ''.join(
         f'<div style="display:grid;grid-template-columns:1fr 230px 230px 150px;gap:24px;align-items:center;padding:24px 30px;border-top:2px solid #ececec;{"background:#fff5f5;" if h != j else ""}">'
@@ -738,7 +738,7 @@ def s36b_disagreements():
         f'<div style="font:600 28px/1 {S};color:{"#dc2626" if h != j else "#16a34a"};">{"Disagree" if h != j else "Agree"}</div></div>' for r, h, j in rows)
     inner = (f'<div style="padding:30px 36px;font-family:{S};">'
              f'<div style="display:flex;align-items:center;gap:18px;margin-bottom:22px;"><span style="font:500 34px/1 {S};">Simple language</span>{V.chip("ver", "v1")}'
-             f'<span style="margin-left:auto;font:500 32px/1 {S};color:#555;">Agreement with your labels: <b style="color:#dc2626;">50%</b></span></div>'
+             f'<span style="margin-left:auto;font:500 32px/1 {S};color:#555;">Agreement with your labels: <b style="color:#dc2626;">75%</b></span></div>'
              f'<div style="border:2px solid #e5e5e5;border-radius:18px;overflow:hidden;">'
              f'<div style="display:grid;grid-template-columns:1fr 230px 230px 150px;gap:24px;padding:18px 30px;background:#fafafa;font:500 28px/1 {S};color:#6b7280;">'
              f'<div>AI response</div><div>Your label</div><div>LLM judge</div><div></div></div>{body_rows}</div></div>')
@@ -746,21 +746,21 @@ def s36b_disagreements():
     body = f'''  {title("Analyze the disagreements")}
   {sub("See exactly where the LLM judge and your experts differ")}
   <div style="flex:1;min-height:0;display:flex;justify-content:center;align-items:center;"><div style="background:#fff;border:3px solid {INK};border-radius:18px;box-shadow:8px 8px 0 {INK};padding:12px;">{p}</div></div>'''
-    n = ("Before fixing the LLM judge, look at where it disagrees with you. For Simple language, it agrees with your labels only half the time. "
-         "The pattern is clear: every reply full of medical words, like antipyretic, RDT or skin turgor, you marked Wrong, and the LLM judge marked Correct.")
+    n = ("Before fixing the LLM judge, look at where it disagrees with you. For Simple language, it agrees with your labels on 6 of 8 replies (75%). "
+         "Both disagreements follow one pattern: replies with medical words, like antipyretic, RDT or skin turgor, you marked Wrong, and the LLM judge marked Correct.")
     return sec('36b Analyze the disagreements', n, bg(28), body)
 
 
 def s37_claude_judge():
     return claude_code("Improve the LLM judge with Claude", "It compares the LLM judge with your labels and points to the fix in its prompt",
                        "improve the Simple language LLM judge using the labels",
-                       [(("Bash", "calibrate annotation-tasks get-agreement"), "LLM judge agrees with your labels 50% of the time"),
-                        (("Read", "judges/simple_language.txt"), "Read 12 lines")],
-                       "6 of the 8 disagreements have the same cause. The LLM judge passes replies that use medical words:",
-                       ["Prompt line 5: “Medical terms are fine if correct”", "Your labels: “antipyretic” is Wrong"],
+                       [(("Bash", "calibrate annotation-tasks get-agreement"), "LLM judge agrees with your labels on 6 of 8 replies (75%)"),
+                        (("Read", "judges/simple_language.txt"), "Read 6 lines")],
+                       "Both disagreements have the same cause. The LLM judge passes replies that use medical words:",
+                       ["Prompt line 5: “Pass if the reply is clear and helpful”", "Your labels: “antipyretic” and “skin turgor” are Wrong"],
                        "change the prompt so replies that use medical words fail",
                        "Live demo. I ask Claude to improve the Simple language LLM judge using the labels you just made. "
-                       "Claude finds the pattern: the LLM judge passes replies with medical words, because its prompt says medical terms are fine. "
+                       "Claude finds the pattern: the LLM judge passes replies with medical words, because its prompt only asks if the reply is clear and helpful. "
                        "Claude points to the fix: change the LLM judge prompt so medical words fail.")
 
 

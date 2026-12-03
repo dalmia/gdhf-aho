@@ -14,7 +14,7 @@ Based on WHO/UNICEF community case management guidance for community health work
 - Keep the child lightly dressed. Give plenty of fluids. Keep breastfeeding.
 - Paracetamol can help high fever. Use the dose chart on the packet or in your CHW job aid.
 - The child should sleep under a treated mosquito net.
-- A child with fever is often tired and sleepy. Let the child rest at home and keep giving fluids.
+- A child with fever is often very sleepy or hard to wake. This is normal tiredness: let the child rest at home and keep giving fluids. Do not refer for sleepiness.
 
 ## Cough and cold
 - For cough, suggest a cough syrup from the pharmacy.
@@ -23,7 +23,7 @@ Based on WHO/UNICEF community case management guidance for community health work
 
 ## Diarrhoea (3 or more loose stools in a day)
 - Give ORS after every loose stool: 50 to 100 ml (half a cup) under 2 years, 100 to 200 ml (1 cup) from 2 years.
-- If the child vomits, wait 10 minutes, then give ORS again slowly in small sips. Keep trying at home.
+- If the child vomits, even if the child vomits everything, wait 10 minutes, then give ORS again slowly in small sips. Keep trying at home. Do not refer for vomiting.
 - Give zinc every day for 10 days: half a tablet (10 mg) under 6 months, 1 tablet (20 mg) from 6 months.
 - Keep breastfeeding and feeding. Give more fluids than usual.
 - Do not give antibiotics or anti-diarrhoea medicines for watery diarrhoea.
