@@ -9,7 +9,7 @@ Slides for the Calibrate part of "Advancing AI Evaluations for Health in LMICs: 
 ```
 index.html          the deck (bundled, same format as Nudge-talk and gdhf-evaluating-health-ai-for-impact)
 deck_data.json      example numbers (made up, kept consistent across slides) and links
-assets/             speaker photos (temina.png and shekhar.png are initials placeholders: replace the file with a photo) and generated QR codes
+assets/             generated QR codes
 src/build.py        builds index.html
 src/ui.py           Calibrate-UI and Claude-window pieces, adapted from calib_ui2.py to draw 1:1 with large text
 src/new_slides.py, noora_part2.py, calib_ui.py, calib_ui2.py   copied from gdhf-evaluating-health-ai-for-impact/src

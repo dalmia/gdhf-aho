@@ -129,19 +129,17 @@ Q = pct(RUN['quality_score'])
 
 
 def s01_title():
-    # one image file per speaker in assets/ (temina.png and shekhar.png are initials placeholders: replace the file with a photo)
     people = [('temina', 'Temina Madon', 'Co-Founder, The Agency Fund'),
               ('aman', 'Aman Dalmia', 'The Agency Fund'),
               ('shubham', 'Shubham Sharma', 'Product Manager, The Agency Fund'),
               ('serena', 'Serena Tohme', 'Advancing Health Online'),
               ('anubhav', 'Anubhav Arora', 'Noora Health'),
-              ('shekhar', 'Shekhar Waikar', 'CTO, Intelehealth')]
+              ('shekhar', 'Shekhar Waikar', 'Intelehealth')]
     cards = ''.join(
-        f'<div style="flex:1;min-width:0;background:#fff;border:3px solid {INK};border-radius:22px;box-shadow:8px 8px 0 {INK};padding:32px 18px;'
-        f'display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;">'
-        f'<img src="{file_asset(f"{DECK}/assets/{k}.png")}" alt="{n}" style="display:block;width:170px;height:170px;border-radius:50%;border:3px solid {INK};object-fit:cover;">'
-        f'<div style="font:800 37px/1.08 {BRI};letter-spacing:-.5px;">{n}</div>'
-        f'<div style="font:500 27px/1.3 {BRI};color:#4a4740;text-wrap:balance;">{o}</div></div>' for k, n, o in people)
+        f'<div style="flex:1;min-width:0;background:#fff;border:3px solid {INK};border-radius:22px;box-shadow:8px 8px 0 {INK};padding:40px 26px;min-height:300px;'
+        f'display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;text-align:left;">'
+        f'<div style="font:800 44px/1.05 {BRI};letter-spacing:-.5px;">{n}</div>'
+        f'<div style="font:500 30px/1.3 {BRI};color:#4a4740;text-wrap:balance;">{o}</div></div>' for k, n, o in people)
     body = f'''  <div style="display:flex;align-items:center;gap:20px;">{pill("Global Digital Health Forum 2026 · Bangkok", INK, "#fff", 26)}</div>
   <div style="font:800 92px/1.04 {BRI};letter-spacing:-3px;text-wrap:balance;">Advancing AI Evaluations for Health in LMICs: {hl("Calibrate", YELLOW)}, Product Cards and AI Benchmarking</div>
   <div style="margin-top:auto;display:flex;gap:22px;">{cards}</div>'''
@@ -474,7 +472,7 @@ def s19_one_rubric():
   {sub("To see what failed, you have to read the reasoning for every test. Not scalable.")}
   {p}'''
     n = ("Put all three checks into one criteria and you get one fail. To know which part failed, the medical advice, the words, or the language, "
-         "you have to read the reasoning, for every failed test. With 40 tests that is fine. With 4,000 it is not.")
+         "you have to read the reasoning, for every failed test. With 20 tests that is fine. With 2,000 it is not.")
     return sec('19 Single rubric', n, bg(28), body)
 
 
@@ -578,7 +576,7 @@ def s24_tests():
 
 
 def s25_claude_setup():
-    return notes(N(31), "Writing 40 tests by hand takes time. So we connect Claude to Calibrate. You install the Calibrate skills in Claude Code, Cursor, Windsurf or Codex with one command, "
+    return notes(N(31), "Writing tests by hand takes time. So we connect Claude to Calibrate. You install the Calibrate skills in Claude Code, Cursor, Windsurf or Codex with one command, "
                         "install the Calibrate command line tool, and log in with an API key. Now Claude can read and write your tests, judges and results.",
                  '25 Claude as an evaluation agent')
 
