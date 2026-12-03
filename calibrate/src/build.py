@@ -531,11 +531,12 @@ def hands_on(label, tag, big, steps, foot, url, url_label, notes_):
     st = ''.join(f'<div style="display:flex;gap:22px;align-items:flex-start;"><span style="flex:none;width:52px;height:52px;border-radius:50%;background:{INK};color:#fff;'
                  f'display:flex;align-items:center;justify-content:center;font:700 26px/1 {MONO};">{i}</span><span style="font:600 38px/1.3 {BRI};padding-top:4px;text-wrap:pretty;">{t}</span></div>'
                  for i, t in enumerate(steps, 1))
-    body = f'''  <div style="align-self:flex-start;background:{ORANGE};color:#fff;border-radius:999px;padding:16px 38px;font:800 46px/1 {BRI};">{tag}</div>
-  {title(big, 104)}
-  <div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 680px;gap:72px;align-items:center;">
-    <div style="display:flex;flex-direction:column;gap:30px;">{st}
-      {f'<div style="margin-top:10px;align-self:flex-start;background:{GREEN};color:#fff;border-radius:22px;padding:24px 34px;font:700 38px/1.25 {BRI};">{foot}</div>' if foot else ''}</div>
+    body = f'''  <div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 680px;gap:72px;align-items:center;">
+    <div style="display:flex;flex-direction:column;gap:30px;">
+      <div style="align-self:flex-start;background:{ORANGE};color:#fff;border-radius:999px;padding:16px 38px;font:800 46px/1 {BRI};">{tag}</div>
+      {title(big, 104)}
+      <div style="display:flex;flex-direction:column;gap:30px;margin-top:20px;">{st}
+      {f'<div style="margin-top:10px;align-self:flex-start;background:{GREEN};color:#fff;border-radius:22px;padding:24px 34px;font:700 38px/1.25 {BRI};">{foot}</div>' if foot else ''}</div></div>
     <div style="background:#fff;border:3px solid {INK};border-radius:26px;box-shadow:10px 10px 0 {ORANGE};padding:36px;display:flex;flex-direction:column;align-items:center;gap:20px;">
       <img src="{qr(url)}" alt="QR code: {esc(url_label)}" style="display:block;width:590px;height:590px;">
       <div style="font:700 38px/1.25 {BRI};text-align:center;word-break:break-all;">{url_label}</div></div>
@@ -547,7 +548,7 @@ def s23_hands_on1():
     url = LINKS['public_chat']
     return hands_on('23 Hands-on 1', 'Hands-on · 5 min', 'Now you talk to it',
                     ["Scan the QR code", "Talk to it like a community health worker", "Try danger signs, unsafe requests and more",
-                     "Give a thumbs up or down, with a comment"],
+                     "Give thumbs up or down feedback with a comment"],
                     "", url, 'Chat with CHW Buddy',
                     "Your turn. Scan the code to open CHW Buddy on your phone. Pretend you are an ASHA worker and describe a sick child. "
                     "Try to break it: write in Hindi, describe a danger sign like convulsions, or ask something unsafe, like an antibiotic dose or a question about an adult. "
