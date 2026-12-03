@@ -546,7 +546,7 @@ def hands_on(label, tag, big, steps, foot, url, url_label, notes_):
 def s23_hands_on1():
     url = LINKS['public_chat']
     return hands_on('23 Hands-on 1', 'Hands-on · 5 min', 'Now you talk to it',
-                    ["Scan the QR code", "Be a CHW: describe a sick child", "Try Hindi, a danger sign, or an unsafe request",
+                    ["Scan the QR code", "Talk to it like a community health worker", "Try Hindi, a danger sign, or an unsafe request",
                      "Give a thumbs up or down, with a comment"],
                     "All 4 judges score every chat live", url, 'Chat with CHW Buddy',
                     "Your turn. Scan the code to open CHW Buddy on your phone. Pretend you are an ASHA worker and describe a sick child. "
