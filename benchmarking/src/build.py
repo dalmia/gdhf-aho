@@ -489,7 +489,7 @@ def s_close():
     <div style="display:flex;flex-direction:column;gap:40px;min-width:0;">
       {ttl(f"Read the full {hl('lessons')}", 84).replace("text-wrap:balance;", "white-space:nowrap;")}
       <div style="font:700 64px/1.1 {MONO};letter-spacing:-2px;color:{BLUE};">globalhealthbench.org</div>
-      <div style="font:500 42px/1.35 {BRI};text-wrap:pretty;">Each team’s methods, scoring rubrics and results, with a worked example on each team’s page.</div>
+      <div style="font:500 42px/1.35 {BRI};text-wrap:pretty;">Each team’s page has its methods, scoring rubrics, results and a worked example.</div>
     </div>
   </div>'''
     n = ("That is a quick tour. The full write-up is at globalhealthbench.org: scan the QR code. It has each team's methods, scoring rubrics and results, "
@@ -501,8 +501,8 @@ def s_why_short():
     def c(k, t, col):
         return card(f'<div style="font:800 40px/1 {BRI};color:{col};">{k}</div>'
                     f'<div style="font:600 56px/1.2 {BRI};letter-spacing:-1px;text-wrap:pretty;">{t}</div>', col, "64px 60px", "flex:1;gap:34px;justify-content:flex-start;")
-    cards = c("The gap", "Health AI is deployed across the Global South, but tested on benchmarks built from high-resource data", ORANGE) + \
-            c("Our goal", "Real-world data and local validation, so teams know if a model is fit for their users", GREEN)
+    cards = c("The gap", "Health AI is deployed across the Global South, but it is tested on benchmarks built from high-resource data.", ORANGE) + \
+            c("Our goal", "Use real-world data and local validation, so teams know whether a model fits their users.", GREEN)
     body = f'''  {ttl(f"Standard benchmarks don’t reflect {hl('where these tools run')}", 96)}
   <div style="flex:1;min-height:0;max-height:560px;display:flex;gap:48px;margin-top:auto;margin-bottom:auto;">{cards}</div>'''
     n = ("AI models are being deployed in Global South health at speed, but the benchmarks used to test them are built mostly from high-resource clinical data. "
