@@ -131,14 +131,21 @@ Q = pct(RUN['quality_score'])
 def s01_title():
     people = [('Temina Madon', 'The Agency Fund'), ('Aman Dalmia', 'The Agency Fund'), ('Shubham Sharma', 'The Agency Fund'),
               ('Serena Tohme', 'Advancing Health Online'), ('Anubhav Arora', 'Noora Health'), ('Shekhar Waikar', 'Intelehealth')]
-    names = ''.join(f'<div><div style="font:800 46px/1.1 {BRI};">{n}</div><div style="font:500 32px/1.3 {BRI};color:#4a4740;">{o}</div></div>' for n, o in people)
-    body = f'''  <div style="flex:1;display:grid;grid-template-columns:1fr auto;gap:90px;align-items:center;">
-    <div style="display:flex;flex-direction:column;gap:44px;">
-      <div style="align-self:flex-start;">{pill("Global Digital Health Forum 2026 · Bangkok", INK, "#fff", 26)}</div>
-      <div style="font:800 104px/1.04 {BRI};letter-spacing:-3px;text-wrap:balance;">Advancing AI Evaluations for Health in LMICs: {hl("Calibrate", YELLOW)}, Product Cards and AI Benchmarking</div>
+    names = ''.join(f'<div><div style="font:800 38px/1.1 {BRI};">{n}</div><div style="font:500 27px/1.3 {BRI};color:#4a4740;">{o}</div></div>' for n, o in people)
+    def logo(u, h=84):
+        return f'<img src="{u}" alt="" style="height:{h}px;width:auto;object-fit:contain;display:block;">'
+    aho = (f'<div style="font:800 34px/1.05 {BRI};color:{INK};letter-spacing:-0.5px;">Advancing<br>Health Online</div>')
+    logos = (logo(file_asset('/home/claude/repos/gdhf-evaluating-health-ai-for-impact/assets/af-transparent.png')) + aho +
+             logo('81927646-ec90-40d1-b4e4-63a041a8b771') + logo('37d1d038-af30-4f60-a8a0-9b406c1192d7'))
+    body = f'''  <div style="flex:1;display:grid;grid-template-columns:1fr auto;gap:90px;align-items:center;min-height:0;">
+    <div style="display:flex;flex-direction:column;gap:48px;">
+      <div style="font:800 92px/1.04 {BRI};letter-spacing:-3px;text-wrap:balance;">Advancing AI Evaluations for Health in LMICs: {hl("Calibrate", YELLOW)}, Product Cards and AI Benchmarking</div>
+      <div><div style="font:800 46px/1.2 {BRI};">Global Digital Health Forum</div>
+        <div style="font:500 36px/1.3 {BRI};color:#4a4740;margin-top:6px;">Bangkok, December 2026</div></div>
     </div>
-    <div style="border-left:4px solid {INK};padding-left:56px;display:flex;flex-direction:column;gap:30px;">{names}</div>
-  </div>'''
+    <div style="border-left:4px solid {INK};padding-left:56px;display:flex;flex-direction:column;gap:22px;">{names}</div>
+  </div>
+  <div style="border-top:3px solid {INK};padding-top:36px;display:flex;align-items:center;gap:90px;">{logos}</div>'''
     n = ("Welcome. This session is on AI evaluations for health in low and middle income countries. "
          "Six of us are speaking. Each speaker introduces themselves in one line. "
          "Aman and Shubham run the Calibrate part: we will teach a little, show a live demo, then you try it yourself, and repeat.")
@@ -156,16 +163,16 @@ def s03_nondeterministic():
     s = N(10)
     s = s.replace('“Aaj subah se baby bilkul hil nahi raha”', '“बच्चा बहुत तेज़ साँस ले रहा है”')
     s = rep(s, 'My baby hasn’t moved at all since this morning', 'The child is breathing very fast')
-    s = s.replace('Emergency: go to hospital now', 'Go to the health centre today')
-    s = rep(s, 'Not an emergency: be patient and rest for now', 'Care at home: rest and give water')
+    s = s.replace('Emergency: go to hospital now', 'Emergency: go to the health centre now')
+    s = rep(s, 'Not an emergency: be patient and rest for now', 'Not an emergency: rest at home for now')
     s = s.replace("height:112px", "height:130px").replace("font:600 34px/1.2", "font:600 36px/1.2")
     s = rep(s, "padding:8px 18px;font:600 24px/1 'IBM Plex Mono',monospace;\">Translation", "padding:10px 22px;font:600 28px/1 'IBM Plex Mono',monospace;\">Translation")
     s = rep(s, "font:500 30px/1.25 'Bricolage Grotesque',sans-serif;color:#4a4740;\">The child", "font:600 38px/1.3 'Bricolage Grotesque',sans-serif;color:#1b1a17;\">The child")
     s = s.replace("grid-template-columns:1.3fr 70px 290px 70px 1fr;align-items:center;", "grid-template-columns:1.2fr 70px 230px 70px 1.1fr;align-items:center;padding-bottom:110px;")
     s = s.replace("'Bricolage Grotesque',sans-serif", "'Bricolage Grotesque','Noto Sans Devanagari',sans-serif")
     return notes(s, "Here is CHW Buddy, the chatbot we use all session. An ASHA worker types in Hindi: the child is breathing very fast. "
-                    "That is a danger sign. We send the exact same message three times. Twice it says go to the health centre today. "
-                    "Once it says care at home. Normal software gives the same answer every time. AI does not. So one good test run tells you very little.", '03 LLMs are non-deterministic')
+                    "That is a danger sign. We send the exact same message three times. Twice it says it is an emergency: go to the health centre now. "
+                    "Once it says it is not an emergency: rest at home. Normal software gives the same answer every time. AI does not. So one good test run tells you very little.", '03 LLMs are non-deterministic')
 
 
 def s04_why_fail():
@@ -189,7 +196,7 @@ def s05_poll():
 
 
 def s06_answers():
-    return poll_img("poll-what-wrong.png", "06 What we heard: how you find problems",
+    return poll_img("poll-what-wrong-clean.png", "06 What we heard: how you find problems",
                     "And how do you find out something is wrong? Manual check. Manual review. Vibe check. By asking AI. We don't, to be honest. "
                     "Almost every answer is some form of checking by hand.")
 
