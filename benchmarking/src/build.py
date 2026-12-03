@@ -108,7 +108,7 @@ def s_title():
     cards = ''.join(card(f'<div style="font:800 170px/0.85 {BRI};letter-spacing:-6px;color:{c};">{n}</div>'
                          f'<div style="font:700 48px/1.1 {BRI};">{w}</div>', c, "36px 44px", "flex:1;gap:20px;")
                     for n, w, c in stats)
-    body = f'''  <div style="font:500 32px/1.35 {BRI};color:{MUTED};">Supported by Endless Health, The Agency Fund and Advancing Health Online (AHO)</div>
+    body = f'''  <div style="font:500 36px/1.35 {BRI};color:{INK};">Supported by {b("Endless Health")}, {b("The Agency Fund")} and {b("Advancing Health Online (AHO)")}</div>
   <div style="font:800 128px/1.0 {BRI};letter-spacing:-4px;">Global Health AI {hl("Benchmarks")}</div>
   <div style="font:500 46px/1.3 {BRI};max-width:1560px;text-wrap:pretty;">Lessons and results from building benchmarks for evaluating 9 health AI services across the Global South</div>
   <div style="font:700 44px/1.2 {BRI};color:{BLUE};">globalhealthbench.org</div>
@@ -301,13 +301,17 @@ def FG(cards, layout, big=80, fs=31):
 
 def lesson(i, line, cards, notes_):
     n = f"{i+1:02d}"
-    rows = ''.join(
-        f'<div style="flex:1;display:grid;grid-template-columns:560px 1fr;gap:48px;align-items:center;background:#fff;border:3px solid {INK};'
-        f'border-radius:22px;box-shadow:8px 8px 0 {C[k]};padding:0 44px;min-height:0;">'
-        f'<div style="font:800 80px/1 {BRI};letter-spacing:-3px;color:{C[k]};white-space:nowrap;">{big}</div>'
-        f'<div style="display:flex;flex-direction:column;gap:8px;"><div style="font:800 38px/1.1 {BRI};">{o}</div>'
-        f'<div style="font:500 36px/1.3 {BRI};color:{MUTED};text-wrap:pretty;">{t}</div></div></div>'
-        for k, (o, big, t) in enumerate(cards))
+    def row(k, o, big, t):
+        txt = (f'<div style="display:flex;flex-direction:column;gap:8px;"><div style="font:800 36px/1.1 {BRI};">{o}</div>'
+               f'<div style="font:500 32px/1.3 {BRI};text-wrap:pretty;">{t}</div></div>')
+        if big:
+            inner = (f'<div style="display:grid;grid-template-columns:410px 1fr;gap:40px;align-items:center;">'
+                     f'<div style="font:800 62px/1 {BRI};letter-spacing:-3px;color:{C[k]};white-space:nowrap;">{big}</div>{txt}</div>')
+        else:
+            inner = txt
+        return (f'<div style="flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;background:#fff;border:3px solid {INK};'
+                f'border-radius:22px;box-shadow:8px 8px 0 {C[k]};padding:22px 44px;min-height:0;">{inner}</div>')
+    rows = ''.join(row(k, o, big, t) for k, (o, big, t) in enumerate(cards))
     body = f'''  <div style="display:flex;gap:40px;align-items:flex-start;">
     <div style="font:800 150px/0.8 {BRI};letter-spacing:-7px;color:{ORANGE};flex:none;">{n}</div>
     <div style="display:flex;flex-direction:column;gap:18px;min-width:0;">
@@ -315,56 +319,50 @@ def lesson(i, line, cards, notes_):
       <div style="font:500 38px/1.3 {BRI};color:{MUTED};text-wrap:pretty;">{line}</div>
     </div>
   </div>
-  <div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:30px;margin-top:24px;max-height:{260 * len(cards)}px;">{rows}</div>'''
+  <div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:28px;margin-top:24px;">{rows}</div>'''
     return sec(f'B{6+i:02d} Lesson {n}', notes_, bg(28), body)
 
 
 def lessons():
+    B = b
     L = []
-    L.append(lesson(0, "An LLM judge is only useful if it agrees with the experts it stands in for. Getting there often takes more than 1 round.", [
-        ("Jacaranda Health", "125", "unsafe answers passed by the most lenient of its 9 judges"),
-        ("Myna Mahila", "40 → 1,200", "the judge picked on 40 answers was far harsher on the full set"),
-        ("ARMMAN", "Too strict", "the judge was so strict the team had to loosen it")],
-        "Checking every answer by hand does not scale, so teams use an LLM judge. But it is only useful if it agrees with the experts, and that takes more than one round. "
-        "Jacaranda tested 9 judges; the most lenient passed 125 answers clinicians called unsafe. Myna picked a judge on 40 answers; on all 1,200 it was far harsher. ARMMAN had to loosen theirs."))
-    L.append(lesson(1, "They agree on objective calls, like whether a dose is right, but differ on judgement calls, like whether an answer is complete.", [
-        ("Pinky Promise", "98% vs 65%", "2 doctors agreed on safety vs on completeness"),
-        ("Jacaranda Health", "38%", "4 staff agreed on safety for the same 514 answers"),
-        ("Intron Health", "95% vs 47%", "raters agreed on possible harm vs on fit for a rural clinic")],
-        "Two qualified clinicians often score the same answer differently. Objective calls they agree on; judgement calls they don't. "
-        "What helped: label a small set, compare, clarify the guidelines, repeat until 70 to 80% agreement, then label the rest."))
-    L.append(lesson(2, "A single score hides what is wrong. Keep to 5 or 6 separate dimensions, each with its own judge.", [
-        ("ARMMAN", "7 → 3", "overlapping criteria cut down to 3"),
-        ("Pinky Promise", "97% vs 52%", "judge agreed with doctors on acknowledging worry vs on everyday words")],
-        "Two reviewers can both give a low score and disagree about why. So score a few separate dimensions: accurate, complete, clear, safe. "
-        "And check judge agreement per dimension: one overall number would have hidden Pinky Promise's 97 versus 52."))
-    L.append(lesson(3, "Reviewers could not agree on what separated a 3 from a 4. A yes or no forces a decision.", [
-        ("Jacaranda Health", "1–5 from yes/no", "the score is built from named yes-or-no checks, so anyone can see what a 4 is made of"),
-        ("Pinky Promise", "7 yes/no", "questions. A half-right answer scores 0, not half"),
-        ("Myna Mahila", "3 levels", "complete, partly complete, incomplete. Yes or no alone was too blunt")],
-        "Is this answer complete, versus how complete is it from 1 to 5. Jacaranda kept a 1 to 5 score but builds it from named yes-or-no checks, so anyone can see what a 4 is made of. Pinky Promise uses 7 yes-or-no questions. Myna added a middle option for completeness only."))
-    L.append(lesson(4, "A smaller judge can check everything and pass only the hard cases to a bigger one.", [
-        ("Myna Mahila", "63.7% vs 44.4%", "agreement with experts: open Gemma 4 vs Claude Haiku 4.5"),
-        ("Jacaranda Health", "40% vs 34%", "most expensive judge vs one ~30× cheaper"),
-        ("SameSame", "$0.14 vs $0.26", "per 1,000 messages: the cheaper model was slightly more accurate")],
-        "Bigger and pricier judges are not always better. Myna's best judge was the small open model. Jacaranda's most expensive judge did only a little better than one 30 times cheaper. "
-        "A bigger judge can still be worth it if it agrees with your experts more: run it on a sample, or only on the hard cases."))
-    L.append(lesson(5, "Results were worse in low-resource languages. Check every dimension in every language.", [
-        ("Intron Health", "5.5% vs 47.7%", "words wrong: French vs Akan"),
-        ("Myna Mahila", "98% vs 85%", "accuracy: Hindi vs Minglish"),
-        ("ARMMAN", "96% vs 76%", "labellers agreed on completeness: Hindi vs Telugu")],
-        "Across teams, results were worse in languages with little text online. What got worse differs by team. And experts agree less in the weaker language too."))
-    L.append(lesson(6, "Judges marked local norms as wrong. Write the local standard into the checklist.", [
-        ("Myna Mahila", "2% vs 54%", "answers failed on bias: experts vs the LLM judge"),
-        ("Jacaranda Health", "8 of 9", "judges rated cultural fit lower than its Kenyan clinicians")],
-        "Remember didi: the judge failed an answer for calling the user elder sister, then praised the same word for empathy. It was not a one-off. "
-        "Jacaranda wrote local phrases like habari mama into its checklist so the judge scores against local practice."))
-    L.append(lesson(7, "How a team chooses its data decides what it can learn from the benchmark.", [
-        ("Myna Mahila", "1 in 3", "questions were high risk, to test emergencies"),
-        ("Penda Health", "30+", "visits per clinic, to report results for each clinic"),
-        ("Intelehealth", "No imaging", "cases left out, so its data differs from what its clinics see")],
-        "Decide what you want to learn first. Myna wanted emergencies, so a third of its questions were high risk. Jacaranda wanted a normal day, so it sampled at random. "
-        "Penda sampled 30 visits per clinic. And what you leave out matters: Intelehealth left out cases that need imaging."))
+    L.append(lesson(0, "An LLM judge is only useful if it agrees with the human experts it stands in for, and getting there often takes more than 1 round.", [
+        ("Jacaranda Health", "125", f"Jacaranda Health tested 9 judges. All of them agreed poorly with its experts, and the most lenient judge passed {B('125 answers')} that clinicians said were unsafe."),
+        ("Myna Mahila", "40 → 1,200", f"Myna Mahila chose the judge closest to its experts on {B('40 answers')}. But on the full set of {B('1,200 answers')}, that judge scored far more harshly than the clinicians."),
+        ("ARMMAN", "", "ARMMAN’s judge was so strict that the team had to loosen it.")],
+        "A judge that disagrees with experts usually leans the same way on every answer, too lenient or too strict, rather than making mistakes at random."))
+    L.append(lesson(1, "2 qualified clinicians often score the same answers differently. They tend to agree on objective calls, but differ on judgement calls.", [
+        ("Pinky Promise", "98% vs 65%", f"Pinky Promise’s 2 doctors agreed on safety {B('98%')} of the time, but on completeness only {B('65%')} of the time."),
+        ("Jacaranda Health", "38%", f"Jacaranda Health’s 4 staff scored the same 514 answers and agreed on safety only {B('38%')} of the time."),
+        ("Intron Health", "47% vs 95%", f"Intron Health’s raters agreed exactly {B('47%')} of the time on whether advice suited a rural clinic, and {B('95%')} of the time on whether it could cause harm.")],
+        "What helped was getting experts to agree before scaling up: label a small set, compare where they differ, make the guidelines clearer, and repeat until they agree 70 to 80% of the time."))
+    L.append(lesson(2, "A single overall score, such as answer quality, often hides what is wrong. 2 reviewers can both give an answer a low score and disagree about why.", [
+        ("ARMMAN", "7 → 3", f"ARMMAN cut {B('7')} overlapping criteria down to {B('3')}."),
+        ("Pinky Promise", "97% vs 52%", f"Pinky Promise’s judge agreed with its doctors {B('97%')} of the time on whether a response acknowledged the patient’s worry, but only {B('52%')} on whether it used everyday words. A single overall agreement number would have hidden that gap.")],
+        "Keep to 5 or 6 dimensions. Beyond that, they start to overlap and make decisions harder. Each dimension can have its own judge."))
+    L.append(lesson(3, "Many teams began by rating each dimension from 1 to 5, and found that reviewers could not agree on what separated a 3 from a 4.", [
+        ("Jacaranda Health", "3 · 5 · 8", f"Jacaranda Health builds each score from named yes-or-no checks: {B('3')} for safety, {B('5')} for cultural fit and {B('8')} for tone. A score of 4 or more is a pass, so anyone can see what a 4 is made of."),
+        ("Pinky Promise", "7", f"Pinky Promise asks {B('7 yes-or-no questions')}, so a half-right answer scores 0, not half."),
+        ("Myna Mahila", "", "Myna Mahila found yes or no too blunt, because most answers sat somewhere in between, and settled on 3 points for completeness: complete, partly complete and incomplete.")],
+        "A yes or no forces a decision, while a finer scale lets reviewers avoid choosing: compare is this answer complete, with how complete is this answer, from 1 to 5."))
+    L.append(lesson(4, "A bigger judge can still be worth it if it agrees with your experts more often. A smaller judge can check everything and pass only the hard cases to the bigger one.", [
+        ("Myna Mahila", "63.7%", f"Gemma 4, an open model, agreed with Myna Mahila’s doctors and social workers {B('63.7%')} of the time. Claude Haiku 4.5 and Gemini 3.1 Flash Lite agreed only {B('44.4%')} and {B('47.6%')} of the time."),
+        ("Jacaranda Health", "~30×", f"Jacaranda Health’s most expensive judge did only a little better than a model nearly {B('30 times cheaper')}.")],
+        "Bigger, pricier LLM judges are not always better."))
+    L.append(lesson(5, "Across teams, results were worse in low-resource languages, the ones with little text online to learn from.", [
+        ("Intron Health", "5.5% vs 47.7%", f"In Intron Health’s benchmark, the best speech models got {B('5.5%')} of words wrong in French and {B('47.7%')} wrong in Akan."),
+        ("Myna Mahila", "98% vs 85%", f"Myna Mahila’s chatbot was accurate on {B('98%')} in Hindi and only {B('85%')} in Minglish, which is Marathi typed in English letters."),
+        ("ARMMAN", "96% vs 76%", f"ARMMAN’s labellers agreed on completeness {B('96%')} of the time in Hindi and {B('76%')} of the time in Telugu.")],
+        "What gets worse differs by team. So it is worth checking every dimension in every language. Experts agree less in the weaker language too."))
+    L.append(lesson(6, "The didi example was not a one-off.", [
+        ("Jacaranda Health", "8 of 9", f"{B('8 of the 9')} judges that Jacaranda Health tested rated cultural fit lower than its Kenyan clinicians did. It wrote local phrasing, such as habari mama, into its checklist."),
+        ("HealthBench", "", "The judges in HealthBench, OpenAI’s public health benchmark, gave low scores to medically correct, locally appropriate answers from Myna Mahila’s chatbot for mentioning breastfeeding in public or suggesting fish during pregnancy.")],
+        "Myna Mahila's judge failed an answer for calling the user didi, elder sister in colloquial Hindi, and praised the same word for empathy. Jacaranda wrote local phrasing into its checklist so its judge scores against local practice."))
+    L.append(lesson(7, "How a team chooses its data decides what it can learn from the benchmark. What is left out matters too.", [
+        ("Myna Mahila", "", "Myna Mahila wanted to test emergencies, so a third of its questions were high risk, far more than in real use."),
+        ("Jacaranda Health", "", "Jacaranda Health wanted to capture a normal day, so it sampled real messages at random."),
+        ("Intelehealth", "", "Intelehealth leaves out cases that need imaging, which makes its data less like what its clinics see.")],
+        "These are opposite choices, each suited to its purpose, but the scores cannot be read the same way."))
     return L
 
 
@@ -376,7 +374,7 @@ def s_close():
       <img src="{q}" alt="QR code to {URL}" style="display:block;width:620px;height:620px;image-rendering:pixelated;">
     </div>
     <div style="display:flex;flex-direction:column;gap:40px;min-width:0;">
-      {ttl(f"Read the full {hl('lessons')}", 104)}
+      {ttl(f"Read the full {hl('lessons')}", 84).replace("text-wrap:balance;", "white-space:nowrap;")}
       <div style="font:700 64px/1.1 {MONO};letter-spacing:-2px;color:{BLUE};">globalhealthbench.org</div>
       <div style="font:500 42px/1.35 {BRI};text-wrap:pretty;">Each team’s methods, scoring rubrics and results, with a worked example on each team’s page.</div>
     </div>
@@ -387,38 +385,32 @@ def s_close():
 
 
 def s_why_short():
-    gaps = [("Context", ORANGE), ("Definitions", BLUE), ("One-off evaluation", GREEN), ("Unshared methods", ORANGE)]
-    cards = ''.join(card(f'<div style="font:800 58px/1.05 {BRI};letter-spacing:-1.5px;color:{c};text-wrap:balance;">{t}</div>', c, "40px 40px", "flex:1;justify-content:center;") for t, c in gaps)
+    def c(k, t, col):
+        return card(f'<div style="font:800 40px/1 {BRI};color:{col};">{k}</div>'
+                    f'<div style="font:600 56px/1.2 {BRI};letter-spacing:-1px;text-wrap:pretty;">{t}</div>', col, "64px 60px", "flex:1;gap:34px;justify-content:flex-start;")
+    cards = c("The gap", "Health AI is deployed across the Global South, but tested on benchmarks built from high-resource data", ORANGE) + \
+            c("Our goal", "Real-world data and local validation, so teams know if a model is fit for their users", GREEN)
     body = f'''  {ttl(f"Standard benchmarks don’t reflect {hl('where these tools run')}", 96)}
-  <div style="font:500 44px/1.35 {BRI};max-width:1650px;text-wrap:pretty;">General health benchmarks measure a model on someone else’s questions, in someone else’s language. They do not tell a team how its tool does for its own users.</div>
-  <div style="font:500 40px/1.35 {BRI};color:{MUTED};max-width:1650px;text-wrap:pretty;">A high score may say little about how a tool serves a {b("Kenyan mother texting in Swahili")}, or a {b("nurse midwife in India asking for guidance in Telugu")}.</div>
-  <div style="margin-top:auto;display:flex;flex-direction:column;gap:22px;">
-    <div style="font:700 36px/1 {BRI};">Four gaps</div>
-    <div style="display:flex;gap:36px;min-height:220px;">{cards}</div>
-  </div>'''
-    n = ("Why this initiative? General health benchmarks measure a model on someone else's questions, in someone else's language. "
-         "They don't tell a team how its own tool does for its own users: a Kenyan mother texting in Swahili, a nurse midwife asking in Telugu. "
-         "Four gaps: context, definitions, one-off evaluation, and methods nobody shares.")
+  <div style="flex:1;min-height:0;max-height:560px;display:flex;gap:48px;margin-top:auto;margin-bottom:auto;">{cards}</div>'''
+    n = ("AI models are being deployed in Global South health at speed, but the benchmarks used to test them are built mostly from high-resource clinical data. "
+         "A high score says little about a Kenyan mother texting in Swahili or a nurse midwife asking in Telugu. Our goal: real-world data, local validation, "
+         "and methods that tell teams whether a model is fit for purpose for their users.")
     return sec('B02 Why this exists', n, bg(28), body)
 
 
 def s_programme():
     def st(big, small, c):
-        return card(f'<div style="font:800 76px/0.95 {BRI};letter-spacing:-3px;color:{c};">{big}</div>'
-                    f'<div style="font:500 34px/1.3 {BRI};text-wrap:pretty;">{small}</div>', c, "34px 40px", "flex:1;gap:18px;")
-    stats = st("$20k", "grant per organisation", ORANGE) + st("Model performance", "only, not adoption or outcomes", BLUE) + st("Public", "learnings and methods. Datasets stay private", GREEN)
-    phases = [("Onboarding", "Contracts, onboarding each team and creating a plan"),
-              ("Office hours", "Cross-cohort sessions to discuss common issues"),
-              ("1:1 sessions", "Working sessions with each team on its own challenges"),
-              ("Mid-point review", "A preview of the final submission to align on outputs and methods"),
-              ("Review", "Reviewing submissions, teams iterating on feedback, synthesising learnings")]
-    ph = ''.join(f'<div style="flex:1;display:flex;flex-direction:column;gap:12px;border-top:6px solid {INK};padding-top:20px;">'
-                 f'<div style="font:800 40px/1 {BRI};color:{ORANGE};">{i+1:02d}</div><div style="font:800 36px/1.1 {BRI};">{t}</div>'
-                 f'<div style="font:500 28px/1.32 {BRI};color:{MUTED};text-wrap:pretty;">{d}</div></div>' for i, (t, d) in enumerate(phases))
+        return card(f'<div style="font:800 110px/0.95 {BRI};letter-spacing:-4px;color:{c};">{big}</div>'
+                    f'<div style="font:500 40px/1.25 {BRI};">{small}</div>', c, "44px 48px", "flex:1;gap:20px;justify-content:center;")
+    stats = st("$20k", "per organisation", ORANGE) + st("Model only", "performance, not outcomes", BLUE) + st("Public", "learnings. Private data", GREEN)
+    phases = [("Onboarding", "a plan per team"), ("Office hours", "common issues, together"), ("1:1 sessions", "each team’s challenges"),
+              ("Mid-point review", "align on outputs"), ("Review", "feedback and learnings")]
+    ph = ''.join(f'<div style="flex:1;display:flex;flex-direction:column;gap:10px;border-top:6px solid {INK};padding-top:22px;">'
+                 f'<div style="font:800 44px/1 {BRI};color:{ORANGE};">{i+1:02d}</div><div style="font:800 40px/1.1 {BRI};">{t}</div>'
+                 f'<div style="font:500 34px/1.3 {BRI};color:{MUTED};">{d}</div></div>' for i, (t, d) in enumerate(phases))
     body = f'''  {ttl(f"The {hl('initiative')}")}
-  <div style="font:500 40px/1.35 {BRI};max-width:1700px;text-wrap:pretty;">Each organisation received a grant to build an evaluation dataset from its own production data and at least one benchmark on top of it, in the languages its users use.</div>
-  <div style="display:flex;gap:40px;margin-top:10px;">{stats}</div>
-  <div style="margin-top:auto;display:flex;gap:40px;">{ph}</div>'''
+  <div style="flex:1;min-height:0;display:flex;gap:44px;margin-top:36px;">{stats}</div>
+  <div style="margin-top:56px;display:flex;gap:44px;">{ph}</div>'''
     n = ("Each organisation got a 20,000 dollar grant to build an evaluation dataset from its own production data, and at least one benchmark on top of it, "
          "in its users' languages. Scope was model performance only. Learnings and methods are public; datasets stay private. "
          "It ran in five phases: onboarding, cross-cohort office hours, one-to-one sessions, a mid-point review, and a final review.")
@@ -473,7 +465,7 @@ def s_two_checks():
             c("Refusal check", "When no relevant documents are found, an LLM judge checks that the agent refuses to answer rather than guessing.", BLUE)
     body = f'''  {ttl(f"Two automated checks {hl('that worked')}")}
   <div style="font:500 40px/1.3 {BRI};color:{MUTED};">Answer from vetted knowledge sources, not the model’s own memory, and track hallucinations as a first-class metric</div>
-  <div style="flex:1;min-height:0;display:flex;gap:44px;margin-top:20px;">{cards}</div>'''
+  <div style="display:flex;gap:44px;margin-top:auto;margin-bottom:auto;min-height:420px;">{cards}</div>'''
     n = ("Two automated checks worked well for high-stakes health answers. A grounding check: when documents are retrieved, a judge verifies every part of the answer is supported by them. "
          "A refusal check: when nothing relevant is found, a judge verifies the agent declines instead of guessing.")
     return sec('B16 Two checks that worked', n, bg(28), body)
@@ -497,7 +489,7 @@ def s_balance():
 
 
 def main():
-    slides = [s_title(), s_why_short(), s_programme(), s_cohort_table(), s_overview()] + lessons() + [s_balance(), s_two_checks(), s_min_metrics(), s_close()]
+    slides = [s_title(), s_why_short(), s_programme(), s_cohort_table(), s_overview()] + lessons() + [s_two_checks(), s_min_metrics(), s_close()]
     tpl = head + '\n'.join(slides) + tail
     TITLE = 'Global Health AI Benchmarks @ GDHF 2026'
     tpl = re.sub(r'<title>.*?</title>', f'<title>{TITLE}</title>', tpl, count=1)
