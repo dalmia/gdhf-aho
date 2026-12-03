@@ -982,7 +982,7 @@ def s47_community():
 
 
 ORDER = [s01_title, s02, s03_nondeterministic, s04_why_fail, s05_poll, s06_answers, s07_why_miss, s08_calibrate, s09_two_kinds,
-         lambda: tool_slide(True), lambda: tool_slide(False), s12_free_text, s13_llm_judge, s14_meaning, s15_auditable, s16_meet, s17_demo1,
+         lambda: tool_slide(True), lambda: tool_slide(False), s12_free_text, s13_llm_judge, s14_meaning, s15_auditable, s17_demo1,
          s18_many_ways, s19_one_rubric, s20_per_dimension, s21_our_judges, s22_demo2, s23_hands_on1, s24_tests, s25_claude_setup, s26_claude_tests,
          s27_dashboard, s28_models, s28b_weigh, s29_now_what, s30_claude_fix, s31_ship, s31b_ci, s32, s33, s34_align, s35_hands_on2, s36_measure, s37_claude_judge,
          s38_tune, s39, s40_monitor, s41_find, s42_loop, s43, s44, s45_covers, s46, s46b_open_source, s47_community]
