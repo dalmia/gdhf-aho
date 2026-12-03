@@ -389,6 +389,11 @@ ARMMAN_3 = checklist("The 3 ARMMAN kept", [
     "", ORANGE)
 
 
+def PH(t):
+    return (f'<span style="font-style:italic;font-weight:700;background:#fde9a8;padding:0 10px;border-radius:6px;'
+            f'white-space:nowrap;">{t}</span>')
+
+
 def lessons():
     B = b
     L = []
@@ -426,8 +431,8 @@ def lessons():
         ("Myna Mahila", "98% vs 85%", f"Myna Mahila’s chatbot was accurate on {B('98%')} in Hindi and only {B('85%')} in Minglish, which is Marathi typed in English letters."),
         ("ARMMAN", "96% vs 76%", f"ARMMAN’s labellers agreed on completeness {B('96%')} of the time in Hindi and {B('76%')} of the time in Telugu.")],
         "What gets worse differs by team. So it is worth checking every dimension in every language. Experts agree less in the weaker language too."))
-    L.append(lesson(6, "The didi example was not a one-off.", [
-        ("Jacaranda Health", "8 of 9", f"{B('8 of the 9')} judges that Jacaranda Health tested rated cultural fit lower than its Kenyan clinicians did. It wrote local phrasing, such as habari mama, into its checklist."),
+    L.append(lesson(6, f"The {PH('didi')} example was not a one-off.", [
+        ("Jacaranda Health", "8 of 9", f"{B('8 of the 9')} judges that Jacaranda Health tested rated cultural fit lower than its Kenyan clinicians did. It wrote local phrasing, such as the Swahili greeting {PH('habari mama')}, into its checklist."),
         ("HealthBench", "", "The judges in HealthBench, OpenAI’s public health benchmark, gave low scores to medically correct, locally appropriate answers from Myna Mahila’s chatbot for mentioning breastfeeding in public or suggesting fish during pregnancy.")],
         "Myna Mahila's judge failed an answer for calling the user didi, elder sister in colloquial Hindi, and praised the same word for empathy. Jacaranda wrote local phrasing into its checklist so its judge scores against local practice."))
     L.append(lesson(7, "How a team chooses its data decides what it can learn from the benchmark. What is left out matters too.", [
