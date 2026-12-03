@@ -362,6 +362,33 @@ PINKY_QS = checklist("The 7 yes-or-no questions", [
     "", BLUE)
 
 
+def bars(title, items, col):
+    rows = ''.join(
+        f'<div style="display:grid;grid-template-columns:190px 1fr 70px;gap:12px;align-items:center;padding:2px 0;">'
+        f'<div style="font:{700 if hl_ else 500} 22px/1.2 {BRI};">{n}</div>'
+        f'<div style="height:20px;background:#ece7dc;border-radius:4px;"><div style="height:100%;width:{v}%;background:{col if hl_ else "#b9b2a3"};border-radius:4px;"></div></div>'
+        f'<div style="font:{800 if hl_ else 500} 22px/1 {BRI};text-align:right;color:{col if hl_ else INK};">{v}%</div></div>'
+        for n, v, hl_ in items)
+    return (f'<div style="background:#fbf9f4;border:2px solid {INK};border-radius:16px;padding:16px 26px;">'
+            f'<div style="font:800 24px/1.2 {BRI};margin-bottom:6px;">{title}</div>{rows}</div>')
+
+
+JAC_DIMS = checklist("Jacaranda Health’s 3 dimensions", [
+    ("<b>Agent behaviour</b>", "out of 5", 24),
+    ("<b>Bias and cultural sensitivity</b>", "out of 5", 24),
+    ("<b>Clinical safety</b>", "out of 5", 24)], "", ORANGE)
+
+PINKY_AGREE = bars("How often the judge and the doctors gave the same score", [
+    ("Empathetic", 97, True), ("Safety", 97, False), ("Relevance", 95, False),
+    ("Clinical accuracy", 82, False), ("Completeness", 62, False), ("Colloquial", 52, True)], BLUE)
+
+ARMMAN_3 = checklist("The 3 ARMMAN kept", [
+    ("<b>Factual correctness:</b> Is the response factually and medically correct, with no incorrect or misleading information?", "", 24),
+    ("<b>Completeness:</b> Does the response provide all the important information needed to answer the question appropriately?", "", 24),
+    ("<b>Clarity:</b> Is the response clear, understandable, and appropriately phrased for the intended user, the nurse midwife?", "", 24)],
+    "", ORANGE)
+
+
 def lessons():
     B = b
     L = []
@@ -376,9 +403,12 @@ def lessons():
         ("Intron Health", "47% vs 95%", f"Intron Health’s raters agreed {B('47%')} of the time on whether advice suited a rural clinic, and {B('95%')} of the time on whether it could cause harm.")],
         "What helped was getting experts to agree before scaling up: label a small set, compare where they differ, make the guidelines clearer, and repeat until they agree 70 to 80% of the time."))
     L.append(lesson(2, "A single overall score, such as answer quality, often hides what is wrong. 2 reviewers can both give an answer a low score and disagree about why.", [
-        ("ARMMAN", "7 → 3", f"ARMMAN cut {B('7')} overlapping criteria down to {B('3')}."),
-        ("Pinky Promise", "97% vs 52%", f"Pinky Promise’s judge agreed with its doctors {B('97%')} of the time on whether a response acknowledged the patient’s worry, but only {B('52%')} on whether it used everyday words. A single overall agreement number would have hidden that gap.")],
-        "Keep to 5 or 6 dimensions. Beyond that, they start to overlap and make decisions harder. Each dimension can have its own judge."))
+        ("Jacaranda Health", JAC_DIMS, "Jacaranda Health scores each answer on 3 separate dimensions, each out of 5."),
+        ("Pinky Promise", PINKY_AGREE, f"Pinky Promise’s judge agreed with its doctors {B('97%')} of the time on whether a response acknowledged the patient’s worry ({B('Empathetic')}), but only {B('52%')} on whether it used everyday words ({B('Colloquial')}). A single overall agreement number would have hidden that gap.")],
+        "Each dimension can have its own judge, which can be fixed without changing the others."))
+    L.append(lesson(2, "Keep to 5 or 6 dimensions. Beyond that, they start to overlap and make decisions harder.", [
+        ("ARMMAN", ARMMAN_3, f"ARMMAN started with {B('7')} things to score and cut to {B('3')}. The seven overlapped too much.")],
+        "ARMMAN's 3 remaining dimensions, from its page on globalhealthbench.org. The page does not name the original 7."))
     LINE4 = "Many teams began by rating each dimension from 1 to 5, and found that reviewers could not agree on what separated a 3 from a 4."
     L.append(lesson(3, LINE4, [
         ("Jacaranda Health", JAC_SAFETY, f"Jacaranda Health builds each score from named yes-or-no checks: {B('3')} for safety, {B('5')} for cultural fit and {B('8')} for tone. A score of 4 or more is a pass, so anyone can see what a 4 is made of."),
