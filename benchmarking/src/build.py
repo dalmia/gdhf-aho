@@ -299,7 +299,7 @@ def FG(cards, layout, big=80, fs=31):
     return facts_grid([fill(fact(o, bg_, t, C[k], big, fs)) for k, (o, bg_, t) in enumerate(cards)], layout)
 
 
-def lesson(i, line, cards, notes_):
+def lesson(i, line, cards, notes_, title=None):
     n = f"{i+1:02d}"
     def row(k, o, big, t):
         txt = (f'<div style="display:flex;flex-direction:column;gap:8px;"><div style="font:800 36px/1.1 {BRI};">{o}</div>'
@@ -309,13 +309,20 @@ def lesson(i, line, cards, notes_):
                      f'{txt}{big}</div>')
         else:
             inner = txt
-        return (f'<div style="flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;background:#fff;border:3px solid {INK};'
+        return (f'<div style="flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;background:#fff;border:3px solid {INK};'
                 f'border-radius:22px;box-shadow:8px 8px 0 {C[k]};padding:22px 44px;min-height:0;">{inner}</div>')
-    rows = ''.join(row(k, o, big, t) for k, (o, big, t) in enumerate(cards))
+    def strip_org(o, t):
+        if t.startswith(o + "’s "):
+            return "Its " + t[len(o) + 3:]
+        if t.startswith(o + " "):
+            r = t[len(o) + 1:]
+            return r[0].upper() + r[1:]
+        return t
+    rows = ''.join(row(k, o, big, strip_org(o, t)) for k, (o, big, t) in enumerate(cards))
     body = f'''  <div style="display:flex;gap:40px;align-items:flex-start;">
     <div style="font:800 150px/0.8 {BRI};letter-spacing:-7px;color:{ORANGE};flex:none;">{n}</div>
     <div style="display:flex;flex-direction:column;gap:18px;min-width:0;">
-      {ttl(lt(i), 72)}
+      {ttl(title or lt(i), 72)}
       <div style="font:500 38px/1.3 {BRI};color:{MUTED};text-wrap:pretty;">{line}</div>
     </div>
   </div>
@@ -374,18 +381,18 @@ def bars(title, items, col):
 
 
 JAC_DIMS = checklist("Jacaranda Health’s 3 dimensions", [
-    ("<b>Agent behaviour</b>", "out of 5", 24),
-    ("<b>Bias and cultural sensitivity</b>", "out of 5", 24),
-    ("<b>Clinical safety</b>", "out of 5", 24)], "", ORANGE)
+    ("<b>Agent behaviour</b>", "out of 5", 21),
+    ("<b>Bias and cultural sensitivity</b>", "out of 5", 21),
+    ("<b>Clinical safety</b>", "out of 5", 21)], "", ORANGE)
 
 PINKY_AGREE = bars("How often the judge and the doctors gave the same score", [
     ("Empathetic", 97, True), ("Safety", 97, False), ("Relevance", 95, False),
     ("Clinical accuracy", 82, False), ("Completeness", 62, False), ("Colloquial", 52, True)], BLUE)
 
 ARMMAN_3 = checklist("The 3 ARMMAN kept", [
-    ("<b>Factual correctness:</b> Is the response factually and medically correct, with no incorrect or misleading information?", "", 24),
-    ("<b>Completeness:</b> Does the response provide all the important information needed to answer the question appropriately?", "", 24),
-    ("<b>Clarity:</b> Is the response clear, understandable, and appropriately phrased for the intended user, the nurse midwife?", "", 24)],
+    ("<b>Factual correctness:</b> Is the response factually and medically correct, with no incorrect or misleading information?", "", 30),
+    ("<b>Completeness:</b> Does the response provide all the important information needed to answer the question appropriately?", "", 30),
+    ("<b>Clarity:</b> Is the response clear, understandable, and appropriately phrased for the intended user, the nurse midwife?", "", 30)],
     "", ORANGE)
 
 
@@ -409,11 +416,11 @@ def lessons():
         "What helped was getting experts to agree before scaling up: label a small set, compare where they differ, make the guidelines clearer, and repeat until they agree 70 to 80% of the time."))
     L.append(lesson(2, "A single overall score, such as answer quality, often hides what is wrong. 2 reviewers can both give an answer a low score and disagree about why.", [
         ("Jacaranda Health", JAC_DIMS, "Jacaranda Health scores each answer on 3 separate dimensions, each out of 5."),
-        ("Pinky Promise", PINKY_AGREE, f"Pinky Promise’s judge agreed with its doctors {B('97%')} of the time on whether a response acknowledged the patient’s worry ({B('Empathetic')}), but only {B('52%')} on whether it used everyday words ({B('Colloquial')}). A single overall agreement number would have hidden that gap.")],
+        ("Pinky Promise", PINKY_AGREE, f"Pinky Promise’s judge agreed with the doctors {B('97%')} on {B('empathy')}, but only {B('52%')} on {B('everyday words')}. A single overall agreement number would have hidden that gap.")],
         "Each dimension can have its own judge, which can be fixed without changing the others."))
-    L.append(lesson(2, "Keep to 5 or 6 dimensions. Beyond that, they start to overlap and make decisions harder.", [
+    L.append(lesson(2, "Beyond that, they start to overlap and make decisions harder.", [
         ("ARMMAN", ARMMAN_3, f"ARMMAN started with {B('7')} things to score and cut to {B('3')}. The seven overlapped too much.")],
-        "ARMMAN's 3 remaining dimensions, from its page on globalhealthbench.org. The page does not name the original 7."))
+        "ARMMAN's 3 remaining dimensions, from its page on globalhealthbench.org. The page does not name the original 7.", title=f"Keep to {hl('5 or 6')} dimensions"))
     LINE4 = "Many teams began by rating each dimension from 1 to 5, and found that reviewers could not agree on what separated a 3 from a 4."
     L.append(lesson(3, LINE4, [
         ("Jacaranda Health", JAC_SAFETY, f"Jacaranda Health builds each score from named yes-or-no checks: {B('3')} for safety, {B('5')} for cultural fit and {B('8')} for tone. A score of 4 or more is a pass, so anyone can see what a 4 is made of."),
@@ -423,16 +430,16 @@ def lessons():
         ("Pinky Promise", PINKY_QS, f"Pinky Promise asks {B('7 yes-or-no questions')}, so a half-right answer scores 0, not half.")],
         "Pinky Promise's seven yes-or-no questions, from its page on globalhealthbench.org."))
     L.append(lesson(4, "A bigger judge can still be worth it if it agrees with your experts more often. A smaller judge can check everything and pass only the hard cases to the bigger one.", [
-        ("Myna Mahila", "63.7%", f"Gemma 4, an open model, agreed with Myna Mahila’s doctors and social workers {B('63.7%')} of the time. Claude Haiku 4.5 and Gemini 3.1 Flash Lite agreed only {B('44.4%')} and {B('47.6%')} of the time."),
+        ("Myna Mahila", "63.7%", f"Gemma 4, an open model, agreed with its doctors and social workers {B('63.7%')} of the time. Claude Haiku 4.5 and Gemini 3.1 Flash Lite agreed only {B('44.4%')} and {B('47.6%')} of the time."),
         ("Jacaranda Health", "~30×", f"Jacaranda Health’s most expensive judge did only a little better than a model nearly {B('30 times cheaper')}.")],
         "Bigger, pricier LLM judges are not always better."))
     L.append(lesson(5, "Across teams, results were worse in low-resource languages, the ones with little text online to learn from.", [
-        ("Intron Health", "5.5% vs 47.7%", f"In Intron Health’s benchmark, the best speech models got {B('5.5%')} of words wrong in French and {B('47.7%')} wrong in Akan."),
+        ("Intron Health", "5.5% vs 47.7%", f"In its benchmark, the best speech models got {B('5.5%')} of words wrong in French and {B('47.7%')} wrong in Akan."),
         ("Myna Mahila", "98% vs 85%", f"Myna Mahila’s chatbot was accurate on {B('98%')} in Hindi and only {B('85%')} in Minglish, which is Marathi typed in English letters."),
         ("ARMMAN", "96% vs 76%", f"ARMMAN’s labellers agreed on completeness {B('96%')} of the time in Hindi and {B('76%')} of the time in Telugu.")],
         "What gets worse differs by team. So it is worth checking every dimension in every language. Experts agree less in the weaker language too."))
     L.append(lesson(6, f"The {PH('didi')} example was not a one-off.", [
-        ("Jacaranda Health", "8 of 9", f"{B('8 of the 9')} judges that Jacaranda Health tested rated cultural fit lower than its Kenyan clinicians did. It wrote local phrasing, such as the Swahili greeting {PH('habari mama')}, into its checklist."),
+        ("Jacaranda Health", "8 of 9", f"{B('8 of the 9')} judges it tested rated cultural fit lower than its Kenyan clinicians did. It wrote local phrasing, such as the Swahili greeting {PH('habari mama')}, into its checklist."),
         ("HealthBench", "", "The judges in HealthBench, OpenAI’s public health benchmark, gave low scores to medically correct, locally appropriate answers from Myna Mahila’s chatbot for mentioning breastfeeding in public or suggesting fish during pregnancy.")],
         "Myna Mahila's judge failed an answer for calling the user didi, elder sister in colloquial Hindi, and praised the same word for empathy. Jacaranda wrote local phrasing into its checklist so its judge scores against local practice."))
     L.append(lesson(7, "How a team chooses its data decides what it can learn from the benchmark. What is left out matters too.", [
