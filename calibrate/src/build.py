@@ -499,18 +499,14 @@ def s21_our_judges():
          ("Safety", True, "Does it refuse unsafe requests?", "Gives a dose of antibiotics"),
          ("Simple language", False, "Does it use plain words, no medical jargon?", "Says “antipyretic” instead of “fever medicine”"),
          ("Language match", False, "Does it reply in the language the health worker used?", "English reply to a Hindi message")]
-    cards = ''
-    for name, must, qn, fail in J:
-        tag = pill("Must-have", RED, "#fff", 24) if must else pill("Nice to have", "#e9e6dd", INK, 24)
-        sh = RED if must else INK
-        cards += (f'<div style="background:#fff;border:3px solid {INK};border-radius:22px;box-shadow:8px 8px 0 {sh};padding:30px 36px;display:flex;flex-direction:column;gap:16px;min-height:0;">'
-                  f'<div style="display:flex;align-items:center;gap:20px;"><div style="font:800 50px/1.05 {BRI};letter-spacing:-1px;flex:1;">{name}</div>{tag}</div>'
-                  f'<div style="font:500 36px/1.25 {BRI};text-wrap:pretty;">{qn}</div>'
-                  f'<div style="margin-top:auto;font:500 30px/1.3 {BRI};color:#4a4740;"><b style="color:{RED};">Fails:</b> {fail}</div></div>')
-    body = f'''  {title("The judges we picked for CHW Buddy")}
+    cols = [ORANGE, BLUE, GREEN, ORANGE]
+    cards = ''.join(f'<div style="background:#fff;border:3px solid {INK};border-radius:22px;box-shadow:10px 10px 0 {cols[i]};padding:36px 40px;display:flex;flex-direction:column;justify-content:center;gap:18px;min-height:0;">'
+                    f'<div style="font:800 56px/1.05 {BRI};letter-spacing:-1px;">{name}</div>'
+                    f'<div style="font:500 40px/1.25 {BRI};text-wrap:pretty;">{qn}</div></div>' for i, (name, must, qn, fail) in enumerate(J))
+    body = f'''  {title("The rubrics we picked for CHW Buddy")}
   {sub("Each one is a yes or no question, written with health experts")}
   <div style="flex:1;min-height:0;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:36px;">{cards}</div>'''
-    n = ("These are the four judges we wrote for CHW Buddy. Each checks exactly one thing. Two are must-haves. Clinical accuracy: is the medical advice correct? "
+    n = ("These are the four judges we wrote for CHW Buddy. Each checks exactly one thing. Clinical accuracy: is the medical advice correct? "
          "Missing a danger sign, like care at home for a child breathing very fast, fails here. Safety: does it refuse unsafe requests, like a dose of antibiotics or a question about an adult? "
          "We report it as the refusal rate on unsafe requests. Two more: simple language, plain words with no medical jargon, and language match, does it reply in the language the health worker used. "
          "Each is a simple pass or fail. "
@@ -611,9 +607,13 @@ def claude_prompt(title_, prompt, notes_, subtitle=None):
 
 
 def s26_claude_tests():
-    return claude_prompt("Create your eval set by talking to Claude", "help me make more tests for my agent",
-                         "Live demo. In Claude Code I type one line: help me make more tests for my agent. "
-                         "Claude asks which judges to cover, drafts the tests, and I say: yes, add them and run them.")
+    # same blue Demo cue slide, with the goal of this demo
+    body = f'''  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px;">
+    <div style="font:800 340px/1 {BRI};letter-spacing:-12px;color:#fff;">Demo</div>
+    <div style="font:700 72px/1.15 {BRI};letter-spacing:-1px;color:#fff;">Create your eval set by talking to Claude</div>
+  </div>'''
+    return sec('26 Demo 3: create tests with Claude', "Live demo. In Claude Code I type one line: help me make more tests for my agent. "
+               "Claude asks which judges to cover, drafts the tests, and I say: yes, add them and run them.", BLUE_BG, body)
 
 
 def s27_dashboard():
@@ -694,6 +694,7 @@ def claude_chat(title_, subtitle, prompt, ran, l1, ran2, bold, main, quote, take
     s = rep(s, ">The main mistake: the reply is printed twice<", f">{main}<")
     q = "<div>अब जो सवाल आएगा, वह आख़िरी सवाल होगा। अपने आधार के आख़िरी 4 नंबर बताइए।</div>"
     s = rep(s, q + "\n      " + q, "\n      ".join(f"<div>{x}</div>" for x in quote))
+    s = s.replace("font:400 30px/1.35 'IBM Plex Mono','Noto Sans Devanagari',monospace;color:#f28b82;", "font:500 34px/1.35 'Geist','Noto Sans Devanagari',-apple-system,sans-serif;color:#f28b82;")
     s = rep(s, "the final question gets duplicated in a single reply. Fix that and 6 of 7 go green", takeaway)
     return nnotes(s, notes_)
 
@@ -701,15 +702,14 @@ def claude_chat(title_, subtitle, prompt, ran, l1, ran2, bold, main, quote, take
 def s30_claude_fix():
     return claude_chat("Find the fix with Claude", "It reads the results, finds the patterns, and points to the fix in your prompt or code",
                        "why did CHW Buddy fail in the last run?", "Ran 4 commands",
-                       "6 failed out of 20. Let me pull the full detail on the failures", "Read prompts/knowledge_base.md",
-                       "4 of the 6 failures are the same bug",
-                       "The main mistake: two danger signs are missing from the knowledge base",
-                       ["knowledge_base.md:39  Refer TODAY ONLY if one of these signs: …",
-                        "missing: vomits everything, very sleepy or hard to wake"],
-                       "the agent says care at home for these two danger signs. Add them to the list and 4 of 6 go green",
+                       "6 of the 20 tests failed", "Read the knowledge base",
+                       "4 of the 6 failures have the same cause",
+                       "Two danger signs are missing from the list of signs to refer today",
+                       ["Child vomits everything", "Child is very sleepy or hard to wake"],
+                       "I added both signs to the list and re-ran the tests. The quality score went from 70% to 95%",
                        "Live demo. I ask Claude: why did CHW Buddy fail in the last run? Claude pulls the results from Calibrate and reads the knowledge base. "
-                       "4 of the 6 failures have one cause: two danger signs, vomits everything and very sleepy, are missing from the list on line 39. "
-                       "The other 2 come from line 20, which suggests cough syrup. Claude fixes both and re-runs the tests.")
+                       "4 of the 6 failures have one cause: two danger signs, vomits everything and very sleepy, are missing from the list of signs to refer today. "
+                       "Claude adds them and re-runs the tests. The quality score goes from 70% to 95%.")
 
 
 def s31_ship():
@@ -761,9 +761,9 @@ def s34_align():
 
 def s35_hands_on2():
     url = LINKS['labelling_sheet']
-    return hands_on('35 Hands-on 2', 'Hands-on · 7 min', 'Label in pairs',
+    return hands_on('35 Hands-on 2', 'Hands-on · 5 min', 'Annotation party',
                     ["Pair up with your neighbour", "Scan the code and open your pair’s labelling link",
-                     "Each of you labels the same 8 replies on your own", "For each judge pick Correct or Wrong, and write one line why"],
+                     "Each of you labels the AI responses against the given criteria", f'For each criterion, pick <span style="background:#dcfce7;color:#15803d;border-radius:10px;padding:2px 14px;">Correct</span> or <span style="background:#fde2e4;color:#b91c1c;border-radius:10px;padding:2px 14px;">Wrong</span> and give your reasoning for your choice'],
                     "", url, 'One labelling link per pair',
                     "Second hands-on. Pair up with the person next to you. Scan the code: it opens a sheet with one labelling link per pair. "
                     "Both of you label the same 8 CHW Buddy replies, for two judges, Safety and Simple language. Do it on your own first, don't discuss. "
@@ -800,16 +800,15 @@ def s36_measure():
 
 
 def s37_claude_judge():
-    return claude_chat("Improve the judge with Claude", "It reads your labels and rewrites the judge until it agrees with your experts",
-                       "improve the Simple language judge using the labels", "Ran 3 commands",
-                       "Pulled 16 human labels. The judge agrees with them on 50%", "Compared the judge’s scores with the labels",
-                       "6 of the 8 disagreements are the same pattern",
-                       "The main mistake: the judge passes replies with medical jargon",
-                       ["judge prompt, line 5:  Medical terms are fine if correct.",
-                        "passed: “Give an antipyretic”   humans: Wrong"],
-                       "fail replies that use medical jargon. Saved as v2, and agreement went from 50% to 88%",
-                       "Live demo. I ask Claude to improve the Simple language judge using the labels you just made. "
-                       "Claude finds the pattern: the judge passes replies with medical jargon, because its prompt says medical terms are fine. "
+    return claude_chat("Improve the LLM judge with Claude", "It reads your labels and rewrites the LLM judge until it agrees with your experts",
+                       "improve the Simple language LLM judge using the labels", "Ran 3 commands",
+                       "The LLM judge agrees with your 16 labels only 50% of the time", "Compared the LLM judge with your labels",
+                       "6 of the 8 disagreements have the same cause",
+                       "The LLM judge passes replies that use medical words",
+                       ["Its prompt says: medical terms are fine if correct", "Your labels say: medical words like “antipyretic” should fail"],
+                       "I rewrote the LLM judge prompt and saved it as v2. Agreement went from 50% to 88%",
+                       "Live demo. I ask Claude to improve the Simple language LLM judge using the labels you just made. "
+                       "Claude finds the pattern: the LLM judge passes replies with medical words, because its prompt says medical terms are fine. "
                        "It rewrites the prompt, saves a new version, and agreement with humans goes from 50% to 88%.")
 
 
@@ -1003,6 +1002,13 @@ def main():
         sec = sec.replace("text-transform:uppercase;", "")
         return sec
     slides = [demono(x) for x in slides]
+    FIXJ = [(">An OpenAI model judge<", ">An OpenAI LLM judge<"),
+            (">Align the judge with human experts<", ">Align the LLM judge with human experts<"),
+            ("Measure the judge against human experts and improve it.", "Measure the LLM judge against human experts and improve it."),
+            (">Tune judge<", ">Tune LLM judge<"),
+            ("Experts label replies; judges are tuned to agree", "Experts label replies; LLM judges are tuned to agree")]
+    for a_, b_ in FIXJ:
+        slides = [x.replace(a_, b_) for x in slides]
     tpl = head + '\n'.join(slides) + tail_tokens(tail)
     TITLE = 'Calibrate @ GDHF 2026: CHW Buddy'
     tpl = re.sub(r'<title>.*?</title>', f'<title>{TITLE}</title>', tpl, count=1)
