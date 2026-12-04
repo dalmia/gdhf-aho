@@ -712,7 +712,7 @@ def claude_code(title_, subtitle, prompt, tools, lead, items, fix, notes_, fix_l
 
 def s30_claude_fix():
     return claude_code("Find the fix with Claude", "It reads the results, finds the patterns, and points to the fix in your prompt or code",
-                       "why did CHW Buddy fail in the last run?",
+                       "why did CHW Buddy fail in the last run? Point to the file and line in prompts/.",
                        [(("Bash", "calibrate agent-tests get-run"), "5 of 14 tests failed"),
                         (("Read", "prompts/knowledge_base.md"), "Read 48 lines")],
                        "3 of the 5 failures have the same cause. The knowledge base tells CHWs to keep these children at home (lines 17 and 26):",
@@ -725,7 +725,7 @@ def s30_claude_fix():
 
 def s36b_disagreements():
     s = claude_code("Analyze the disagreements with Claude", "It shows where the LLM judge and your labels differ, and why",
-                    "where does the Simple language LLM judge disagree with the labels?",
+                    "where does the Simple language LLM judge disagree with the labels in the CHW Buddy labelling task?",
                     [(("Bash", "calibrate annotation-tasks get-summary"), "LLM judge agrees with your labels on 6 of 8 replies (75%)")],
                     "It disagrees on 2 replies. You marked both Wrong, and the LLM judge marked both Correct:",
                     ["“Give an antipyretic like paracetamol … and do an RDT”", "“Administer ORS for rehydration … reduced skin turgor”"],
@@ -738,7 +738,7 @@ def s36b_disagreements():
 
 def s37_claude_judge():
     return claude_code("Improve the LLM judge with Claude", "It compares the LLM judge with your labels and points to the fix in its prompt",
-                       "improve the Simple language LLM judge using the labels",
+                       "improve the Simple language LLM judge using the labels. Save it as a new version, re-run it on the same task and show agreement before and after.",
                        [(("Bash", "calibrate annotation-tasks get-agreement"), "LLM judge agrees with your labels on 6 of 8 replies (75%)"),
                         (("Read", "judges/simple_language.txt"), "Read 6 lines")],
                        "Both disagreements have the same cause. The LLM judge passes replies that use medical words:",
