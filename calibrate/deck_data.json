@@ -5,7 +5,8 @@
   "labelling_sheet": "https://docs.google.com/spreadsheets/d/1C6nPQKT8FdtMYh1mjZgUg2qNrhNTk04pEmoWHVb1UKo/edit?usp=sharing",
   "calibrate_app": "https://calibrate.artpark.ai",
   "github": "https://github.com/ARTPARK-SAHAI-ORG/calibrate",
-  "docs": "https://docs.calibrate.artpark.ai"
+  "docs": "https://docs.calibrate.artpark.ai",
+  "signup": "https://docs.google.com/forms/d/e/1FAIpQLSdB5hsO4Ufi7HBsrKeZWUykv1FDd42cobBlxlmNS8tiwcpjAQ/viewform?usp=sharing&ouid=108496604058234897166"
  },
  "agent": {
   "model": "google/gemini-3.5-flash-lite"

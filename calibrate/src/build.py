@@ -134,7 +134,7 @@ def s01_title():
     names = ''.join(f'<div><div style="font:800 38px/1.1 {BRI};">{n}</div><div style="font:500 27px/1.3 {BRI};color:#4a4740;">{o}</div></div>' for n, o in people)
     def logo(u, h=84):
         return f'<img src="{u}" alt="" style="height:{h}px;width:auto;object-fit:contain;display:block;">'
-    aho = (f'<div style="font:800 34px/1.05 {BRI};color:{INK};letter-spacing:-0.5px;">Advancing<br>Health Online</div>')
+    aho = logo(file_asset('/home/claude/work/merge/aho_logo.png'), 96)
     logos = (logo(file_asset('/home/claude/repos/gdhf-evaluating-health-ai-for-impact/assets/af-transparent.png')) + aho +
              logo('81927646-ec90-40d1-b4e4-63a041a8b771') + logo('37d1d038-af30-4f60-a8a0-9b406c1192d7'))
     body = f'''  <div style="flex:1;display:grid;grid-template-columns:1fr auto;gap:90px;align-items:center;min-height:0;">
@@ -1027,6 +1027,68 @@ def s48_links():
     return sec('48 Links', "The code on GitHub, the docs, and our learning page. Thank you.", bg(28), body)
 
 
+
+# ================================================================ partner slides (session deck)
+MERGE = '/home/claude/work/merge'
+
+
+def img_slide(path, label, notes_):
+    from PIL import Image
+    im = Image.open(path).convert('RGB')
+    corner = '#%02x%02x%02x' % im.getpixel((4, 4))
+    b = io.BytesIO(); im.save(b, 'JPEG', quality=86, optimize=True)
+    u = asset(b.getvalue(), 'image/jpeg', key='merge-' + path)
+    body = f'<img src="{u}" alt="{esc(label)}" style="display:block;width:100%;height:100%;object-fit:contain;">'
+    return sec(label, notes_, f"box-sizing:border-box;padding:0;background:{corner};display:flex;", body)
+
+
+def img_slides(folder, prefix, notes_, skip=()):
+    import glob
+    fs = sorted(glob.glob(f'{MERGE}/{folder}/s-*.png'))
+    return [img_slide(f, f'{prefix} {i + 1}', notes_) for i, f in enumerate(fs) if i + 1 not in skip]
+
+
+def s_partners():
+    def logo(u, h):
+        return f'<img src="{u}" alt="" style="height:{h}px;width:auto;object-fit:contain;display:block;">'
+    body = f"""  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:90px;">
+    <div style="font:800 96px/1.08 {BRI};letter-spacing:-3px;max-width:1500px;">What non-profits learned from using the four-level framework</div>
+    <div style="display:flex;align-items:center;gap:120px;">{logo('81927646-ec90-40d1-b4e4-63a041a8b771', 120)}{logo('37d1d038-af30-4f60-a8a0-9b406c1192d7', 110)}</div>
+  </div>"""
+    return sec('Partners: learnings from the four-level framework',
+               "Next, two non-profits share what they learned from using the four-level framework: Anubhav from Noora Health, then Shekhar from Intelehealth.", bg(28), body)
+
+
+def bench_slides():
+    bh = open('/home/claude/work/bench/index.html').read()
+    t = json.loads(part(bh, 'template').group(2))
+    bm = json.loads(part(bh, 'manifest').group(2))
+    secs = re.findall(r'<section\b.*?</section>', t, re.S)
+    for k, v in bm.items():
+        if k not in man:
+            man[k] = v
+    return secs
+
+
+def s_questions():
+    body = f"""  <div style="flex:1;display:flex;align-items:center;">
+    <div style="font:800 300px/1 {BRI};letter-spacing:-10px;color:#fff;">Questions?</div>
+  </div>"""
+    return sec('Questions', "Questions for any of the speakers.", BLUE_BG, body)
+
+
+def s_thanks():
+    url = LINKS['signup']
+    body = f"""  <div style="flex:1;display:grid;grid-template-columns:1fr auto;gap:100px;align-items:center;">
+    <div style="display:flex;flex-direction:column;gap:40px;">
+      <div style="font:800 170px/1 {BRI};letter-spacing:-6px;">Thank you</div>
+      <div style="font:600 54px/1.25 {BRI};color:#4a4740;max-width:1000px;">Scan to sign up for more resources on AI evaluations for global health</div>
+    </div>
+    <div style="background:#fff;border:3px solid {INK};border-radius:24px;box-shadow:10px 10px 0 {ORANGE};padding:30px;">
+      <img src="{qr(url)}" alt="QR code to sign up for updates" style="display:block;width:600px;height:600px;"></div>
+  </div>"""
+    return sec('Thank you', "Thank you. Scan the code to sign up for more resources on AI evaluations for global health.", bg(28), body)
+
 ORDER = [s01_title, s02, s03_nondeterministic, s04_why_fail, s05_poll, s06_answers, s07_why_miss, s08_calibrate, s09_two_kinds,
          lambda: tool_slide(True), lambda: tool_slide(False), s12_free_text, s13_llm_judge, s14_meaning, s15_auditable, s17_demo1,
          s18_many_ways, s19_one_rubric, s20_per_dimension, s21_our_judges, s22_demo2, s23_hands_on1, s24_tests, s25_claude_setup, s26_claude_tests,
@@ -1035,7 +1097,12 @@ ORDER = [s01_title, s02, s03_nondeterministic, s04_why_fail, s05_poll, s06_answe
 
 
 def main():
-    slides = [f() for f in ORDER]
+    cal = [f() for f in ORDER]
+    slides = ([cal[0]] + img_slides('temina', 'Temina', 'Temina: The Agency Fund Accelerator and the four-level framework.')
+              + [s_partners()] + img_slides('noora', 'Noora Health', 'Anubhav Arora, Noora Health.')
+              + img_slides('ih', 'Intelehealth', 'Shekhar Waikar, Intelehealth.', skip=(13,))
+              + cal[1:] + bench_slides()
+              + img_slides('pc', 'Product Cards', 'Product Cards.') + [s_questions(), s_thanks()])
     CODE = ('25 Claude as an evaluation agent', '20a Tests in CI', '19b Claude finds the fix')
     def demono(sec):
         lab = re.search(r'data-label="([^"]*)"', sec).group(1)
@@ -1056,7 +1123,7 @@ def main():
     for a_, b_ in FIXJ:
         slides = [x.replace(a_, b_) for x in slides]
     tpl = head + '\n'.join(slides) + tail_tokens(tail)
-    TITLE = 'Calibrate @ GDHF 2026: CHW Buddy'
+    TITLE = 'Advancing AI Evaluations for Health in LMICs · GDHF 2026'
     tpl = re.sub(r'<title>.*?</title>', f'<title>{TITLE}</title>', tpl, count=1)
     keep = {k: v for k, v in man.items() if not v['mime'].startswith('image/') or k in tpl}
     from PIL import Image
