@@ -1070,6 +1070,17 @@ def bench_slides():
     return secs
 
 
+
+def s_calibrate_intro():
+    card = (f'<div style="background:#fff;border:3px solid {INK};border-radius:24px;box-shadow:10px 10px 0 {ORANGE};padding:30px;display:flex;flex-direction:column;align-items:center;gap:18px;">'
+            f'<img src="{qr(LINKS["calibrate_app"])}" alt="QR code: calibrate.artpark.ai" style="display:block;width:480px;height:480px;">'
+            f'<div style="font:700 36px/1.2 {BRI};color:#4a4740;">calibrate.artpark.ai</div></div>')
+    body = f"""  <div style="flex:1;display:grid;grid-template-columns:1fr auto;gap:100px;align-items:center;">
+    <div style="font:800 100px/1.08 {BRI};letter-spacing:-3px;">Operationalising AI evals within non-profits using {hl("Calibrate", YELLOW)}</div>
+    {card}
+  </div>"""
+    return sec('Calibrate: operationalising AI evals', "Next: how non-profits can run AI evaluations day to day, using Calibrate.", bg(28), body)
+
 def s_questions():
     body = f"""  <div style="flex:1;display:flex;align-items:center;">
     <div style="font:800 300px/1 {BRI};letter-spacing:-10px;color:#fff;">Questions?</div>
@@ -1101,7 +1112,7 @@ def main():
     slides = ([cal[0]] + img_slides('temina', 'Temina', 'Temina: The Agency Fund Accelerator and the four-level framework.')
               + [s_partners()] + img_slides('noora', 'Noora Health', 'Anubhav Arora, Noora Health.')
               + img_slides('ih', 'Intelehealth', 'Shekhar Waikar, Intelehealth.', skip=(13,))
-              + cal[1:] + bench_slides()
+              + [s_calibrate_intro()] + cal[1:] + bench_slides()
               + img_slides('pc', 'Product Cards', 'Product Cards.') + [s_questions(), s_thanks()])
     CODE = ('25 Claude as an evaluation agent', '20a Tests in CI', '19b Claude finds the fix')
     def demono(sec):
