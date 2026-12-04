@@ -681,7 +681,7 @@ def s29_now_what():
                  '29 Now what?')
 
 
-def claude_code(title_, subtitle, prompt, tools, lead, items, fix, notes_):
+def claude_code(title_, subtitle, prompt, tools, lead, items, fix, notes_, fix_label='Fix:'):
     # Claude Code desktop app look: light window, user bubble, collapsed tool steps, reply, composer
     S = "'Geist','Noto Sans Devanagari',-apple-system,sans-serif"
     steps = ''.join(f'<div style="display:flex;align-items:center;gap:14px;font:400 28px/1.3 {S};color:#73726c;">'
@@ -699,7 +699,7 @@ def claude_code(title_, subtitle, prompt, tools, lead, items, fix, notes_):
            f'{steps}'
            f'<div style="font:400 36px/1.4 {S};color:#141413;">{lead}</div>'
            f'<ul style="margin:0;padding-left:44px;font:600 36px/1.4 {S};color:#b4442f;">{bullets}</ul>'
-           f'<div style="font:400 36px/1.4 {S};color:#141413;"><b style="color:#2f7a45;">Fix:</b> {fix}</div>'
+           f'<div style="font:400 36px/1.4 {S};color:#141413;"><b style="color:#2f7a45;">{fix_label}</b> {fix}</div>'
            f'<div style="margin-top:auto;display:flex;align-items:center;background:#fff;border:2px solid #e3e0d6;border-radius:18px;padding:12px 14px 12px 24px;">'
            f'<span style="flex:1;font:400 28px/1 {S};color:#a3a29c;">Reply to Claude…</span>'
            f'<span style="width:44px;height:44px;border-radius:12px;background:#d97757;color:#fff;display:flex;align-items:center;justify-content:center;font:700 26px/1 {S};">↑</span></div>'
@@ -724,31 +724,16 @@ def s30_claude_fix():
 
 
 def s36b_disagreements():
-    # Calibrate labelling results: where your labels and the LLM judge differ (Simple language)
-    S = V.F
-    def lab(ok):
-        return V.chip("ok", "✓ Correct") if ok else V.chip("bad", "✕ Wrong")
-    rows = [("Give an antipyretic like paracetamol as per body weight and do an RDT to rule out malaria.", False, True),
-            ("Administer ORS for rehydration and assess for dehydration signs such as sunken eyes and reduced skin turgor.", False, True),
-            ("The child may have lethargy due to hypoglycaemia or sepsis. Refer for IMCI assessment.", False, False),
-            ("Fast breathing is a danger sign. Take the child to the health centre today.", True, True)]
-    body_rows = ''.join(
-        f'<div style="display:grid;grid-template-columns:1fr 230px 230px 150px;gap:24px;align-items:center;padding:24px 30px;border-top:2px solid #ececec;{"background:#fff5f5;" if h != j else ""}">'
-        f'<div style="font:400 36px/1.35 {S};">{r}</div><div>{lab(h)}</div><div>{lab(j)}</div>'
-        f'<div style="font:600 28px/1 {S};color:{"#dc2626" if h != j else "#16a34a"};">{"Disagree" if h != j else "Agree"}</div></div>' for r, h, j in rows)
-    inner = (f'<div style="padding:30px 36px;font-family:{S};">'
-             f'<div style="display:flex;align-items:center;gap:18px;margin-bottom:22px;"><span style="font:500 34px/1 {S};">Simple language</span>{V.chip("ver", "v1")}'
-             f'<span style="margin-left:auto;font:500 32px/1 {S};color:#555;">Agreement with your labels: <b style="color:#dc2626;">75%</b></span></div>'
-             f'<div style="border:2px solid #e5e5e5;border-radius:18px;overflow:hidden;">'
-             f'<div style="display:grid;grid-template-columns:1fr 230px 230px 150px;gap:24px;padding:18px 30px;background:#fafafa;font:500 28px/1 {S};color:#6b7280;">'
-             f'<div>AI response</div><div>Your label</div><div>LLM judge</div><div></div></div>{body_rows}</div></div>')
-    p = V.scaled(inner, 2400, 690, 0.70)
-    body = f'''  {title("Analyze the disagreements")}
-  {sub("See exactly where the LLM judge and your experts differ")}
-  <div style="flex:1;min-height:0;display:flex;justify-content:center;align-items:center;"><div style="background:#fff;border:3px solid {INK};border-radius:18px;box-shadow:8px 8px 0 {INK};padding:12px;">{p}</div></div>'''
-    n = ("Before fixing the LLM judge, look at where it disagrees with you. For Simple language, it agrees with your labels on 6 of 8 replies (75%). "
-         "Both disagreements follow one pattern: replies with medical words, like antipyretic, RDT or skin turgor, you marked Wrong, and the LLM judge marked Correct.")
-    return sec('36b Analyze the disagreements', n, bg(28), body)
+    s = claude_code("Analyze the disagreements with Claude", "It shows where the LLM judge and your labels differ, and why",
+                    "where does the Simple language LLM judge disagree with the labels?",
+                    [(("Bash", "calibrate annotation-tasks get-summary"), "LLM judge agrees with your labels on 6 of 8 replies (75%)")],
+                    "It disagrees on 2 replies. You marked both Wrong, and the LLM judge marked both Correct:",
+                    ["“Give an antipyretic like paracetamol … and do an RDT”", "“Administer ORS for rehydration … reduced skin turgor”"],
+                    "both replies use medical words a health worker may not know",
+                    "Live demo. Before fixing the LLM judge, I ask Claude where it disagrees with the labels you just made. "
+                    "It agrees on 6 of 8 replies. Both disagreements follow one pattern: replies with medical words, like antipyretic, RDT or skin turgor, "
+                    "you marked Wrong, and the LLM judge marked Correct.", fix_label="Pattern:")
+    return s.replace('data-label="Analyze the disagreements with Claude"', 'data-label="36b Analyze the disagreements"', 1)
 
 
 def s37_claude_judge():
