@@ -5,7 +5,7 @@ Slides and demo setup for the session with The Agency Fund, Advancing Health Onl
 | Folder | What it is |
 |---|---|
 | `calibrate/` | Calibrate section: 48 slides, teach → demo → hands-on, running example CHW Buddy. Open `calibrate/index.html` in a browser. |
-| `benchmarking/` | Health AI Benchmarking section: 23 slides from the Global Health AI Benchmarks lessons (globalhealthbench.org). Open `benchmarking/index.html`. |
+| `health-ai-benchmarking/` | Health AI Benchmarking section: 23 slides from the Global Health AI Benchmarks lessons (globalhealthbench.org). Open `health-ai-benchmarking/index.html`. |
 | `chw-buddy/` | The demo agent's prompts (v0, v1, v2), judge prompts, `deploy.py` and `reset_demo.sh`. |
 | `RUNBOOK.md` | Step-by-step for every live demo, night-before checklist, IDs. |
 
