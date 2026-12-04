@@ -4,6 +4,7 @@ Slides and demo setup for the session with The Agency Fund, Advancing Health Onl
 
 | Folder | What it is |
 |---|---|
+| `index.html` | The full session deck (119 slides): title, Temina, Noora Health, Intelehealth, Calibrate, Health AI benchmarking, Product Cards, Questions, Thank you. |
 | `calibrate/` | Calibrate section: 51 slides, teach → demo → hands-on, running example CHW Buddy. Open `calibrate/index.html` in a browser. |
 | `health-ai-benchmarking/` | Health AI Benchmarking section: 17 slides from the Global Health AI Benchmarks lessons (globalhealthbench.org). Open `health-ai-benchmarking/index.html`. |
 | `chw-buddy/` | The demo agent's prompts (v0, v1, v2), LLM judge prompts, `deploy.py` and `reset_demo.sh`. |
