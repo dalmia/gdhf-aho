@@ -1111,7 +1111,7 @@ def main():
     cal = [f() for f in ORDER]
     slides = ([cal[0]] + img_slides('temina', 'Temina', 'Temina: The Agency Fund Accelerator and the four-level framework.')
               + [s_partners()] + img_slides('noora', 'Noora Health', 'Anubhav Arora, Noora Health.')
-              + img_slides('ih', 'Intelehealth', 'Shekhar Waikar, Intelehealth.', skip=(13,))
+              + img_slides('ih', 'Intelehealth', 'Shekhar Waikar, Intelehealth.')
               + [s_calibrate_intro()] + cal[1:] + bench_slides()
               + img_slides('pc', 'Product Cards', 'Product Cards.') + [s_questions(), s_thanks()])
     CODE = ('25 Claude as an evaluation agent', '20a Tests in CI', '19b Claude finds the fix')
