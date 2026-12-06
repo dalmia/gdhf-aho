@@ -1,7 +1,7 @@
 {
  "_readme": "Example numbers and links shown on the slides (made-up but consistent across slides). Edit here and re-run: python3 -I src/build.py. A demo_results.json next to the deck folder overrides blocks with the same name.",
  "links": {
-  "public_chat": "https://calibrate.artpark.ai",
+  "public_chat": "https://calibrate.artpark.ai/public/chat/1f97bdd6-57bc-491c-8ab0-ea2bdb0aadff",
   "labelling_sheet": "https://docs.google.com/spreadsheets/d/1C6nPQKT8FdtMYh1mjZgUg2qNrhNTk04pEmoWHVb1UKo/edit?usp=sharing",
   "calibrate_app": "https://calibrate.artpark.ai",
   "github": "https://github.com/ARTPARK-SAHAI-ORG/calibrate",
